@@ -4,35 +4,76 @@
 
 export type LangCode = "en" | "vi"
 export type BuildingId = "solar" | "water" | "biodome" | "miner" | "beacon"
+export type Location = "HOME" | "HUB" | "SOLARIA" | "VISIT" | "SPACE"
 
 export type PlanetStats = {
-	planetSlot: number,
+	slot: number,
 	oxygen: number,
 	water: number,
 	greenery: number,
 	energy: number,
 	terraformPct: number,
-	nodeCount: number,
 	buildings: { string },
+	skin: string,
+	likes: number,
+}
+
+export type NeighborInfo = {
+	userId: number,
+	name: string,
+	slot: number,
+	terraformPct: number,
+	likes: number,
+	likedByMe: boolean,
+}
+
+export type QuestState = {
+	id: string,
+	progress: number,
+	goal: number,
+	reward: number,
+	claimed: boolean,
 }
 
 export type PlayerSnapshot = {
 	ore: number,
 	crystal: number,
 	credits: number,
-	currentLocation: string,
+	location: Location,
+	visitingUserId: number,
 	planet: PlanetStats,
 	upgrades: { [string]: number },
-	dailyQuestProgress: number,
-	dailyQuestGoal: number,
-	dailyQuestClaimed: boolean,
+	quests: { QuestState },
+	ownedSkins: { [string]: boolean },
+	equippedSkin: string,
+	achievements: { [string]: boolean },
+	dailyReady: boolean,
+	streak: number,
+	minesToCrystal: number,
+	solariaReadyIn: number,
+	passes: { [string]: boolean },
+	loaded: boolean,
 }
 
 export type StatePayload = {
 	playerData: PlayerSnapshot,
-	solariaRateOreToCrystal: number,
+	neighbors: { NeighborInfo },
 	bannerEn: string,
 	bannerVi: string,
+}
+
+export type FxKind = "shake" | "flash" | "build" | "terraform" | "achievement" | "warp" | "mine" | "meteor" | "like"
+
+export type FxCue = {
+	kind: FxKind,
+	strength: number,
+	textEn: string,
+	textVi: string,
+	-- điểm thế giới (tia đào quặng, tâm hành tinh hứng mưa sao băng); 0,0,0 nếu không dùng
+	x: number,
+	y: number,
+	z: number,
+	radius: number,
 }
 
 return {}

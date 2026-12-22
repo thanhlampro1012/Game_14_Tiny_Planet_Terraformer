@@ -1,9 +1,14 @@
 --!strict
 -- src/client/HudController.luau
--- Giao diện Cozy Vũ Trụ PC & Mobile (<=392px): Thanh Terraform O2/Water/Green/Energy, Xây 5 công trình, Bay tàu [T], Help & Shop song ngữ
+-- HUD song ngữ PC & Mobile (Pha 4.1): bố cục do HudLayout tính — 2 hàng nút Đào/Xây/Bán + Nhà/Chợ/Solaria/Bạn bè
+-- vừa khít màn 320–392px, thanh Terraform 4 chỉ số, bảng Xây (5 công trình + tái chế), bảng Bạn bè (ghé thăm + ♥),
+-- Cửa hàng (quà ngày, nhiệm vụ, nâng cấp, 4 skin hành tinh, Robux, thành tựu, mã quà) và hiệu ứng FxCue.
 
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -12,24 +17,52 @@ local GameTypes = require(Shared:WaitForChild("GameTypes"))
 local Localization = require(Shared:WaitForChild("Localization"))
 local MonetizationConfig = require(Shared:WaitForChild("MonetizationConfig"))
 
-local EffectsAndAudioController = require(script.Parent:WaitForChild("EffectsAndAudioController"))
+local Effects = require(script.Parent:WaitForChild("EffectsAndAudioController"))
+local HudLayout = require(script.Parent:WaitForChild("HudLayout"))
+local WorldFx = require(script.Parent:WaitForChild("WorldFxController"))
 
 type StatePayload = GameTypes.StatePayload
+type FxCue = GameTypes.FxCue
 type Lang = Localization.Lang
+type Rect = HudLayout.Rect
 
 export type ClientRemotes = {
 	mineResource: RemoteEvent,
 	buildStructure: RemoteEvent,
 	tradeAction: RemoteEvent,
 	flyTo: RemoteEvent,
+	likePlanet: RemoteEvent,
 	shopAction: RemoteEvent,
 	monetizeRequest: RemoteEvent,
 	setLanguage: RemoteEvent,
 	stateSync: RemoteEvent,
 	toastNotify: RemoteEvent,
+	fxCue: RemoteEvent,
 }
 
 local HudController = {}
+
+-- Bảng màu "Deep Space": chữ sáng trên nền tối đủ tương phản (≥ 4.5:1)
+local COL = {
+	panel = Color3.fromRGB(15, 23, 42),
+	panel2 = Color3.fromRGB(30, 41, 59),
+	ink = Color3.fromRGB(2, 6, 23),
+	gold = Color3.fromRGB(250, 204, 21),
+	white = Color3.fromRGB(248, 250, 252),
+	muted = Color3.fromRGB(203, 213, 225),
+	cyan = Color3.fromRGB(14, 116, 144),
+	sky = Color3.fromRGB(125, 211, 252),
+	amber = Color3.fromRGB(180, 83, 9),
+	purple = Color3.fromRGB(109, 40, 217),
+	green = Color3.fromRGB(21, 128, 61),
+	lime = Color3.fromRGB(74, 222, 128),
+	blue = Color3.fromRGB(29, 78, 216),
+	red = Color3.fromRGB(185, 28, 28),
+	pink = Color3.fromRGB(190, 24, 93),
+	slate = Color3.fromRGB(51, 65, 85),
+	teal = Color3.fromRGB(15, 118, 110),
+	gray = Color3.fromRGB(71, 85, 105),
+}
 
 local function corner(p: GuiObject, r: number)
 	local c = Instance.new("UICorner")
@@ -41,410 +74,974 @@ local function stroke(p: GuiObject, col: Color3, thick: number)
 	local s = Instance.new("UIStroke")
 	s.Color = col
 	s.Thickness = thick
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	s.Parent = p
 end
 
-local function addTextLimit(obj: TextLabel | TextButton, minSz: number, maxSz: number)
+local function textLimit(obj: GuiObject, minSz: number, maxSz: number)
 	local tc = Instance.new("UITextSizeConstraint")
 	tc.MinTextSize = minSz
 	tc.MaxTextSize = maxSz
 	tc.Parent = obj
 end
 
-local function mkBtn(parent: Instance, name: string, txt: string, size: UDim2, pos: UDim2, bg: Color3): TextButton
+local function place(obj: GuiObject, r: Rect)
+	obj.Position = UDim2.fromOffset(r.x, r.y)
+	obj.Size = UDim2.fromOffset(r.w, r.h)
+	obj.Visible = r.h > 0 and r.w > 0
+end
+
+local function mkLabel(parent: Instance, name: string, color: Color3, font: Enum.Font, maxSz: number): TextLabel
+	local l = Instance.new("TextLabel")
+	l.Name = name
+	l.BackgroundTransparency = 1
+	l.TextColor3 = color
+	l.Font = font
+	l.TextScaled = true
+	l.Text = ""
+	l.Parent = parent
+	textLimit(l, 9, maxSz)
+	return l
+end
+
+local function mkBtn(parent: Instance, name: string, bg: Color3, maxSz: number): TextButton
 	local b = Instance.new("TextButton")
 	b.Name = name
-	b.Size = size
-	b.Position = pos
 	b.BackgroundColor3 = bg
-	b.TextColor3 = Color3.fromRGB(248, 250, 252)
+	b.TextColor3 = COL.white
 	b.Font = Enum.Font.GothamBold
 	b.TextScaled = true
-	b.Text = txt
+	b.AutoButtonColor = true
+	b.Text = ""
 	b.Parent = parent
-	corner(b, 8)
-	addTextLimit(b, 9, 13)
+	corner(b, 10)
+	textLimit(b, 10, maxSz)
 	return b
+end
+
+local function rowFrame(parent: Instance, order: number, height: number): Frame
+	local f = Instance.new("Frame")
+	f.Name = "Row" .. tostring(order)
+	f.LayoutOrder = order
+	f.Size = UDim2.new(1, -6, 0, height)
+	f.BackgroundColor3 = COL.panel2
+	f.Parent = parent
+	corner(f, 10)
+	return f
+end
+
+type Row = { frame: Frame, label: TextLabel, button: TextButton }
+
+local function mkRow(parent: Instance, order: number, btnColor: Color3, height: number?): Row
+	local h = height or 48
+	local f = rowFrame(parent, order, h)
+	local l = mkLabel(f, "Label", COL.white, Enum.Font.GothamMedium, 14)
+	l.TextXAlignment = Enum.TextXAlignment.Left
+	l.Position = UDim2.new(0, 10, 0, 4)
+	l.Size = UDim2.new(0.62, -12, 1, -8)
+	local b = mkBtn(f, "Action", btnColor, 14)
+	b.AnchorPoint = Vector2.new(1, 0.5)
+	b.Position = UDim2.new(1, -4, 0.5, 0)
+	b.Size = UDim2.new(0.38, -4, 0, 44)
+	return { frame = f, label = l, button = b }
+end
+
+type FriendRow = { frame: Frame, label: TextLabel, visit: TextButton, like: TextButton, userId: number, slot: number }
+
+local function mkHeader(parent: Instance, order: number): TextLabel
+	local l = mkLabel(parent, "Header" .. tostring(order), COL.gold, Enum.Font.GothamBold, 15)
+	l.LayoutOrder = order
+	l.Size = UDim2.new(1, -6, 0, 26)
+	l.TextXAlignment = Enum.TextXAlignment.Left
+	return l
+end
+
+local function nameOf(lang: Lang, en: string, vi: string): string
+	return if lang == "vi" then vi else en
+end
+
+local function stripKey(s: string): string
+	return (string.gsub(s, "%s*%[[^%]]*%]", ""))
 end
 
 function HudController.init(remotes: ClientRemotes)
 	local plr = Players.LocalPlayer
 	local lang: Lang = Localization.detectLang(plr.LocaleId)
 	remotes.setLanguage:FireServer(lang)
+	local T = function(key: string): string
+		return Localization.t(lang, key)
+	end
+	local F = function(key: string, args: { string | number }): string
+		return Localization.fmt(lang, key, args)
+	end
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "TinyPlanetHUD"
 	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = plr:WaitForChild("PlayerGui")
+	Effects.init(gui)
 
+	-- ===== Thanh trên =====
 	local top = Instance.new("Frame")
-	top.AnchorPoint = Vector2.new(0.5, 0)
-	top.Position = UDim2.new(0.5, 0, 0, 8)
-	top.Size = UDim2.new(0.96, 0, 0, 44)
-	top.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
+	top.Name = "TopBar"
+	top.BackgroundColor3 = COL.panel
 	top.BackgroundTransparency = 0.08
 	top.Parent = gui
 	corner(top, 12)
-	stroke(top, Color3.fromRGB(52, 211, 153), 1.5)
-	local tmax = Instance.new("UISizeConstraint")
-	tmax.MaxSize = Vector2.new(800, 48)
-	tmax.Parent = top
+	stroke(top, COL.sky, 2)
 
-	local lblStatus = Instance.new("TextLabel")
-	lblStatus.Size = UDim2.new(0.32, -6, 1, -8)
-	lblStatus.Position = UDim2.new(0, 8, 0, 4)
-	lblStatus.BackgroundTransparency = 1
-	lblStatus.TextColor3 = Color3.fromRGB(110, 231, 183)
-	lblStatus.Font = Enum.Font.GothamBold
-	lblStatus.TextScaled = true
+	local lblStatus = mkLabel(top, "Status", COL.sky, Enum.Font.GothamBold, 15)
 	lblStatus.TextXAlignment = Enum.TextXAlignment.Left
-	lblStatus.Text = "TERRAFORM 0%"
-	lblStatus.Parent = top
-	addTextLimit(lblStatus, 9, 14)
+	local lblRes = mkLabel(top, "Resources", COL.gold, Enum.Font.GothamBold, 15)
+	lblRes.TextXAlignment = Enum.TextXAlignment.Right
+	local btnLang = mkBtn(top, "LangBtn", COL.slate, 14)
+	local btnSfx = mkBtn(top, "SfxBtn", COL.slate, 14)
+	local btnHelp = mkBtn(top, "HelpBtn", COL.gray, 16)
+	local btnShop = mkBtn(top, "ShopBtn", COL.green, 15)
+	local topBtns = { btnLang, btnSfx, btnHelp, btnShop }
 
-	local lblRes = Instance.new("TextLabel")
-	lblRes.Size = UDim2.new(0.30, 0, 1, -8)
-	lblRes.Position = UDim2.new(0.32, 0, 0, 4)
-	lblRes.BackgroundTransparency = 1
-	lblRes.TextColor3 = Color3.fromRGB(250, 204, 21)
-	lblRes.Font = Enum.Font.GothamBold
-	lblRes.TextScaled = true
-	lblRes.Text = "40 Ore | 220 Cr"
-	lblRes.Parent = top
-	addTextLimit(lblRes, 9, 13)
+	-- ===== Thanh Terraform =====
+	local terraBg = Instance.new("Frame")
+	terraBg.Name = "TerraformBar"
+	terraBg.BackgroundColor3 = COL.panel
+	terraBg.BackgroundTransparency = 0.1
+	terraBg.Parent = gui
+	corner(terraBg, 9)
+	local terraFill = Instance.new("Frame")
+	terraFill.Name = "Fill"
+	terraFill.BackgroundColor3 = COL.green
+	terraFill.Size = UDim2.fromScale(0, 1)
+	terraFill.Parent = terraBg
+	corner(terraFill, 9)
+	local terraLbl = mkLabel(terraBg, "Label", COL.white, Enum.Font.GothamBold, 13)
+	terraLbl.Size = UDim2.fromScale(1, 1)
+	terraLbl.ZIndex = 2
 
-	local btnHelp = mkBtn(top, "HelpBtn", "?", UDim2.new(0.06, -2, 0, 30), UDim2.new(0.63, 0, 0, 7), Color3.fromRGB(51, 65, 85))
-	local btnLang = mkBtn(top, "LangBtn", string.upper(lang), UDim2.new(0.08, -2, 0, 30), UDim2.new(0.69, 2, 0, 7), Color3.fromRGB(51, 65, 85))
-	local btnSfx = mkBtn(top, "SfxBtn", Localization.t(lang, "btn_sfx_on"), UDim2.new(0.09, -2, 0, 30), UDim2.new(0.77, 4, 0, 7), Color3.fromRGB(51, 65, 85))
-	local btnShop = mkBtn(top, "ShopBtn", Localization.t(lang, "btn_shop"), UDim2.new(0.13, -10, 0, 30), UDim2.new(0.86, 6, 0, 7), Color3.fromRGB(14, 165, 233))
-
-	local banner = Instance.new("TextLabel")
-	banner.AnchorPoint = Vector2.new(0.5, 0)
-	banner.Position = UDim2.new(0.5, 0, 0, 58)
-	banner.Size = UDim2.new(0.92, 0, 0, 26)
-	banner.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
+	local banner = mkLabel(gui, "Banner", Color3.fromRGB(254, 240, 138), Enum.Font.GothamMedium, 14)
+	banner.BackgroundColor3 = COL.panel
 	banner.BackgroundTransparency = 0.2
-	banner.TextColor3 = Color3.fromRGB(226, 232, 240)
-	banner.Font = Enum.Font.GothamMedium
-	banner.TextScaled = true
-	banner.Text = ""
-	banner.Parent = gui
 	corner(banner, 8)
-	addTextLimit(banner, 9, 13)
-	local bmax = Instance.new("UISizeConstraint")
-	bmax.MaxSize = Vector2.new(640, 30)
-	bmax.Parent = banner
 
-	local toast = Instance.new("TextLabel")
-	toast.AnchorPoint = Vector2.new(0.5, 0)
-	toast.Position = UDim2.new(0.5, 0, 0, 88)
-	toast.Size = UDim2.new(0.88, 0, 0, 28)
-	toast.BackgroundColor3 = Color3.fromRGB(14, 116, 144)
-	toast.TextColor3 = Color3.fromRGB(255, 255, 255)
-	toast.Font = Enum.Font.GothamBold
-	toast.TextScaled = true
-	toast.Visible = false
-	toast.Parent = gui
+	local toast = mkLabel(gui, "Toast", COL.white, Enum.Font.GothamBold, 14)
+	toast.BackgroundColor3 = COL.green
+	toast.ZIndex = 5
 	corner(toast, 8)
-	addTextLimit(toast, 9, 14)
-	local toastMax = Instance.new("UISizeConstraint")
-	toastMax.MaxSize = Vector2.new(480, 32)
-	toastMax.Parent = toast
+	local toastVisible = false
 
-	local toastSeq = 0
-	local function showToast(msg: string)
-		toastSeq += 1
-		local mySeq = toastSeq
-		toast.Text = msg
-		toast.Visible = true
-		task.delay(2.8, function()
-			if toastSeq == mySeq then
-				toast.Visible = false
-			end
-		end)
+	local bigTitle = mkLabel(gui, "BigTitle", COL.gold, Enum.Font.FredokaOne, 52)
+	bigTitle.AnchorPoint = Vector2.new(0.5, 0.5)
+	bigTitle.Position = UDim2.fromScale(0.5, 0.36)
+	bigTitle.Size = UDim2.new(0.9, 0, 0, 68)
+	bigTitle.TextStrokeTransparency = 1
+	bigTitle.TextTransparency = 1
+	bigTitle.TextStrokeColor3 = COL.ink
+	bigTitle.ZIndex = 6
+
+	-- Hàng đợi toast: nhiều thông báo liên tiếp (bay tới + thưởng + thành tựu) hiện lần lượt, không đè nhau
+	type ToastItem = { msg: string, color: Color3 }
+	local toastQueue: { ToastItem } = {}
+	local toastBusy = false
+	local compactNow = false
+	local bannerText = ""
+	-- Màn rất thấp (compact) không có chỗ cho banner: khi rảnh, khe toast hiện gợi ý thay banner
+	local function idleToast()
+		if compactNow and bannerText ~= "" then
+			toast.Text = bannerText
+			toast.BackgroundColor3 = COL.panel
+			toastVisible = true
+		else
+			toastVisible = false
+		end
+		toast.Visible = toastVisible
 	end
-
-	-- Deck Xây Dựng + Bay Tàu
-	local deck = Instance.new("Frame")
-	deck.AnchorPoint = Vector2.new(0.5, 1)
-	deck.Position = UDim2.new(0.5, 0, 1, -10)
-	deck.Size = UDim2.new(0.96, 0, 0, 116)
-	deck.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
-	deck.BackgroundTransparency = 0.08
-	deck.Parent = gui
-	corner(deck, 14)
-	stroke(deck, Color3.fromRGB(56, 189, 248), 1.5)
-	local dmax = Instance.new("UISizeConstraint")
-	dmax.MaxSize = Vector2.new(780, 124)
-	dmax.Parent = deck
-
-	-- Hàng 1: Đào quặng, Bán quặng, Bay tàu
-	local row1 = Instance.new("Frame")
-	row1.Size = UDim2.new(1, -16, 0, 38)
-	row1.Position = UDim2.new(0, 8, 0, 8)
-	row1.BackgroundTransparency = 1
-	row1.Parent = deck
-
-	local btnMine = mkBtn(row1, "MineBtn", Localization.t(lang, "btn_mine"), UDim2.new(0.24, -4, 1, 0), UDim2.new(0, 0, 0, 0), Color3.fromRGB(217, 119, 6))
-	local btnTrade = mkBtn(row1, "TradeBtn", Localization.t(lang, "btn_trade"), UDim2.new(0.22, -4, 1, 0), UDim2.new(0.24, 2, 0, 0), Color3.fromRGB(22, 163, 74))
-	local btnHome = mkBtn(row1, "HomeBtn", Localization.t(lang, "btn_fly_home"), UDim2.new(0.18, -4, 1, 0), UDim2.new(0.46, 4, 0, 0), Color3.fromRGB(51, 65, 85))
-	local btnHub = mkBtn(row1, "HubBtn", Localization.t(lang, "btn_fly_hub"), UDim2.new(0.17, -4, 1, 0), UDim2.new(0.64, 6, 0, 0), Color3.fromRGB(51, 65, 85))
-	local btnAi = mkBtn(row1, "AiBtn", Localization.t(lang, "btn_fly_ai"), UDim2.new(0.17, -4, 1, 0), UDim2.new(0.82, 6, 0, 0), Color3.fromRGB(147, 51, 234))
-
-	btnMine.MouseButton1Click:Connect(function()
-		remotes.mineResource:FireServer()
-		EffectsAndAudioController.playTone(1.2, 0.22)
-	end)
-	btnTrade.MouseButton1Click:Connect(function()
-		remotes.tradeAction:FireServer()
-		EffectsAndAudioController.playTone(1.5, 0.25)
-	end)
-	btnHome.MouseButton1Click:Connect(function()
-		remotes.flyTo:FireServer("home")
-	end)
-	btnHub.MouseButton1Click:Connect(function()
-		remotes.flyTo:FireServer("hub")
-	end)
-	btnAi.MouseButton1Click:Connect(function()
-		remotes.flyTo:FireServer("solaria")
-	end)
-
-	-- Hàng 2: 5 công trình xây trên hành tinh cầu 3D
-	local row2 = Instance.new("Frame")
-	row2.Size = UDim2.new(1, -16, 0, 52)
-	row2.Position = UDim2.new(0, 8, 0, 54)
-	row2.BackgroundTransparency = 1
-	row2.Parent = deck
-	local bButtons: { { btn: TextButton, en: string, vi: string, cost: number } } = {}
-	for bIdx, spec in ipairs(GameConfig.BUILDINGS) do
-		local xPos = (bIdx - 1) * 0.20
-		local col = Color3.fromRGB(math.floor(spec.color[1] * 0.6), math.floor(spec.color[2] * 0.6), math.floor(spec.color[3] * 0.6))
-		local lbl = (if lang == "vi" then spec.nameVi else spec.nameEn) .. "\n(" .. tostring(spec.oreCost) .. " Ore)"
-		local bb = mkBtn(row2, "Build_" .. spec.id, lbl, UDim2.new(0.19, 0, 1, 0), UDim2.new(xPos + 0.005, 0, 0, 0), col)
-		local idCopy = spec.id
-		bb.MouseButton1Click:Connect(function()
-			remotes.buildStructure:FireServer(idCopy)
-			EffectsAndAudioController.playTone(1.65, 0.28)
-		end)
-		table.insert(bButtons, { btn = bb, en = spec.nameEn, vi = spec.nameVi, cost = spec.oreCost })
-	end
-
-	UserInputService.InputBegan:Connect(function(inp: InputObject, gp: boolean)
-		if gp then
+	local function pumpToast()
+		if toastBusy then
 			return
 		end
-		if inp.KeyCode == Enum.KeyCode.E then
-			remotes.mineResource:FireServer()
-			EffectsAndAudioController.playTone(1.2, 0.22)
-		elseif inp.KeyCode == Enum.KeyCode.T then
-			remotes.flyTo:FireServer("solaria")
+		local item = table.remove(toastQueue, 1)
+		if not item then
+			idleToast()
+			return
 		end
+		toastBusy = true
+		toast.Text = item.msg
+		toast.BackgroundColor3 = item.color
+		toastVisible = true
+		toast.Visible = true
+		task.delay(if #toastQueue > 0 then 1.5 else 2.6, function()
+			toastBusy = false
+			pumpToast()
+		end)
+	end
+	local function showToast(msg: string, color: Color3)
+		local last = toastQueue[#toastQueue]
+		if (last and last.msg == msg) or (toastBusy and toast.Text == msg and #toastQueue == 0) then
+			return -- bỏ trùng lặp liên tiếp
+		end
+		table.insert(toastQueue, { msg = msg, color = color })
+		while #toastQueue > 4 do
+			table.remove(toastQueue, 1)
+		end
+		pumpToast()
+	end
+
+	local function showBigTitle(msg: string)
+		bigTitle.Text = msg
+		bigTitle.TextTransparency = 0
+		bigTitle.TextStrokeTransparency = 0.2
+		TweenService:Create(
+			bigTitle,
+			TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 1.8),
+			{ TextTransparency = 1, TextStrokeTransparency = 1 }
+		):Play()
+	end
+
+	-- ===== 2 hàng nút hành động =====
+	type ActionBtn = { btn: TextButton, cd: TextLabel, key: string, color: Color3 }
+	local function mkAction(name: string, key: string, color: Color3): ActionBtn
+		local b = mkBtn(gui, name, color, 16)
+		stroke(b, COL.sky, 1.5)
+		local cd = mkLabel(b, "Cooldown", COL.white, Enum.Font.GothamBold, 18)
+		cd.Size = UDim2.fromScale(1, 1)
+		cd.BackgroundColor3 = COL.ink
+		cd.BackgroundTransparency = 0.4
+		cd.Visible = false
+		corner(cd, 10)
+		return { btn = b, cd = cd, key = key, color = color }
+	end
+	local rowA: { ActionBtn } = {
+		mkAction("MineBtn", "btn_mine", COL.amber),
+		mkAction("BuildBtn", "btn_build", COL.green),
+		mkAction("SellBtn", "btn_trade", COL.purple),
+	}
+	local rowB: { ActionBtn } = {
+		mkAction("HomeBtn", "btn_home", COL.teal),
+		mkAction("HubBtn", "btn_hub", COL.cyan),
+		mkAction("SolariaBtn", "btn_solaria", COL.blue),
+		mkAction("FriendsBtn", "btn_friends", COL.pink),
+	}
+
+	-- ===== Modal dùng chung =====
+	local modal = Instance.new("Frame")
+	modal.Name = "Modal"
+	modal.BackgroundColor3 = COL.panel
+	modal.ZIndex = 10
+	modal.Parent = gui
+	corner(modal, 14)
+	stroke(modal, COL.gold, 2)
+	local modalOpen = false
+
+	local modalTitle = mkLabel(modal, "Title", COL.gold, Enum.Font.GothamBold, 18)
+	modalTitle.TextXAlignment = Enum.TextXAlignment.Left
+	modalTitle.Position = UDim2.fromOffset(14, 8)
+	modalTitle.Size = UDim2.new(1, -120, 0, 30)
+	local btnClose = mkBtn(modal, "Close", COL.red, 14)
+	btnClose.AnchorPoint = Vector2.new(1, 0)
+	btnClose.Position = UDim2.new(1, -8, 0, 6)
+	btnClose.Size = UDim2.fromOffset(92, 44)
+
+	local function mkScroll(name: string): ScrollingFrame
+		local s = Instance.new("ScrollingFrame")
+		s.Name = name
+		s.Position = UDim2.fromOffset(10, 56)
+		s.Size = UDim2.new(1, -20, 1, -64)
+		s.BackgroundTransparency = 1
+		s.BorderSizePixel = 0
+		s.CanvasSize = UDim2.new()
+		s.AutomaticCanvasSize = Enum.AutomaticSize.Y
+		s.ScrollingDirection = Enum.ScrollingDirection.Y
+		s.ScrollBarThickness = 6
+		s.Visible = false
+		s.Parent = modal
+		local ll = Instance.new("UIListLayout")
+		ll.Padding = UDim.new(0, 6)
+		ll.SortOrder = Enum.SortOrder.LayoutOrder
+		ll.Parent = s
+		return s
+	end
+
+	local buildList = mkScroll("BuildList")
+	local friendsList = mkScroll("FriendsList")
+	local shopList = mkScroll("ShopList")
+	local helpList = mkScroll("HelpList")
+
+	local helpText = mkLabel(helpList, "Body", COL.muted, Enum.Font.Gotham, 15)
+	helpText.TextScaled = false
+	helpText.TextSize = 15
+	helpText.TextWrapped = true
+	helpText.TextXAlignment = Enum.TextXAlignment.Left
+	helpText.TextYAlignment = Enum.TextYAlignment.Top
+	helpText.AutomaticSize = Enum.AutomaticSize.Y
+	helpText.Size = UDim2.new(1, -8, 0, 0)
+
+	local order = 0
+	local function nextOrder(): number
+		order += 1
+		return order
+	end
+
+	-- --- Bảng Xây ---
+	local hdrBuild = mkHeader(buildList, nextOrder())
+	local buildRows: { [string]: Row } = {}
+	for _, b in ipairs(GameConfig.BUILDINGS) do
+		local r = mkRow(buildList, nextOrder(), COL.green, 62)
+		local sw = Instance.new("Frame")
+		sw.Name = "Swatch"
+		sw.AnchorPoint = Vector2.new(0, 0.5)
+		sw.Position = UDim2.new(0, 8, 0.5, 0)
+		sw.Size = UDim2.fromOffset(16, 16)
+		sw.BackgroundColor3 = Color3.fromRGB(b.color[1], b.color[2], b.color[3])
+		sw.Parent = r.frame
+		corner(sw, 8)
+		r.label.Position = UDim2.new(0, 30, 0, 4)
+		r.label.Size = UDim2.new(0.62, -32, 1, -8)
+		local bid = b.id
+		r.button.Activated:Connect(function()
+			Effects.playClick()
+			remotes.buildStructure:FireServer(bid)
+		end)
+		buildRows[b.id] = r
+	end
+	local recycleRow = mkRow(buildList, nextOrder(), COL.red)
+	recycleRow.button.Activated:Connect(function()
+		Effects.playClick()
+		remotes.buildStructure:FireServer("recycle")
 	end)
 
-	-- Shop modal (song ngữ + cấp độ/giá Cr + GamePasses & DevProducts + tiến độ quest)
-	local shop = Instance.new("Frame")
-	shop.AnchorPoint = Vector2.new(0.5, 0.5)
-	shop.Position = UDim2.new(0.5, 0, 0.5, 0)
-	shop.Size = UDim2.new(0.92, 0, 0, 330)
-	shop.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
-	shop.Visible = false
-	shop.Parent = gui
-	corner(shop, 14)
-	stroke(shop, Color3.fromRGB(52, 211, 153), 2)
-	local smax = Instance.new("UISizeConstraint")
-	smax.MaxSize = Vector2.new(440, 348)
-	smax.Parent = shop
+	-- --- Bảng Bạn bè ---
+	local hdrFriends = mkHeader(friendsList, nextOrder())
+	local friendsNone = mkLabel(friendsList, "None", COL.muted, Enum.Font.GothamMedium, 14)
+	friendsNone.LayoutOrder = nextOrder()
+	friendsNone.Size = UDim2.new(1, -6, 0, 40)
+	friendsNone.TextWrapped = true
+	local friendRows: { FriendRow } = {}
+	for _ = 1, GameConfig.MAX_PLAYERS - 1 do
+		local f = rowFrame(friendsList, nextOrder(), 56)
+		local l = mkLabel(f, "Label", COL.white, Enum.Font.GothamMedium, 14)
+		l.TextXAlignment = Enum.TextXAlignment.Left
+		l.Position = UDim2.new(0, 10, 0, 4)
+		l.Size = UDim2.new(0.46, -12, 1, -8)
+		local visit = mkBtn(f, "Visit", COL.cyan, 13)
+		visit.AnchorPoint = Vector2.new(1, 0.5)
+		visit.Position = UDim2.new(0.77, -4, 0.5, 0)
+		visit.Size = UDim2.new(0.27, -6, 0, 44)
+		local like = mkBtn(f, "Like", COL.pink, 13)
+		like.AnchorPoint = Vector2.new(1, 0.5)
+		like.Position = UDim2.new(1, -4, 0.5, 0)
+		like.Size = UDim2.new(0.23, -4, 0, 44)
+		local fr: FriendRow = { frame = f, label = l, visit = visit, like = like, userId = 0, slot = 0 }
+		visit.Activated:Connect(function()
+			if fr.slot > 0 then
+				Effects.playClick()
+				remotes.flyTo:FireServer("p" .. tostring(fr.slot))
+			end
+		end)
+		like.Activated:Connect(function()
+			if fr.userId > 0 then
+				Effects.playClick()
+				remotes.likePlanet:FireServer(fr.userId)
+			end
+		end)
+		f.Visible = false
+		table.insert(friendRows, fr)
+	end
 
-	local shopHeader = Instance.new("TextLabel")
-	shopHeader.Size = UDim2.new(0.7, 0, 0, 30)
-	shopHeader.Position = UDim2.new(0, 14, 0, 8)
-	shopHeader.BackgroundTransparency = 1
-	shopHeader.TextColor3 = Color3.fromRGB(52, 211, 153)
-	shopHeader.Font = Enum.Font.GothamBold
-	shopHeader.TextScaled = true
-	shopHeader.TextXAlignment = Enum.TextXAlignment.Left
-	shopHeader.Text = Localization.t(lang, "btn_shop")
-	shopHeader.Parent = shop
-	addTextLimit(shopHeader, 11, 16)
-
-	local closeShop = mkBtn(shop, "CloseShop", Localization.t(lang, "btn_close"), UDim2.new(0, 74, 0, 28), UDim2.new(1, -84, 0, 10), Color3.fromRGB(220, 38, 38))
-	closeShop.MouseButton1Click:Connect(function()
-		shop.Visible = false
+	-- --- Cửa hàng ---
+	local hdrDaily = mkHeader(shopList, nextOrder())
+	local dailyRow = mkRow(shopList, nextOrder(), COL.blue)
+	dailyRow.button.Activated:Connect(function()
+		Effects.playClick()
+		remotes.shopAction:FireServer("daily", "")
 	end)
 
-	local listScroll = Instance.new("ScrollingFrame")
-	listScroll.Size = UDim2.new(1, -24, 0, 182)
-	listScroll.Position = UDim2.new(0, 12, 0, 46)
-	listScroll.BackgroundTransparency = 1
-	listScroll.CanvasSize = UDim2.new(0, 0, 0, 420)
-	listScroll.ScrollBarThickness = 4
-	listScroll.Parent = shop
-	local ll = Instance.new("UIListLayout")
-	ll.Padding = UDim.new(0, 6)
-	ll.Parent = listScroll
-
-	local upgButtons: { [string]: { btn: TextButton, nameEn: string, nameVi: string, baseCost: number, stepCost: number, maxLevel: number } } = {}
-	for _, upg in ipairs(GameConfig.F2P_UPGRADES) do
-		local ub = mkBtn(listScroll, "Upg_" .. upg.id, upg.nameEn, UDim2.new(1, -8, 0, 34), UDim2.new(0, 0, 0, 0), Color3.fromRGB(30, 41, 59))
-		local uIdCopy = upg.id
-		ub.MouseButton1Click:Connect(function()
-			remotes.shopAction:FireServer("upgrade", uIdCopy)
+	local hdrQuests = mkHeader(shopList, nextOrder())
+	local questRows: { [string]: Row } = {}
+	for _, q in ipairs(GameConfig.DAILY_QUESTS) do
+		local r = mkRow(shopList, nextOrder(), COL.purple)
+		local qid = q.id
+		r.button.Activated:Connect(function()
+			Effects.playClick()
+			remotes.shopAction:FireServer("quest", qid)
 		end)
-		upgButtons[upg.id] = { btn = ub, nameEn = upg.nameEn, nameVi = upg.nameVi, baseCost = upg.baseCost, stepCost = upg.stepCost, maxLevel = upg.maxLevel }
-	end
-	for passKey, spec in pairs(MonetizationConfig.GAMEPASSES) do
-		local pb = mkBtn(listScroll, "Pass_" .. passKey, "PASS: " .. spec.nameEn .. " (" .. tostring(spec.priceRobux) .. " R$)", UDim2.new(1, -8, 0, 34), UDim2.new(0, 0, 0, 0), Color3.fromRGB(180, 83, 9))
-		pb.MouseButton1Click:Connect(function()
-			remotes.monetizeRequest:FireServer("gamepass", passKey)
-		end)
-	end
-	for prodKey, prodSpec in pairs(MonetizationConfig.DEV_PRODUCTS) do
-		local db = mkBtn(listScroll, "Prod_" .. prodKey, prodSpec.nameEn .. " (" .. tostring(prodSpec.priceRobux) .. " R$)", UDim2.new(1, -8, 0, 34), UDim2.new(0, 0, 0, 0), Color3.fromRGB(14, 116, 144))
-		db.MouseButton1Click:Connect(function()
-			remotes.monetizeRequest:FireServer("product", prodKey)
-		end)
+		questRows[q.id] = r
 	end
 
+	local hdrUpg = mkHeader(shopList, nextOrder())
+	local upgRows: { [string]: Row } = {}
+	for _, u in ipairs(GameConfig.F2P_UPGRADES) do
+		local r = mkRow(shopList, nextOrder(), COL.amber)
+		local uid = u.id
+		r.button.Activated:Connect(function()
+			Effects.playClick()
+			remotes.shopAction:FireServer("upgrade", uid)
+		end)
+		upgRows[u.id] = r
+	end
+
+	local hdrSkins = mkHeader(shopList, nextOrder())
+	local skinRows: { [string]: Row } = {}
+	for _, s in ipairs(GameConfig.SKINS) do
+		local r = mkRow(shopList, nextOrder(), COL.teal)
+		local sid = s.id
+		r.button.Activated:Connect(function()
+			Effects.playClick()
+			remotes.shopAction:FireServer("skin", sid)
+		end)
+		local sw = Instance.new("Frame")
+		sw.Name = "Swatch"
+		sw.AnchorPoint = Vector2.new(0, 0.5)
+		sw.Position = UDim2.new(0, 8, 0.5, 0)
+		sw.Size = UDim2.fromOffset(18, 18)
+		sw.BackgroundColor3 = Color3.fromRGB(s.color[1], s.color[2], s.color[3])
+		sw.Parent = r.frame
+		corner(sw, 9)
+		r.label.Position = UDim2.new(0, 32, 0, 4)
+		r.label.Size = UDim2.new(0.62, -34, 1, -8)
+		skinRows[s.id] = r
+	end
+
+	local hdrStore = mkHeader(shopList, nextOrder())
+	local passRows: { [string]: Row } = {}
+	for _, key in ipairs(MonetizationConfig.PASS_ORDER) do
+		local r = mkRow(shopList, nextOrder(), COL.amber, 60)
+		r.button.Activated:Connect(function()
+			Effects.playClick()
+			remotes.monetizeRequest:FireServer("gamepass", key)
+		end)
+		passRows[key] = r
+	end
+	local prodRows: { [string]: Row } = {}
+	for _, key in ipairs(MonetizationConfig.PRODUCT_ORDER) do
+		local r = mkRow(shopList, nextOrder(), COL.blue)
+		r.button.Activated:Connect(function()
+			Effects.playClick()
+			remotes.monetizeRequest:FireServer("product", key)
+		end)
+		prodRows[key] = r
+	end
+
+	local hdrBadges = mkHeader(shopList, nextOrder())
+	local achLabels: { [string]: TextLabel } = {}
+	for _, a in ipairs(GameConfig.ACHIEVEMENTS) do
+		local f = rowFrame(shopList, nextOrder(), 34)
+		local l = mkLabel(f, "Label", COL.muted, Enum.Font.GothamMedium, 14)
+		l.TextXAlignment = Enum.TextXAlignment.Left
+		l.Position = UDim2.fromOffset(10, 3)
+		l.Size = UDim2.new(1, -20, 1, -6)
+		achLabels[a.id] = l
+	end
+
+	local codeFrame = rowFrame(shopList, nextOrder(), 52)
+	codeFrame.BackgroundTransparency = 1
 	local codeBox = Instance.new("TextBox")
-	codeBox.Size = UDim2.new(0.62, 0, 0, 32)
-	codeBox.Position = UDim2.new(0, 12, 1, -82)
-	codeBox.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
-	codeBox.TextColor3 = Color3.fromRGB(248, 250, 252)
-	codeBox.PlaceholderText = "PLANET14 / DEVORBIT"
+	codeBox.Name = "CodeBox"
+	codeBox.Position = UDim2.fromOffset(0, 4)
+	codeBox.Size = UDim2.new(0.6, -6, 0, 44)
+	codeBox.BackgroundColor3 = COL.panel2
+	codeBox.TextColor3 = COL.white
+	codeBox.PlaceholderColor3 = COL.muted
+	codeBox.ClearTextOnFocus = false
 	codeBox.Text = ""
 	codeBox.Font = Enum.Font.Gotham
-	codeBox.TextSize = 13
-	codeBox.Parent = shop
-	corner(codeBox, 8)
-	local btnRedeem = mkBtn(shop, "RedeemBtn", Localization.t(lang, "btn_redeem"), UDim2.new(0.32, 0, 0, 32), UDim2.new(0.65, 0, 1, -82), Color3.fromRGB(22, 163, 74))
-	btnRedeem.MouseButton1Click:Connect(function()
-		if #codeBox.Text > 0 then
-			remotes.shopAction:FireServer("code", codeBox.Text)
+	codeBox.TextSize = 15
+	codeBox.Parent = codeFrame
+	corner(codeBox, 10)
+	local btnRedeem = mkBtn(codeFrame, "Redeem", COL.green, 14)
+	btnRedeem.Position = UDim2.new(0.6, 0, 0, 4)
+	btnRedeem.Size = UDim2.new(0.4, 0, 0, 44)
+	btnRedeem.Activated:Connect(function()
+		local code = string.sub(codeBox.Text, 1, 32)
+		if #code > 0 then
+			Effects.playClick()
+			remotes.shopAction:FireServer("code", code)
 			codeBox.Text = ""
 		end
 	end)
-	local btnDaily = mkBtn(shop, "DailyBtn", if lang == "vi" then "ĐIỂM DANH" else "DAILY LOGIN", UDim2.new(0.46, 0, 0, 32), UDim2.new(0, 12, 1, -42), Color3.fromRGB(37, 99, 235))
-	btnDaily.MouseButton1Click:Connect(function()
-		remotes.shopAction:FireServer("daily", "")
-	end)
-	local btnQuest = mkBtn(shop, "QuestBtn", if lang == "vi" then "NHIỆM VỤ (0/3)" else "DAILY QUEST (0/3)", UDim2.new(0.46, 0, 0, 32), UDim2.new(0.51, 0, 1, -42), Color3.fromRGB(147, 51, 234))
-	btnQuest.MouseButton1Click:Connect(function()
-		remotes.shopAction:FireServer("quest", "")
-	end)
 
-	-- Help Modal song ngữ EN/VI
-	local helpModal = Instance.new("Frame")
-	helpModal.Name = "helpModal"
-	helpModal.AnchorPoint = Vector2.new(0.5, 0.5)
-	helpModal.Position = UDim2.new(0.5, 0, 0.5, 0)
-	helpModal.Size = UDim2.new(0.9, 0, 0, 210)
-	helpModal.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
-	helpModal.Visible = false
-	helpModal.Parent = gui
-	corner(helpModal, 14)
-	stroke(helpModal, Color3.fromRGB(52, 211, 153), 2)
-	local hmax = Instance.new("UISizeConstraint")
-	hmax.MaxSize = Vector2.new(430, 230)
-	hmax.Parent = helpModal
-
-	local helpText = Instance.new("TextLabel")
-	helpText.Size = UDim2.new(1, -24, 1, -54)
-	helpText.Position = UDim2.new(0, 12, 0, 12)
-	helpText.BackgroundTransparency = 1
-	helpText.TextColor3 = Color3.fromRGB(226, 232, 240)
-	helpText.Font = Enum.Font.Gotham
-	helpText.TextWrapped = true
-	helpText.TextSize = 13
-	helpText.TextYAlignment = Enum.TextYAlignment.Top
-	helpText.Text = Localization.t(lang, "help_body")
-	helpText.Parent = helpModal
-
-	local btnCloseHelp = mkBtn(helpModal, "CloseHelp", Localization.t(lang, "btn_close"), UDim2.new(0, 96, 0, 32), UDim2.new(0.5, -48, 1, -42), Color3.fromRGB(51, 65, 85))
-	btnCloseHelp.MouseButton1Click:Connect(function()
-		helpModal.Visible = false
-	end)
-
+	type Mode = "none" | "build" | "friends" | "shop" | "help"
+	local mode: Mode = "none"
 	local lastState: StatePayload? = nil
-	local function refreshShop(st: StatePayload)
-		shopHeader.Text = Localization.t(lang, "btn_shop")
-		closeShop.Text = Localization.t(lang, "btn_close")
-		btnRedeem.Text = Localization.t(lang, "btn_redeem")
-		btnDaily.Text = if lang == "vi" then "ĐIỂM DANH" else "DAILY LOGIN"
-		if st.playerData.dailyQuestClaimed then
-			btnQuest.Text = if lang == "vi" then "NHIỆM VỤ (ĐÃ NHẬN)" else "QUEST (CLAIMED)"
-		else
-			btnQuest.Text = (if lang == "vi" then "NHIỆM VỤ (" else "DAILY QUEST (") .. tostring(st.playerData.dailyQuestProgress) .. "/" .. tostring(st.playerData.dailyQuestGoal) .. ")"
+	local narrowNow = false
+	local touchNow = false
+	local refreshState: (StatePayload) -> () = function(_st: StatePayload) end
+
+	local function refreshStatic()
+		btnLang.Text = string.upper(lang)
+		btnSfx.Text = if Effects.isSfxEnabled() then T("btn_sfx_on") else T("btn_sfx_off")
+		btnHelp.Text = "?"
+		btnShop.Text = T("btn_shop")
+		for _, a in ipairs(rowA) do
+			a.btn.Text = if touchNow then stripKey(T(a.key)) else T(a.key)
 		end
-		for uId, info in pairs(upgButtons) do
-			local lvl = st.playerData.upgrades[uId] or 0
-			local label = if lang == "vi" then info.nameVi else info.nameEn
-			if lvl >= info.maxLevel then
-				info.btn.Text = label .. " [MAX]"
+		for _, a in ipairs(rowB) do
+			a.btn.Text = if touchNow then stripKey(T(a.key)) else T(a.key)
+		end
+		btnClose.Text = T("btn_close")
+		modalTitle.Text = if mode == "help"
+			then T("help_title")
+			elseif mode == "build" then T("sec_build")
+			elseif mode == "friends" then T("sec_friends")
+			else T("btn_shop")
+		helpText.Text = T("help_body")
+		hdrBuild.Text = T("sec_build")
+		hdrFriends.Text = T("sec_friends")
+		friendsNone.Text = T("tag_none")
+		recycleRow.label.Text = T("btn_recycle")
+		recycleRow.button.Text = stripKey(T("btn_recycle"))
+		hdrDaily.Text = T("btn_daily")
+		hdrQuests.Text = T("sec_quests")
+		hdrUpg.Text = T("sec_upgrades")
+		hdrSkins.Text = T("sec_skins")
+		hdrStore.Text = T("sec_store")
+		hdrBadges.Text = T("sec_badges")
+		codeBox.PlaceholderText = T("code_placeholder")
+		btnRedeem.Text = T("btn_redeem")
+		for key, r in pairs(prodRows) do
+			local spec = MonetizationConfig.DEV_PRODUCTS[key]
+			r.label.Text = nameOf(lang, spec.nameEn, spec.nameVi)
+			r.button.Text = tostring(spec.priceRobux) .. " R$"
+		end
+	end
+
+	local function setEnabled(b: TextButton, on: boolean, color: Color3)
+		b.BackgroundColor3 = if on then color else COL.gray
+		b.AutoButtonColor = on
+	end
+
+	local function refreshBuild(st: StatePayload)
+		local pd = st.playerData
+		local vip = pd.passes.vip_architect == true
+		local full = #pd.planet.buildings >= GameConfig.MAX_BUILD_NODES
+		for _, b in ipairs(GameConfig.BUILDINGS) do
+			local r = buildRows[b.id]
+			local ore = if vip then math.floor(b.ore * (1 - GameConfig.VIP_BUILD_DISCOUNT)) else b.ore
+			local afford = pd.ore >= ore and pd.crystal >= b.crystal
+			local count = 0
+			for _, id in ipairs(pd.planet.buildings) do
+				if id == b.id then
+					count += 1
+				end
+			end
+			r.label.Text = nameOf(lang, b.nameEn, b.nameVi)
+				.. (if count > 0 then " ×" .. tostring(count) else "")
+				.. "\n"
+				.. F("hud_gives", { b.o2, b.water, b.green, b.energy })
+			r.button.Text = F("hud_cost", { ore, b.crystal }) .. (if vip then "\n" .. T("tag_vip") else "")
+			setEnabled(r.button, afford and not full and pd.location == "HOME", COL.green)
+		end
+		setEnabled(recycleRow.button, #pd.planet.buildings > 0 and pd.location == "HOME", COL.red)
+	end
+
+	local function refreshFriends(st: StatePayload)
+		local list = st.neighbors
+		friendsNone.Visible = #list == 0
+		for i, fr in ipairs(friendRows) do
+			local n = list[i]
+			if n then
+				fr.frame.Visible = true
+				fr.userId = n.userId
+				fr.slot = n.slot
+				fr.label.Text = string.format("%s · %d%% · ♥ %d", n.name, n.terraformPct, n.likes)
+				fr.visit.Text = T("btn_visit")
+				fr.like.Text = if n.likedByMe then T("btn_liked") else T("btn_like")
+				setEnabled(fr.like, not n.likedByMe, COL.pink)
 			else
-				info.btn.Text = label .. " Lv." .. tostring(lvl) .. "/" .. tostring(info.maxLevel) .. " · " .. tostring(info.baseCost + lvl * info.stepCost) .. " Cr"
+				fr.frame.Visible = false
+				fr.userId = 0
+				fr.slot = 0
 			end
 		end
 	end
 
-	btnHelp.MouseButton1Click:Connect(function()
-		shop.Visible = false
-		helpModal.Visible = not helpModal.Visible
-	end)
-	btnShop.MouseButton1Click:Connect(function()
-		helpModal.Visible = false
-		shop.Visible = not shop.Visible
-		if shop.Visible and lastState then
-			refreshShop(lastState)
+	local function refreshShop(st: StatePayload)
+		local pd = st.playerData
+		dailyRow.label.Text = F("daily_streak", { pd.streak })
+		dailyRow.button.Text = if pd.dailyReady then T("btn_claim") else T("btn_daily_done")
+		setEnabled(dailyRow.button, pd.dailyReady, COL.blue)
+
+		for _, q in ipairs(pd.quests) do
+			local r = questRows[q.id]
+			if r then
+				local spec = nil :: GameConfig.QuestSpec?
+				for _, qs in ipairs(GameConfig.DAILY_QUESTS) do
+					if qs.id == q.id then
+						spec = qs
+					end
+				end
+				local nm = if spec then nameOf(lang, spec.nameEn, spec.nameVi) else q.id
+				r.label.Text = nm .. "  " .. tostring(math.min(q.progress, q.goal)) .. "/" .. tostring(q.goal) .. " · +" .. tostring(q.reward) .. " " .. T("tag_credits")
+				local done = q.progress >= q.goal
+				r.button.Text = if q.claimed then T("tag_done") elseif done then T("btn_claim") else T("tag_locked")
+				setEnabled(r.button, done and not q.claimed, COL.purple)
+			end
 		end
+
+		for _, u in ipairs(GameConfig.F2P_UPGRADES) do
+			local r = upgRows[u.id]
+			local lvl = pd.upgrades[u.id] or 0
+			r.label.Text = nameOf(lang, u.nameEn, u.nameVi) .. "  Lv." .. tostring(lvl) .. "/" .. tostring(u.maxLevel)
+			if lvl >= u.maxLevel then
+				r.button.Text = T("tag_max")
+				setEnabled(r.button, false, COL.amber)
+			else
+				local cost = u.baseCost + lvl * u.stepCost
+				r.button.Text = tostring(cost) .. " " .. T("tag_credits")
+				setEnabled(r.button, pd.credits >= cost, COL.amber)
+			end
+		end
+
+		for _, s in ipairs(GameConfig.SKINS) do
+			local r = skinRows[s.id]
+			r.label.Text = nameOf(lang, s.nameEn, s.nameVi)
+			local unlockFree = s.unlockAchievement ~= nil and pd.achievements[s.unlockAchievement :: string] == true
+			if pd.equippedSkin == s.id then
+				r.button.Text = T("btn_equipped")
+				setEnabled(r.button, false, COL.teal)
+			elseif pd.ownedSkins[s.id] or unlockFree then
+				r.button.Text = T("btn_equip")
+				setEnabled(r.button, true, COL.teal)
+			else
+				r.button.Text = tostring(s.cost) .. " " .. T("tag_credits")
+				setEnabled(r.button, pd.credits >= s.cost, COL.teal)
+			end
+		end
+
+		for key, r in pairs(passRows) do
+			local spec = MonetizationConfig.GAMEPASSES[key]
+			local owned = pd.passes[key] == true
+			r.label.Text = T("tag_pass") .. ": " .. nameOf(lang, spec.nameEn, spec.nameVi) .. "\n" .. nameOf(lang, spec.descEn, spec.descVi)
+			r.button.Text = if owned then T("tag_done") else tostring(spec.priceRobux) .. " R$"
+			setEnabled(r.button, not owned, COL.amber)
+		end
+
+		for _, a in ipairs(GameConfig.ACHIEVEMENTS) do
+			local l = achLabels[a.id]
+			local got = pd.achievements[a.id] == true
+			l.Text = (if got then "★ " else "☆ ") .. nameOf(lang, a.nameEn, a.nameVi) .. "  ·  " .. (if got then T("tag_done") else T("tag_locked"))
+			l.TextColor3 = if got then COL.gold else COL.muted
+		end
+	end
+
+	local function refreshModal()
+		local st = lastState
+		if not st then
+			return
+		end
+		if mode == "build" then
+			refreshBuild(st)
+		elseif mode == "friends" then
+			refreshFriends(st)
+		elseif mode == "shop" then
+			refreshShop(st)
+		end
+	end
+
+	-- ===== Bố cục theo kích thước màn hình =====
+	local function relayout()
+		local size = gui.AbsoluteSize
+		if size.X < 10 or size.Y < 10 then
+			return
+		end
+		local touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+		local inset = GuiService:GetGuiInset()
+		local L = HudLayout.compute(size.X, size.Y, touch, inset.Y)
+		local changed = narrowNow ~= L.narrow or touchNow ~= touch
+		narrowNow = L.narrow
+		touchNow = touch
+		compactNow = L.compact
+		place(top, L.topBar)
+		place(lblStatus, L.statusRect)
+		place(lblRes, L.resRect)
+		for i, b in ipairs(topBtns) do
+			place(b, L.topButtons[i])
+		end
+		place(terraBg, L.terraRect)
+		place(banner, L.banner)
+		place(toast, L.toast)
+		if toastBusy then
+			toast.Visible = toastVisible
+		else
+			idleToast()
+		end
+		for i, a in ipairs(rowA) do
+			place(a.btn, L.rowA[i])
+		end
+		for i, a in ipairs(rowB) do
+			place(a.btn, L.rowB[i])
+		end
+		place(modal, L.modal)
+		modal.Visible = modalOpen
+		if changed then
+			refreshStatic()
+			local st = lastState
+			if st then
+				refreshState(st)
+			end
+		end
+	end
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayout)
+	UserInputService.LastInputTypeChanged:Connect(relayout)
+
+	local function openMode(m: Mode)
+		if mode == m then
+			mode = "none"
+		else
+			mode = m
+		end
+		modalOpen = mode ~= "none"
+		modal.Visible = modalOpen
+		buildList.Visible = mode == "build"
+		friendsList.Visible = mode == "friends"
+		shopList.Visible = mode == "shop"
+		helpList.Visible = mode == "help"
+		refreshStatic()
+		refreshModal()
+	end
+
+	btnShop.Activated:Connect(function()
+		Effects.playClick()
+		openMode("shop")
 	end)
-	btnSfx.MouseButton1Click:Connect(function()
-		local nxt = not EffectsAndAudioController.isSfxEnabled()
-		EffectsAndAudioController.setSfxEnabled(nxt)
-		btnSfx.Text = if nxt then Localization.t(lang, "btn_sfx_on") else Localization.t(lang, "btn_sfx_off")
+	btnHelp.Activated:Connect(function()
+		Effects.playClick()
+		openMode("help")
 	end)
-	btnLang.MouseButton1Click:Connect(function()
+	btnClose.Activated:Connect(function()
+		openMode("none")
+	end)
+	btnSfx.Activated:Connect(function()
+		Effects.setSfxEnabled(not Effects.isSfxEnabled())
+		Effects.playClick()
+		refreshStatic()
+	end)
+
+	-- ===== Hành động =====
+	local mineHeld = false
+	local lastMineFire = 0
+	local function fireMine()
+		local now = os.clock()
+		if now - lastMineFire < GameConfig.MINE_COOLDOWN + 0.02 then
+			return
+		end
+		lastMineFire = now
+		remotes.mineResource:FireServer()
+	end
+	local function fireTrade()
+		remotes.tradeAction:FireServer()
+		Effects.playTone(1.3, 0.25)
+	end
+	local function fly(dest: string)
+		Effects.playSwoosh(1.2)
+		remotes.flyTo:FireServer(dest)
+	end
+
+	local mineBtn = rowA[1].btn
+	mineBtn.MouseButton1Down:Connect(function()
+		mineHeld = true
+		fireMine()
+	end)
+	mineBtn.MouseButton1Up:Connect(function()
+		mineHeld = false
+	end)
+	mineBtn.MouseLeave:Connect(function()
+		mineHeld = false
+	end)
+	rowA[2].btn.Activated:Connect(function()
+		Effects.playClick()
+		openMode("build")
+	end)
+	rowA[3].btn.Activated:Connect(fireTrade)
+	rowB[1].btn.Activated:Connect(function()
+		fly("home")
+	end)
+	rowB[2].btn.Activated:Connect(function()
+		fly("hub")
+	end)
+	rowB[3].btn.Activated:Connect(function()
+		fly("solaria")
+	end)
+	rowB[4].btn.Activated:Connect(function()
+		Effects.playClick()
+		openMode("friends")
+	end)
+
+	-- ===== Cập nhật theo StateSync =====
+	local solariaReadyAt = 0
+
+	refreshState = function(st: StatePayload)
+		local pd = st.playerData
+		local p = pd.planet
+		local locTxt = T("hud_loc_" .. pd.location)
+		if pd.location == "HOME" and p.slot > 0 then
+			locTxt ..= " #" .. tostring(p.slot)
+		end
+		lblStatus.Text = locTxt
+		lblRes.Text = if narrowNow
+			then string.format("%d · %d · %d Cr", pd.ore, pd.crystal, pd.credits)
+			else F("hud_res", { pd.ore, pd.crystal, pd.credits })
+		terraFill.Size = UDim2.fromScale(math.clamp(p.terraformPct / 100, 0, 1), 1)
+		terraFill.BackgroundColor3 = if p.terraformPct >= 100 then COL.gold elseif p.terraformPct >= 50 then COL.green else COL.teal
+		local terraTxt = F("hud_terraform", { p.terraformPct })
+		if not narrowNow then
+			terraTxt ..= "  ·  " .. F("hud_stats", { p.oxygen, p.water, p.greenery, p.energy })
+		end
+		terraLbl.Text = terraTxt
+		terraLbl.TextColor3 = if p.terraformPct >= 100 then COL.ink else COL.white
+		banner.Text = if lang == "vi" then st.bannerVi else st.bannerEn
+		bannerText = banner.Text
+		if not toastBusy then
+			idleToast()
+		end
+
+		local home = pd.location == "HOME"
+		setEnabled(rowA[1].btn, home, COL.amber)
+		local hasBeacon = table.find(p.buildings, "beacon") ~= nil
+		setEnabled(rowA[3].btn, (pd.location == "HUB" or hasBeacon) and pd.ore >= GameConfig.TRADE_BATCH, COL.purple)
+		setEnabled(rowB[1].btn, p.slot > 0, COL.teal)
+		solariaReadyAt = os.clock() + pd.solariaReadyIn
+		refreshModal()
+	end
+
+	btnLang.Activated:Connect(function()
 		lang = if lang == "en" then "vi" else "en"
-		btnLang.Text = string.upper(lang)
-		btnSfx.Text = if EffectsAndAudioController.isSfxEnabled() then Localization.t(lang, "btn_sfx_on") else Localization.t(lang, "btn_sfx_off")
-		btnMine.Text = Localization.t(lang, "btn_mine")
-		btnTrade.Text = Localization.t(lang, "btn_trade")
-		btnHome.Text = Localization.t(lang, "btn_fly_home")
-		btnHub.Text = Localization.t(lang, "btn_fly_hub")
-		btnAi.Text = Localization.t(lang, "btn_fly_ai")
-		btnShop.Text = Localization.t(lang, "btn_shop")
-		helpText.Text = Localization.t(lang, "help_body")
-		btnCloseHelp.Text = Localization.t(lang, "btn_close")
-		shopHeader.Text = Localization.t(lang, "btn_shop")
-		closeShop.Text = Localization.t(lang, "btn_close")
-		btnRedeem.Text = Localization.t(lang, "btn_redeem")
-		btnDaily.Text = if lang == "vi" then "ĐIỂM DANH" else "DAILY LOGIN"
-		for _, item in ipairs(bButtons) do
-			item.btn.Text = (if lang == "vi" then item.vi else item.en) .. "\n(" .. tostring(item.cost) .. " Ore)"
-		end
-		if lastState then
-			refreshShop(lastState)
-			banner.Text = if lang == "vi" then lastState.bannerVi else lastState.bannerEn
+		Effects.playClick()
+		refreshStatic()
+		local st = lastState
+		if st then
+			refreshState(st)
 		end
 		remotes.setLanguage:FireServer(lang)
 	end)
 
+	RunService.Heartbeat:Connect(function()
+		local now = os.clock()
+		if mineHeld then
+			fireMine()
+		end
+		local mcd = math.max(0, GameConfig.MINE_COOLDOWN - (now - lastMineFire))
+		rowA[1].cd.Visible = mcd > 0.05
+		rowA[1].cd.Text = ""
+		local sol = math.max(0, solariaReadyAt - now)
+		rowB[3].cd.Visible = sol > 0.5
+		rowB[3].cd.Text = tostring(math.ceil(sol)) .. "s"
+	end)
+
 	remotes.stateSync.OnClientEvent:Connect(function(payload: unknown)
+		if type(payload) ~= "table" then
+			return
+		end
 		local st = payload :: StatePayload
 		lastState = st
-		local pl = st.playerData.planet
-		lblStatus.Text = "TERRAFORM " .. tostring(pl.terraformPct) .. "% (" .. tostring(#pl.buildings) .. "/12)"
-		lblRes.Text = tostring(st.playerData.ore) .. " Ore | " .. tostring(st.playerData.credits) .. " Cr"
-		banner.Text = if lang == "vi" then st.bannerVi else st.bannerEn
-		if shop.Visible then
-			refreshShop(st)
-		end
+		refreshState(st)
 	end)
 
 	remotes.toastNotify.OnClientEvent:Connect(function(msg: unknown)
 		if type(msg) == "string" then
-			showToast(msg :: string)
+			showToast(msg :: string, COL.green)
 		end
 	end)
+
+	local function hrpPos(): Vector3?
+		local ch = plr.Character
+		local hrp = if ch then ch:FindFirstChild("HumanoidRootPart") else nil
+		if hrp and hrp:IsA("BasePart") then
+			return hrp.Position
+		end
+		return nil
+	end
+
+	remotes.fxCue.OnClientEvent:Connect(function(raw: unknown)
+		if type(raw) ~= "table" then
+			return
+		end
+		local cue = raw :: FxCue
+		local text = if lang == "vi" then cue.textVi else cue.textEn
+		local pos = Vector3.new(cue.x or 0, cue.y or 0, cue.z or 0)
+		local hasPos = pos.Magnitude > 0.01
+		if cue.kind == "mine" then
+			Effects.playTone(1.5 + cue.strength * 0.4, 0.22)
+			local from = hrpPos()
+			if from and hasPos then
+				WorldFx.beam(from, pos, Color3.fromRGB(192, 132, 252))
+			end
+			local at = if hasPos then pos elseif from then from else nil
+			if at and text ~= "" then
+				WorldFx.floatText(at, text, if cue.strength >= 1 then COL.sky else COL.gold)
+			end
+		elseif cue.kind == "build" then
+			if hasPos then
+				WorldFx.puff(pos, COL.lime, 9)
+			end
+			Effects.playJingle({ 1.2, 1.5 })
+		elseif cue.kind == "terraform" then
+			Effects.flash(COL.gold, 0.45)
+			Effects.playJingle({ 1.0, 1.25, 1.5, 2.0 })
+			showBigTitle(F("hud_terraform", { 100 }) .. "!")
+		elseif cue.kind == "meteor" then
+			if hasPos then
+				WorldFx.meteorShower(pos, math.max(cue.radius, 4), cue.strength)
+				local me = hrpPos()
+				if me and (me - pos).Magnitude < cue.radius + 40 then
+					Effects.shake(0.25, 0.8)
+				end
+			end
+		elseif cue.kind == "like" then
+			if hasPos then
+				WorldFx.heart(pos)
+			end
+			Effects.playTone(1.8, 0.2)
+		elseif cue.kind == "warp" then
+			Effects.flash(COL.sky, 0.5)
+		elseif cue.kind == "shake" then
+			Effects.shake(cue.strength, 0.45)
+		elseif cue.kind == "flash" then
+			Effects.flash(Color3.new(1, 1, 1), cue.strength)
+		elseif cue.kind == "achievement" then
+			Effects.playJingle({ 1.5, 1.9 })
+			if text ~= "" then
+				showToast("★ " .. text, COL.amber)
+			end
+		end
+	end)
+
+	-- Phím tắt PC + tay cầm (A = nhảy mặc định nên dùng X / Y / R1 / D-pad)
+	UserInputService.InputBegan:Connect(function(inp: InputObject, gp: boolean)
+		if gp then
+			return
+		end
+		local k = inp.KeyCode
+		if k == Enum.KeyCode.E or k == Enum.KeyCode.ButtonX then
+			mineHeld = true
+			fireMine()
+		elseif k == Enum.KeyCode.B or k == Enum.KeyCode.ButtonY then
+			openMode("build")
+		elseif k == Enum.KeyCode.R or k == Enum.KeyCode.ButtonR1 then
+			fireTrade()
+		elseif k == Enum.KeyCode.One or k == Enum.KeyCode.DPadUp then
+			fly("home")
+		elseif k == Enum.KeyCode.Two or k == Enum.KeyCode.DPadLeft then
+			fly("hub")
+		elseif k == Enum.KeyCode.Three or k == Enum.KeyCode.DPadRight then
+			fly("solaria")
+		elseif k == Enum.KeyCode.Four or k == Enum.KeyCode.DPadDown then
+			openMode("friends")
+		elseif k == Enum.KeyCode.ButtonSelect then
+			openMode("shop")
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(inp: InputObject)
+		if inp.KeyCode == Enum.KeyCode.E or inp.KeyCode == Enum.KeyCode.ButtonX then
+			mineHeld = false
+		end
+	end)
+
+	refreshStatic()
+	relayout()
+	toast.Visible = false
+	modal.Visible = false
 end
 
 return HudController

@@ -1,6 +1,7 @@
 --!strict
 -- src/server/MonetizationService.luau
--- GamePass/DevProduct F2P với chốt chặn LIVE assetId <= 0
+-- GamePass/DevProduct F2P với chốt chặn LIVE (assetId <= 0 thì không bao giờ gọi Marketplace),
+-- ghi PurchaseId vào DataStore trước khi trả PurchaseGranted (không cộng đôi sau khi server khởi động lại).
 
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
@@ -10,52 +11,69 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MonetizationConfig = require(Shared:WaitForChild("MonetizationConfig"))
 
 export type Hooks = {
-	grantResources: (player: Player, ore: number, credits: number) -> (),
-	notify: (player: Player, msg: string) -> (),
+	grantProduct: (player: Player, credits: number, ore: number) -> (),
+	notify: (player: Player, key: string, args: { string | number }) -> (),
+	hasPurchase: (player: Player, purchaseId: string) -> boolean,
+	recordPurchase: (player: Player, purchaseId: string) -> boolean,
+	isLoaded: (player: Player) -> boolean,
+	onPassUnlocked: (player: Player, passKey: string) -> (),
+	langOf: (player: Player) -> "en" | "vi",
 }
 
 local MonetizationService = {}
 local passCache: { [number]: { [string]: boolean } } = {}
-local receipts: { [string]: boolean } = {}
 local hooksRef: Hooks? = nil
+
+local function cacheFor(userId: number): { [string]: boolean }
+	local c = passCache[userId]
+	if not c then
+		c = {}
+		passCache[userId] = c
+	end
+	return c
+end
+
+local function label(hooks: Hooks, plr: Player, en: string, vi: string): string
+	return if hooks.langOf(plr) == "vi" then vi else en
+end
+
+local function unlockPass(plr: Player, passKey: string)
+	cacheFor(plr.UserId)[passKey] = true
+	local hooks = hooksRef
+	if hooks then
+		hooks.onPassUnlocked(plr, passKey)
+	end
+end
 
 function MonetizationService.init(hooks: Hooks)
 	hooksRef = hooks
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(plr: Player, passId: number, purchased: boolean)
-		if not purchased then
+		if not purchased or passId <= 0 then
 			return
 		end
-		local c = passCache[plr.UserId]
-		if not c then
-			c = {}
-			passCache[plr.UserId] = c
-		end
 		for passKey, spec in pairs(MonetizationConfig.GAMEPASSES) do
-			if spec.assetId == passId and passId > 0 then
-				c[passKey] = true
-				if hooksRef then
-					hooksRef.notify(plr, "Unlocked " .. spec.nameEn .. "!")
-				end
+			if spec.assetId == passId then
+				unlockPass(plr, passKey)
+				hooks.notify(plr, "msg_pass_unlocked", { label(hooks, plr, spec.nameEn, spec.nameVi) })
 			end
 		end
 	end)
 	MarketplaceService.ProcessReceipt = function(info: { PlayerId: number, ProductId: number, PurchaseId: string }): Enum.ProductPurchaseDecision
-		if receipts[info.PurchaseId] then
-			return Enum.ProductPurchaseDecision.PurchaseGranted
-		end
 		local plr = Players:GetPlayerByUserId(info.PlayerId)
-		if not plr or not hooksRef then
+		if not plr or not hooks.isLoaded(plr) then
 			return Enum.ProductPurchaseDecision.NotProcessedYet
 		end
-		for prodKey, prod in pairs(MonetizationConfig.DEV_PRODUCTS) do
-			if prod.assetId == info.ProductId and prod.assetId > 0 then
-				if prodKey == "ore_bundle" then
-					hooksRef.grantResources(plr, 100, 0)
-				else
-					hooksRef.grantResources(plr, 0, prod.credits)
+		if hooks.hasPurchase(plr, info.PurchaseId) then
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+		for _, prod in pairs(MonetizationConfig.DEV_PRODUCTS) do
+			if prod.assetId > 0 and prod.assetId == info.ProductId then
+				hooks.grantProduct(plr, prod.credits, prod.ore)
+				-- chỉ báo "đã giao" khi đã ghi được PurchaseId; lưu lỗi thì Roblox gọi lại và hasPurchase chặn cộng đôi
+				if not hooks.recordPurchase(plr, info.PurchaseId) then
+					return Enum.ProductPurchaseDecision.NotProcessedYet
 				end
-				receipts[info.PurchaseId] = true
-				hooksRef.notify(plr, "Purchased: " .. prod.nameEn)
+				hooks.notify(plr, "msg_purchased", { label(hooks, plr, prod.nameEn, prod.nameVi) })
 				return Enum.ProductPurchaseDecision.PurchaseGranted
 			end
 		end
@@ -64,20 +82,17 @@ function MonetizationService.init(hooks: Hooks)
 end
 
 function MonetizationService.preloadPlayerPasses(plr: Player)
-	local cache: { [string]: boolean } = {}
-	passCache[plr.UserId] = cache
-	task.spawn(function()
-		for passKey, spec in pairs(MonetizationConfig.GAMEPASSES) do
-			if spec.assetId > 0 then
-				local ok, owns = pcall(function()
-					return MarketplaceService:UserOwnsGamePassAsync(plr.UserId, spec.assetId)
-				end)
-				if ok and owns == true and plr.Parent ~= nil then
-					cache[passKey] = true
-				end
+	local cache = cacheFor(plr.UserId)
+	for passKey, spec in pairs(MonetizationConfig.GAMEPASSES) do
+		if spec.assetId > 0 then
+			local ok, owns = pcall(function()
+				return MarketplaceService:UserOwnsGamePassAsync(plr.UserId, spec.assetId)
+			end)
+			if ok and owns == true then
+				cache[passKey] = true
 			end
 		end
-	end)
+	end
 end
 
 function MonetizationService.hasGamepass(plr: Player, passKey: string): boolean
@@ -86,44 +101,36 @@ function MonetizationService.hasGamepass(plr: Player, passKey: string): boolean
 end
 
 function MonetizationService.handleRequest(plr: Player, kind: string, key: string)
-	if not hooksRef then
+	local hooks = hooksRef
+	if not hooks then
 		return
 	end
 	if kind == "gamepass" then
 		local spec = MonetizationConfig.GAMEPASSES[key]
-		if not spec then
+		if spec == nil then
 			return
 		end
 		if spec.assetId <= 0 then
 			if MonetizationConfig.canUseStudioFreeTest() then
-				local c = passCache[plr.UserId]
-				if not c then
-					c = {}
-					passCache[plr.UserId] = c
-				end
-				c[key] = true
-				hooksRef.notify(plr, "[STUDIO TEST] Unlocked " .. spec.nameEn)
+				unlockPass(plr, key)
+				hooks.notify(plr, "msg_studio_pass", { label(hooks, plr, spec.nameEn, spec.nameVi) })
 			else
-				hooksRef.notify(plr, "GamePass not configured (LIVE guard).")
+				hooks.notify(plr, "msg_live_guard", {})
 			end
 			return
 		end
 		MarketplaceService:PromptGamePassPurchase(plr, spec.assetId)
 	elseif kind == "product" then
 		local prod = MonetizationConfig.DEV_PRODUCTS[key]
-		if not prod then
+		if prod == nil then
 			return
 		end
 		if prod.assetId <= 0 then
 			if MonetizationConfig.canUseStudioFreeTest() then
-				if key == "ore_bundle" then
-					hooksRef.grantResources(plr, 100, 0)
-				else
-					hooksRef.grantResources(plr, 0, prod.credits)
-				end
-				hooksRef.notify(plr, "[STUDIO TEST] Granted " .. prod.nameEn)
+				hooks.grantProduct(plr, prod.credits, prod.ore)
+				hooks.notify(plr, "msg_studio_product", { label(hooks, plr, prod.nameEn, prod.nameVi) })
 			else
-				hooksRef.notify(plr, "DevProduct not configured (LIVE guard).")
+				hooks.notify(plr, "msg_live_guard", {})
 			end
 			return
 		end

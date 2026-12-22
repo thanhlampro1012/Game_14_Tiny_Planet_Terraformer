@@ -1,11 +1,26 @@
 #!/usr/bin/env python3
-"""Biên dịch đồng bộ 3 lớp chuẩn Rojo 7.4.4 cho Game 14: Tiny Planet Terraformer."""
+"""Biên dịch đồng bộ 3 lớp chuẩn Rojo 7.4.4 cho Game 14: Tiny Planet Terraformer.
+
+Nguồn map duy nhất: tools/map_data.py → sinh
+  - src/shared/MapLayout.luau (dữ liệu để MapBuilder dựng khi chạy bằng Rojo)
+  - src/shared/WorldData.luau (tâm/bán kính hành tinh, 12 hướng node, đường bay tàu)
+  - Workspace.TinyPlanetMap trong *_MVP.rbxlx
+  - STUDIO_COMMAND_BAR_BUILD_MAP.luau
+rồi đóng gói toàn bộ mã nguồn src/ vào .rbxlx / .rbxmx và sourcemap.json.
+"""
 from __future__ import annotations
 
 import json
-import math
+import sys
 from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
 from xml.sax.saxutils import escape
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import map_data as md  # noqa: E402
+from map_data import P, build_layout, rot_matrix  # noqa: E402
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = PROJECT_ROOT / "src"
@@ -13,6 +28,18 @@ PROJECT_NAME = "Game_14_Tiny_Planet_Terraformer"
 RBXLX_OUT = PROJECT_ROOT / f"{PROJECT_NAME}_MVP.rbxlx"
 RBXMX_OUT = PROJECT_ROOT / f"{PROJECT_NAME}_Package.rbxmx"
 SOURCEMAP_OUT = PROJECT_ROOT / "sourcemap.json"
+MAPLAYOUT_OUT = SRC_DIR / "shared" / "MapLayout.luau"
+WORLDDATA_OUT = SRC_DIR / "shared" / "WorldData.luau"
+MAP_FOLDER = "TinyPlanetMap"
+COMMAND_BAR_OUT = PROJECT_ROOT / "STUDIO_COMMAND_BAR_BUILD_MAP.luau"
+
+MAT = {
+    "Plastic": 256, "SmoothPlastic": 272, "Neon": 288, "Wood": 512, "WoodPlanks": 528, "Marble": 784, "Slate": 800,
+    "Concrete": 816, "Granite": 832, "Brick": 848, "Foil": 1072, "DiamondPlate": 1056, "Metal": 1088, "Grass": 1280, "Fabric": 1312,
+    "Ice": 1536, "Glass": 1568, "ForceField": 1584, "Cardboard": 2304, "Carpet": 2305, "CeramicTiles": 2306, "Leather": 2309,
+    "Plaster": 2310, "Rubber": 2311,
+}
+SHAPE = {"Ball": 0, "Block": 1, "Cylinder": 2}
 
 
 class RefGen:
@@ -28,55 +55,255 @@ def cdata(raw: str) -> str:
     return f"<![CDATA[{raw.replace(']]>', ']]]]><![CDATA[>')}]]>"
 
 
-def rgb_f(r: int, g: int, b: int) -> tuple[float, float, float]:
-    return (round(r / 255.0, 6), round(g / 255.0, 6), round(b / 255.0, 6))
+def num(v: float) -> str:
+    s = f"{v:.4f}".rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
 
 
-MAT = {"SmoothPlastic": 272, "Neon": 288, "Slate": 800, "Metal": 1088, "Grass": 1280, "ForceField": 1584}
+# ---------------------------------------------------------------------------
+# 1) MapLayout.luau + Command Bar
+# ---------------------------------------------------------------------------
+def luau_entry(p: P) -> str:
+    def t3(v: tuple[float, ...]) -> str:
+        return "{ " + ", ".join(num(x) for x in v) + " }"
+
+    return (
+        f'\t{{ n = "{p.name}", c = "{p.cls}", g = "{p.group}", s = {t3(p.size)}, p = {t3(p.pos)}, r = {t3(p.rot)}, '
+        f'col = {t3(p.color)}, m = "{p.mat}", sh = "{p.shape}", cc = {"true" if p.collide else "false"}, t = {num(p.transp)}, pr = {"true" if p.primary else "false"} }},'
+    )
 
 
-def part_xml(ref: RefGen, cls: str, name: str, size: tuple[float, float, float], pos: tuple[float, float, float], rgb: tuple[int, int, int], mat: str = "SmoothPlastic", collide: bool = True, transp: float = 0.0, shape: int | None = None) -> str:
-    cr, cg, cb = rgb_f(*rgb)
-    st = f'\n        <token name="shape">{shape}</token>' if shape is not None else ""
-    spawn_tags = '\n        <bool name="Neutral">true</bool><bool name="Enabled">true</bool>' if cls == "SpawnLocation" else ""
-    return f"""    <Item class="{cls}" referent="{ref.next()}">
-      <Properties>
-        <string name="Name">{escape(name)}</string>
-        <bool name="Anchored">true</bool><bool name="CanCollide">{'true' if collide else 'false'}</bool>
-        <float name="Transparency">{transp:.3f}</float><token name="Material">{MAT.get(mat, 272)}</token>{st}{spawn_tags}
-        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
-        <Color3 name="Color"><R>{cr}</R><G>{cg}</G><B>{cb}</B></Color3>
-        <Vector3 name="size"><X>{size[0]:.3f}</X><Y>{size[1]:.3f}</Y><Z>{size[2]:.3f}</Z></Vector3>
-        <CoordinateFrame name="CFrame"><X>{pos[0]:.3f}</X><Y>{pos[1]:.3f}</Y><Z>{pos[2]:.3f}</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
-      </Properties>
-    </Item>
-"""
+ENTRY_TYPE = "export type Entry = {\n\tn: string,\n\tc: string,\n\tg: string,\n\ts: { number },\n\tp: { number },\n\tr: { number },\n\tcol: { number },\n\tm: string,\n\tsh: string,\n\tcc: boolean,\n\tt: number,\n\tpr: boolean,\n}\n"
+
+BUILDER_LUAU = '''local MATERIALS: { [string]: Enum.Material } = {
+	Plastic = Enum.Material.Plastic,
+	SmoothPlastic = Enum.Material.SmoothPlastic,
+	Neon = Enum.Material.Neon,
+	Wood = Enum.Material.Wood,
+	WoodPlanks = Enum.Material.WoodPlanks,
+	Marble = Enum.Material.Marble,
+	Slate = Enum.Material.Slate,
+	Concrete = Enum.Material.Concrete,
+	Granite = Enum.Material.Granite,
+	Brick = Enum.Material.Brick,
+	Foil = Enum.Material.Foil,
+	DiamondPlate = Enum.Material.DiamondPlate,
+	Metal = Enum.Material.Metal,
+	Grass = Enum.Material.Grass,
+	Fabric = Enum.Material.Fabric,
+	Ice = Enum.Material.Ice,
+	Glass = Enum.Material.Glass,
+	ForceField = Enum.Material.ForceField,
+	Cardboard = Enum.Material.Cardboard,
+	Carpet = Enum.Material.Carpet,
+	CeramicTiles = Enum.Material.CeramicTiles,
+	Leather = Enum.Material.Leather,
+	Plaster = Enum.Material.Plaster,
+	Rubber = Enum.Material.Rubber,
+}
+
+local SHAPES: { [string]: Enum.PartType } = {
+	Ball = Enum.PartType.Ball,
+	Block = Enum.PartType.Block,
+	Cylinder = Enum.PartType.Cylinder,
+}
+
+local function groupFor(root: Instance, path: string): Instance
+	if path == "" then
+		return root
+	end
+	local cur: Instance = root
+	for seg in string.gmatch(path, "[^/]+") do
+		local isModel = string.sub(seg, 1, 1) == "@"
+		local name = if isModel then string.sub(seg, 2) else seg
+		local nextInst = cur:FindFirstChild(name)
+		if not nextInst then
+			local created: Instance = if isModel then Instance.new("Model") else Instance.new("Folder")
+			created.Name = name
+			created.Parent = cur
+			nextInst = created
+		end
+		cur = nextInst :: Instance
+	end
+	return cur
+end
+
+local function buildEntries(root: Instance, entries: { Entry })
+	for _, e in ipairs(entries) do
+		local parent = groupFor(root, e.g)
+		local part: Part = if e.c == "SpawnLocation" then Instance.new("SpawnLocation") else Instance.new("Part")
+		part.Name = e.n
+		part.Anchored = true
+		part.CanCollide = e.cc
+		part.CanTouch = e.cc
+		part.CanQuery = e.cc
+		part.Transparency = e.t
+		part.Material = MATERIALS[e.m] or Enum.Material.SmoothPlastic
+		part.Shape = SHAPES[e.sh] or Enum.PartType.Block
+		part.Color = Color3.fromRGB(e.col[1], e.col[2], e.col[3])
+		part.Size = Vector3.new(e.s[1], e.s[2], e.s[3])
+		part.CFrame = CFrame.new(e.p[1], e.p[2], e.p[3]) * CFrame.Angles(math.rad(e.r[1]), math.rad(e.r[2]), math.rad(e.r[3]))
+		part.TopSurface = Enum.SurfaceType.Smooth
+		part.BottomSurface = Enum.SurfaceType.Smooth
+		if part:IsA("SpawnLocation") then
+			part.Neutral = true
+			part.Enabled = true
+		end
+		part.Parent = parent
+		if e.pr and parent:IsA("Model") then
+			parent.PrimaryPart = part
+		end
+	end
+end
+'''
+
+
+def write_map_layout(layout: list[P]) -> str:
+    body = "\n".join(luau_entry(p) for p in layout)
+    txt = (
+        "--!strict\n"
+        "-- src/shared/MapLayout.luau\n"
+        "-- TỰ SINH bởi tools/build_roblox_artifacts.py từ tools/map_data.py — KHÔNG SỬA TAY.\n"
+        f"-- {len(layout)} khối: Trạm Chợ, 4 tiểu hành tinh (12 node/hành tinh), Solaria-7, Bảng Xếp Hạng 3D, tàu con thoi.\n\n"
+        f"{ENTRY_TYPE}\n"
+        "local MapLayout: { Entry } = {\n"
+        f"{body}\n"
+        "}\n\n"
+        "return MapLayout\n"
+    )
+    MAPLAYOUT_OUT.write_text(txt, encoding="utf-8", newline="\n")
+    return txt
+
+
+def v3(v: tuple[float, float, float]) -> str:
+    return f"{{ x = {num(v[0])}, y = {num(v[1])}, z = {num(v[2])} }}"
+
+
+def world_data_text() -> str:
+    def lst(vs: list[tuple[float, float, float]]) -> str:
+        return "{\n" + "".join(f"\t\t{v3(v)},\n" for v in vs) + "\t}"
+
+    txt = (
+        "--!strict\n"
+        "-- src/shared/WorldData.luau\n"
+        "-- TỰ SINH bởi tools/build_roblox_artifacts.py từ tools/map_data.py — KHÔNG SỬA TAY.\n"
+        "-- Hình học dùng chung cho server, client và test: tâm/bán kính hành tinh, 12 hướng node, đường bay tàu.\n\n"
+        "export type V3 = { x: number, y: number, z: number }\n\n"
+        "local WorldData = {\n"
+        f"\tMAP_FOLDER = \"{MAP_FOLDER}\",\n"
+        f"\tPLANET_RADIUS = {num(md.PLANET_R)},\n"
+        f"\tATMO_SCALE = {num(md.ATMO_SCALE)},\n"
+        f"\tPAD_DIAMETER = {num(md.PAD_DIAMETER)},\n"
+        f"\tPLANET_CENTERS = {lst(md.PLANET_CENTERS)} :: {{ V3 }},\n"
+        f"\tSOLARIA_CENTER = {v3(md.SOLARIA_CENTER)} :: V3,\n"
+        f"\tSOLARIA_RADIUS = {num(md.SOLARIA_R)},\n"
+        f"\tHUB_CENTER = {v3(md.HUB_CENTER)} :: V3,\n"
+        f"\tHUB_RADIUS = {num(md.HUB_RADIUS)},\n"
+        f"\tHUB_TOP_Y = {num(md.HUB_TOP_Y)},\n"
+        f"\tLEADERBOARD_POS = {v3(md.LEADERBOARD_POS)} :: V3,\n"
+        f"\tNODE_DIRS = {lst(md.icosa_dirs())} :: {{ V3 }},\n"
+        f"\tSHUTTLE_PATH = {lst(md.SHUTTLE_PATH)} :: {{ V3 }},\n"
+        "}\n\n"
+        "return WorldData\n"
+    )
+    return txt
+
+
+def write_world_data() -> str:
+    txt = world_data_text()
+    WORLDDATA_OUT.write_text(txt, encoding="utf-8", newline="\n")
+    return txt
+
+
+def write_command_bar(layout: list[P]) -> None:
+    body = "\n".join(luau_entry(p) for p in layout)
+    txt = (
+        "--!strict\n"
+        "-- STUDIO_COMMAND_BAR_BUILD_MAP.luau — TỰ SINH từ tools/map_data.py (KHÔNG SỬA TAY)\n"
+        "-- Dán toàn bộ vào Command Bar của Roblox Studio (chế độ Edit) để dựng lại Workspace.TinyPlanetMap.\n"
+        "-- Các khối chính: CentralHubDeck, TradeTerminal, LeaderboardBoard, ShuttleDockPad, WarpBeacon_1..4,\n"
+        "-- PlanetCore_1..4, PlanetAtmo_*, PlanetPad_*, PlanetNode_<slot>_1..12, OreCrystal_*, SolariaCore, Shuttle.\n\n"
+        f"{ENTRY_TYPE}\n"
+        f"{BUILDER_LUAU}\n"
+        "local ENTRIES: { Entry } = {\n"
+        f"{body}\n"
+        "}\n\n"
+        f'local old = workspace:FindFirstChild("{MAP_FOLDER}")\n'
+        "if old then\n\told:Destroy()\nend\n"
+        'local root = Instance.new("Folder")\n'
+        f'root.Name = "{MAP_FOLDER}"\n'
+        "buildEntries(root, ENTRIES)\n"
+        "root.Parent = workspace\n"
+        f'print("[TinyPlanet] Đã dựng " .. tostring(#ENTRIES) .. " khối vào Workspace.{MAP_FOLDER}")\n'
+    )
+    COMMAND_BAR_OUT.write_text(txt, encoding="utf-8", newline="\n")
+
+
+# ---------------------------------------------------------------------------
+# 2) Workspace XML
+# ---------------------------------------------------------------------------
+def part_xml(ref: RefGen, p: P, indent: str) -> tuple[str, str]:
+    r = rot_matrix(p.rot)
+    cr, cg, cb = (round(c / 255.0, 6) for c in p.color)
+    spawn = '<bool name="Neutral">true</bool><bool name="Enabled">true</bool>' if p.cls == "SpawnLocation" else ""
+    can_query = "true" if p.collide else "false"
+    rid = ref.next()
+    xml = (
+        f'{indent}<Item class="{p.cls}" referent="{rid}"><Properties>'
+        f'<string name="Name">{escape(p.name)}</string>'
+        f'<bool name="Anchored">true</bool><bool name="CanCollide">{"true" if p.collide else "false"}</bool>'
+        f'<bool name="CanTouch">{"true" if p.collide else "false"}</bool><bool name="CanQuery">{can_query}</bool>'
+        f'<float name="Transparency">{p.transp:.3f}</float><token name="Material">{MAT.get(p.mat, 272)}</token>'
+        f'<token name="shape">{SHAPE[p.shape]}</token>{spawn}'
+        f'<token name="TopSurface">0</token><token name="BottomSurface">0</token>'
+        f"<Color3 name=\"Color\"><R>{cr}</R><G>{cg}</G><B>{cb}</B></Color3>"
+        f'<Vector3 name="size"><X>{num(p.size[0])}</X><Y>{num(p.size[1])}</Y><Z>{num(p.size[2])}</Z></Vector3>'
+        f'<CoordinateFrame name="CFrame"><X>{num(p.pos[0])}</X><Y>{num(p.pos[1])}</Y><Z>{num(p.pos[2])}</Z>'
+        f"<R00>{num(r[0][0])}</R00><R01>{num(r[0][1])}</R01><R02>{num(r[0][2])}</R02>"
+        f"<R10>{num(r[1][0])}</R10><R11>{num(r[1][1])}</R11><R12>{num(r[1][2])}</R12>"
+        f"<R20>{num(r[2][0])}</R20><R21>{num(r[2][1])}</R21><R22>{num(r[2][2])}</R22></CoordinateFrame>"
+        f"</Properties></Item>\n"
+    )
+    return xml, rid
+
+
+def build_map(ref: RefGen, layout: list[P]) -> str:
+    # cây nhóm: path -> (children xml list, primary ref)
+    tree: dict[str, dict] = {"": {"items": [], "primary": None, "children": {}}}
+
+    def node(path: str) -> dict:
+        if path == "":
+            return tree[""]
+        cur = tree[""]
+        acc = ""
+        for seg in path.split("/"):
+            acc = f"{acc}/{seg}" if acc else seg
+            cur = cur["children"].setdefault(seg, {"items": [], "primary": None, "children": {}})
+        return cur
+
+    for p in layout:
+        n = node(p.group)
+        xml, rid = part_xml(ref, p, "")
+        n["items"].append(xml)
+        if p.primary:
+            n["primary"] = rid
+
+    def emit(name: str, n: dict, depth: int) -> str:
+        ind = "  " * depth
+        is_model = name.startswith("@")
+        cls = "Model" if is_model else "Folder"
+        clean = name[1:] if is_model else name
+        rid = ref.next()
+        primary = f'<Ref name="PrimaryPart">{n["primary"]}</Ref>' if (is_model and n["primary"]) else ""
+        inner = "".join(ind + "  " + it for it in n["items"])
+        inner += "".join(emit(k, v, depth + 1) for k, v in n["children"].items())
+        return f'{ind}<Item class="{cls}" referent="{rid}"><Properties><string name="Name">{escape(clean)}</string>{primary}</Properties>\n{inner}{ind}</Item>\n'
+
+    return emit(MAP_FOLDER, tree[""], 2)
 
 
 def script_xml(ref: RefGen, cls: str, name: str, src: str, children: str = "") -> str:
     return f"""    <Item class="{cls}" referent="{ref.next()}"><Properties><string name="Name">{escape(name)}</string><ProtectedString name="Source">{cdata(src)}</ProtectedString></Properties>\n{children}    </Item>\n"""
-
-
-def build_map(ref: RefGen) -> str:
-    parts = [
-        part_xml(ref, "Part", "CentralHubDeck", (38, 2, 38), (0, 0, 0), (30, 41, 59), "Metal"),
-        part_xml(ref, "Part", "HubRing", (42, 0.5, 42), (0, 1.2, 0), (56, 189, 248), "Neon", False, 0.35),
-        part_xml(ref, "Part", "TradeTerminal", (6, 5, 3), (0, 3.5, -12), (250, 204, 21), "Neon", False),
-        part_xml(ref, "Part", "SolariaCore", (30, 30, 30), (0, 14, -76), (34, 197, 94), "Grass", True, 0.0, 0),
-        part_xml(ref, "Part", "SolariaAtmo", (36, 36, 36), (0, 14, -76), (56, 189, 248), "ForceField", False, 0.62, 0),
-        part_xml(ref, "Part", "SolariaDock", (12, 1.2, 12), (0, 29.6, -76), (250, 204, 21), "Neon", False, 0.2),
-        part_xml(ref, "SpawnLocation", "HubSpawn", (8, 1, 8), (0, 1.5, 10), (56, 189, 248), "SmoothPlastic"),
-    ]
-    dirs = [(0, 1, 0), (0, -1, 0), (1, 0.35, 0), (-1, 0.35, 0), (0, 0.35, 1), (0, 0.35, -1), (0.7, 0.65, 0.7), (-0.7, 0.65, 0.7), (0.7, 0.65, -0.7), (-0.7, 0.65, -0.7), (0.7, -0.4, 0.7), (-0.7, -0.4, -0.7)]
-    r = 16.0
-    for slot, (cx, cy, cz) in enumerate(((-68, 12, 0), (68, 12, 0), (0, 12, 74), (54, 18, -56)), 1):
-        parts.append(part_xml(ref, "Part", f"PlanetCore_{slot}", (32, 32, 32), (cx, cy, cz), (148, 128, 118), "Slate", True, 0.0, 0))
-        parts.append(part_xml(ref, "Part", f"PlanetAtmo_{slot}", (38, 38, 38), (cx, cy, cz), (165, 180, 252), "ForceField", False, 0.85, 0))
-        parts.append(part_xml(ref, "Part", f"PlanetPad_{slot}", (10, 1.2, 10), (cx, cy + r + 0.6, cz), (226, 232, 240), "SmoothPlastic"))
-        for n_idx, (dx, dy, dz) in enumerate(dirs, 1):
-            ln = math.sqrt(dx * dx + dy * dy + dz * dz)
-            parts.append(part_xml(ref, "Part", f"PlanetNode_{slot}_{n_idx}", (3.2, 1.6, 3.2), (cx + dx / ln * (r + 1.0), cy + dy / ln * (r + 1.0), cz + dz / ln * (r + 1.0)), (100, 116, 139), "SmoothPlastic", False, 0.25))
-    return f"""    <Item class="Folder" referent="{ref.next()}"><Properties><string name="Name">TinyPlanetMap</string></Properties>\n{''.join(parts)}    </Item>\n"""
 
 
 def code_sections(ref: RefGen) -> tuple[str, str, str]:
@@ -92,24 +319,36 @@ def code_sections(ref: RefGen) -> tuple[str, str, str]:
 
 
 def main() -> None:
+    layout = build_layout()
+    write_map_layout(layout)
+    write_world_data()
+    write_command_bar(layout)
+
     r1 = RefGen()
-    map_xml = build_map(r1)
+    map_xml = build_map(r1, layout)
     sh1, sv1, cl1 = code_sections(r1)
     RBXLX_OUT.write_text(f"""<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
   <External>null</External><External>nil</External>
-  <Item class="Workspace" referent="{r1.next()}"><Properties><string name="Name">Workspace</string><float name="Gravity">196.2</float></Properties>\n{map_xml}  </Item>
-  <Item class="Lighting" referent="{r1.next()}"><Properties><string name="Name">Lighting</string><float name="Brightness">2.0</float><float name="ClockTime">0.2</float></Properties></Item>
-  <Item class="ReplicatedStorage" referent="{r1.next()}"><Properties><string name="Name">ReplicatedStorage</string></Properties>\n{sh1}  </Item>
-  <Item class="ServerScriptService" referent="{r1.next()}"><Properties><string name="Name">ServerScriptService</string></Properties>\n{sv1}  </Item>
-  <Item class="StarterPlayer" referent="{r1.next()}"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="{r1.next()}"><Properties><string name="Name">StarterPlayerScripts</string></Properties>\n{cl1}    </Item></Item>
-</roblox>\n""", encoding="utf-8")
+  <Item class="Workspace" referent="{r1.next()}"><Properties><string name="Name">Workspace</string><float name="Gravity">196.2</float></Properties>
+{map_xml}  </Item>
+  <Item class="Lighting" referent="{r1.next()}"><Properties><string name="Name">Lighting</string><float name="Brightness">2.2</float><float name="ClockTime">0.3</float><Color3 name="Ambient"><R>0.43</R><G>0.47</G><B>0.63</B></Color3><Color3 name="OutdoorAmbient"><R>0.35</R><G>0.39</G><B>0.55</B></Color3><float name="EnvironmentDiffuseScale">1</float><float name="EnvironmentSpecularScale">1</float></Properties></Item>
+  <Item class="ReplicatedStorage" referent="{r1.next()}"><Properties><string name="Name">ReplicatedStorage</string></Properties>
+{sh1}  </Item>
+  <Item class="ServerScriptService" referent="{r1.next()}"><Properties><string name="Name">ServerScriptService</string></Properties>
+{sv1}  </Item>
+  <Item class="StarterPlayer" referent="{r1.next()}"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="{r1.next()}"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
+{cl1}    </Item></Item>
+</roblox>
+""", encoding="utf-8")
 
     r2 = RefGen()
     sh2, sv2, cl2 = code_sections(r2)
     RBXMX_OUT.write_text(f"""<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
   <External>null</External><External>nil</External>
-  <Item class="Folder" referent="{r2.next()}"><Properties><string name="Name">{PROJECT_NAME}_Package</string></Properties>\n{sh2}{sv2}{cl2}  </Item>
-</roblox>\n""", encoding="utf-8")
+  <Item class="Folder" referent="{r2.next()}"><Properties><string name="Name">{PROJECT_NAME}_Package</string></Properties>
+{sh2}{sv2}{cl2}  </Item>
+</roblox>
+""", encoding="utf-8")
 
     SOURCEMAP_OUT.write_text(json.dumps({
         "name": PROJECT_NAME,
@@ -120,7 +359,7 @@ def main() -> None:
             {"name": "StarterPlayer", "className": "StarterPlayer", "children": [{"name": "StarterPlayerScripts", "className": "StarterPlayerScripts", "children": [{"name": "Client", "className": "LocalScript", "filePaths": ["src/client", "src/client/init.client.luau"], "children": [{"name": p.stem, "className": "ModuleScript", "filePaths": [f"src/client/{p.name}"]} for p in sorted((SRC_DIR / "client").glob("*.luau")) if p.name != "init.client.luau"]}]}]},
         ],
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"[OK] Built {RBXLX_OUT.name} ({RBXLX_OUT.stat().st_size / 1024:.1f} KB)")
+    print(f"[OK] Built {RBXLX_OUT.name} ({RBXLX_OUT.stat().st_size / 1024:.1f} KB) · {len(layout)} khối map")
 
 
 if __name__ == "__main__":
