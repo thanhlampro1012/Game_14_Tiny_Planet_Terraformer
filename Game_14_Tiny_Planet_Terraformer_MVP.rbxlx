@@ -1,0 +1,2609 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <External>null</External><External>nil</External>
+  <Item class="Workspace" referent="RBX1400084"><Properties><string name="Name">Workspace</string><float name="Gravity">196.2</float></Properties>
+    <Item class="Folder" referent="RBX1400068"><Properties><string name="Name">TinyPlanetMap</string></Properties>
+    <Item class="Part" referent="RBX1400001">
+      <Properties>
+        <string name="Name">CentralHubDeck</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">1088</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.117647</R><G>0.160784</G><B>0.231373</B></Color3>
+        <Vector3 name="size"><X>38.000</X><Y>2.000</Y><Z>38.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>0.000</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400002">
+      <Properties>
+        <string name="Name">HubRing</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.350</float><token name="Material">288</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.219608</R><G>0.741176</G><B>0.972549</B></Color3>
+        <Vector3 name="size"><X>42.000</X><Y>0.500</Y><Z>42.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>1.200</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400003">
+      <Properties>
+        <string name="Name">TradeTerminal</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.000</float><token name="Material">288</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.980392</R><G>0.8</G><B>0.082353</B></Color3>
+        <Vector3 name="size"><X>6.000</X><Y>5.000</Y><Z>3.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>3.500</Y><Z>-12.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400004">
+      <Properties>
+        <string name="Name">SolariaCore</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">1280</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.133333</R><G>0.772549</G><B>0.368627</B></Color3>
+        <Vector3 name="size"><X>30.000</X><Y>30.000</Y><Z>30.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>14.000</Y><Z>-76.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400005">
+      <Properties>
+        <string name="Name">SolariaAtmo</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.620</float><token name="Material">1584</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.219608</R><G>0.741176</G><B>0.972549</B></Color3>
+        <Vector3 name="size"><X>36.000</X><Y>36.000</Y><Z>36.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>14.000</Y><Z>-76.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400006">
+      <Properties>
+        <string name="Name">SolariaDock</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.200</float><token name="Material">288</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.980392</R><G>0.8</G><B>0.082353</B></Color3>
+        <Vector3 name="size"><X>12.000</X><Y>1.200</Y><Z>12.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>29.600</Y><Z>-76.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="SpawnLocation" referent="RBX1400007">
+      <Properties>
+        <string name="Name">HubSpawn</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">272</token>
+        <bool name="Neutral">true</bool><bool name="Enabled">true</bool>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.219608</R><G>0.741176</G><B>0.972549</B></Color3>
+        <Vector3 name="size"><X>8.000</X><Y>1.000</Y><Z>8.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>1.500</Y><Z>10.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400008">
+      <Properties>
+        <string name="Name">PlanetCore_1</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">800</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.580392</R><G>0.501961</G><B>0.462745</B></Color3>
+        <Vector3 name="size"><X>32.000</X><Y>32.000</Y><Z>32.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-68.000</X><Y>12.000</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400009">
+      <Properties>
+        <string name="Name">PlanetAtmo_1</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.850</float><token name="Material">1584</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.647059</R><G>0.705882</G><B>0.988235</B></Color3>
+        <Vector3 name="size"><X>38.000</X><Y>38.000</Y><Z>38.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-68.000</X><Y>12.000</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400010">
+      <Properties>
+        <string name="Name">PlanetPad_1</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.886275</R><G>0.909804</G><B>0.941176</B></Color3>
+        <Vector3 name="size"><X>10.000</X><Y>1.200</Y><Z>10.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-68.000</X><Y>28.600</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400011">
+      <Properties>
+        <string name="Name">PlanetNode_1_1</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-68.000</X><Y>29.000</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400012">
+      <Properties>
+        <string name="Name">PlanetNode_1_2</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-68.000</X><Y>-5.000</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400013">
+      <Properties>
+        <string name="Name">PlanetNode_1_3</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-51.954</X><Y>17.616</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400014">
+      <Properties>
+        <string name="Name">PlanetNode_1_4</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-84.046</X><Y>17.616</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400015">
+      <Properties>
+        <string name="Name">PlanetNode_1_5</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-68.000</X><Y>17.616</Y><Z>16.046</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400016">
+      <Properties>
+        <string name="Name">PlanetNode_1_6</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-68.000</X><Y>17.616</Y><Z>-16.046</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400017">
+      <Properties>
+        <string name="Name">PlanetNode_1_7</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-57.952</X><Y>21.331</Y><Z>10.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400018">
+      <Properties>
+        <string name="Name">PlanetNode_1_8</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-78.048</X><Y>21.331</Y><Z>10.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400019">
+      <Properties>
+        <string name="Name">PlanetNode_1_9</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-57.952</X><Y>21.331</Y><Z>-10.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400020">
+      <Properties>
+        <string name="Name">PlanetNode_1_10</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-78.048</X><Y>21.331</Y><Z>-10.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400021">
+      <Properties>
+        <string name="Name">PlanetNode_1_11</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-56.855</X><Y>5.631</Y><Z>11.145</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400022">
+      <Properties>
+        <string name="Name">PlanetNode_1_12</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-79.145</X><Y>5.631</Y><Z>-11.145</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400023">
+      <Properties>
+        <string name="Name">PlanetCore_2</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">800</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.580392</R><G>0.501961</G><B>0.462745</B></Color3>
+        <Vector3 name="size"><X>32.000</X><Y>32.000</Y><Z>32.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>68.000</X><Y>12.000</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400024">
+      <Properties>
+        <string name="Name">PlanetAtmo_2</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.850</float><token name="Material">1584</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.647059</R><G>0.705882</G><B>0.988235</B></Color3>
+        <Vector3 name="size"><X>38.000</X><Y>38.000</Y><Z>38.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>68.000</X><Y>12.000</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400025">
+      <Properties>
+        <string name="Name">PlanetPad_2</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.886275</R><G>0.909804</G><B>0.941176</B></Color3>
+        <Vector3 name="size"><X>10.000</X><Y>1.200</Y><Z>10.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>68.000</X><Y>28.600</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400026">
+      <Properties>
+        <string name="Name">PlanetNode_2_1</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>68.000</X><Y>29.000</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400027">
+      <Properties>
+        <string name="Name">PlanetNode_2_2</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>68.000</X><Y>-5.000</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400028">
+      <Properties>
+        <string name="Name">PlanetNode_2_3</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>84.046</X><Y>17.616</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400029">
+      <Properties>
+        <string name="Name">PlanetNode_2_4</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>51.954</X><Y>17.616</Y><Z>0.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400030">
+      <Properties>
+        <string name="Name">PlanetNode_2_5</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>68.000</X><Y>17.616</Y><Z>16.046</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400031">
+      <Properties>
+        <string name="Name">PlanetNode_2_6</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>68.000</X><Y>17.616</Y><Z>-16.046</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400032">
+      <Properties>
+        <string name="Name">PlanetNode_2_7</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>78.048</X><Y>21.331</Y><Z>10.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400033">
+      <Properties>
+        <string name="Name">PlanetNode_2_8</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>57.952</X><Y>21.331</Y><Z>10.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400034">
+      <Properties>
+        <string name="Name">PlanetNode_2_9</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>78.048</X><Y>21.331</Y><Z>-10.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400035">
+      <Properties>
+        <string name="Name">PlanetNode_2_10</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>57.952</X><Y>21.331</Y><Z>-10.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400036">
+      <Properties>
+        <string name="Name">PlanetNode_2_11</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>79.145</X><Y>5.631</Y><Z>11.145</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400037">
+      <Properties>
+        <string name="Name">PlanetNode_2_12</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>56.855</X><Y>5.631</Y><Z>-11.145</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400038">
+      <Properties>
+        <string name="Name">PlanetCore_3</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">800</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.580392</R><G>0.501961</G><B>0.462745</B></Color3>
+        <Vector3 name="size"><X>32.000</X><Y>32.000</Y><Z>32.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>12.000</Y><Z>74.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400039">
+      <Properties>
+        <string name="Name">PlanetAtmo_3</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.850</float><token name="Material">1584</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.647059</R><G>0.705882</G><B>0.988235</B></Color3>
+        <Vector3 name="size"><X>38.000</X><Y>38.000</Y><Z>38.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>12.000</Y><Z>74.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400040">
+      <Properties>
+        <string name="Name">PlanetPad_3</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.886275</R><G>0.909804</G><B>0.941176</B></Color3>
+        <Vector3 name="size"><X>10.000</X><Y>1.200</Y><Z>10.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>28.600</Y><Z>74.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400041">
+      <Properties>
+        <string name="Name">PlanetNode_3_1</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>29.000</Y><Z>74.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400042">
+      <Properties>
+        <string name="Name">PlanetNode_3_2</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>-5.000</Y><Z>74.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400043">
+      <Properties>
+        <string name="Name">PlanetNode_3_3</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>16.046</X><Y>17.616</Y><Z>74.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400044">
+      <Properties>
+        <string name="Name">PlanetNode_3_4</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-16.046</X><Y>17.616</Y><Z>74.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400045">
+      <Properties>
+        <string name="Name">PlanetNode_3_5</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>17.616</Y><Z>90.046</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400046">
+      <Properties>
+        <string name="Name">PlanetNode_3_6</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>0.000</X><Y>17.616</Y><Z>57.954</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400047">
+      <Properties>
+        <string name="Name">PlanetNode_3_7</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>10.048</X><Y>21.331</Y><Z>84.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400048">
+      <Properties>
+        <string name="Name">PlanetNode_3_8</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-10.048</X><Y>21.331</Y><Z>84.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400049">
+      <Properties>
+        <string name="Name">PlanetNode_3_9</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>10.048</X><Y>21.331</Y><Z>63.952</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400050">
+      <Properties>
+        <string name="Name">PlanetNode_3_10</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-10.048</X><Y>21.331</Y><Z>63.952</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400051">
+      <Properties>
+        <string name="Name">PlanetNode_3_11</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>11.145</X><Y>5.631</Y><Z>85.145</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400052">
+      <Properties>
+        <string name="Name">PlanetNode_3_12</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>-11.145</X><Y>5.631</Y><Z>62.855</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400053">
+      <Properties>
+        <string name="Name">PlanetCore_4</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">800</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.580392</R><G>0.501961</G><B>0.462745</B></Color3>
+        <Vector3 name="size"><X>32.000</X><Y>32.000</Y><Z>32.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>54.000</X><Y>18.000</Y><Z>-56.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400054">
+      <Properties>
+        <string name="Name">PlanetAtmo_4</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.850</float><token name="Material">1584</token>
+        <token name="shape">0</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.647059</R><G>0.705882</G><B>0.988235</B></Color3>
+        <Vector3 name="size"><X>38.000</X><Y>38.000</Y><Z>38.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>54.000</X><Y>18.000</Y><Z>-56.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400055">
+      <Properties>
+        <string name="Name">PlanetPad_4</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+        <float name="Transparency">0.000</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.886275</R><G>0.909804</G><B>0.941176</B></Color3>
+        <Vector3 name="size"><X>10.000</X><Y>1.200</Y><Z>10.000</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>54.000</X><Y>34.600</Y><Z>-56.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400056">
+      <Properties>
+        <string name="Name">PlanetNode_4_1</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>54.000</X><Y>35.000</Y><Z>-56.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400057">
+      <Properties>
+        <string name="Name">PlanetNode_4_2</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>54.000</X><Y>1.000</Y><Z>-56.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400058">
+      <Properties>
+        <string name="Name">PlanetNode_4_3</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>70.046</X><Y>23.616</Y><Z>-56.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400059">
+      <Properties>
+        <string name="Name">PlanetNode_4_4</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>37.954</X><Y>23.616</Y><Z>-56.000</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400060">
+      <Properties>
+        <string name="Name">PlanetNode_4_5</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>54.000</X><Y>23.616</Y><Z>-39.954</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400061">
+      <Properties>
+        <string name="Name">PlanetNode_4_6</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>54.000</X><Y>23.616</Y><Z>-72.046</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400062">
+      <Properties>
+        <string name="Name">PlanetNode_4_7</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>64.048</X><Y>27.331</Y><Z>-45.952</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400063">
+      <Properties>
+        <string name="Name">PlanetNode_4_8</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>43.952</X><Y>27.331</Y><Z>-45.952</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400064">
+      <Properties>
+        <string name="Name">PlanetNode_4_9</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>64.048</X><Y>27.331</Y><Z>-66.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400065">
+      <Properties>
+        <string name="Name">PlanetNode_4_10</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>43.952</X><Y>27.331</Y><Z>-66.048</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400066">
+      <Properties>
+        <string name="Name">PlanetNode_4_11</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>65.145</X><Y>11.631</Y><Z>-44.855</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX1400067">
+      <Properties>
+        <string name="Name">PlanetNode_4_12</string>
+        <bool name="Anchored">true</bool><bool name="CanCollide">false</bool>
+        <float name="Transparency">0.250</float><token name="Material">272</token>
+        <token name="TopSurface">0</token><token name="BottomSurface">0</token>
+        <Color3 name="Color"><R>0.392157</R><G>0.454902</G><B>0.545098</B></Color3>
+        <Vector3 name="size"><X>3.200</X><Y>1.600</Y><Z>3.200</Z></Vector3>
+        <CoordinateFrame name="CFrame"><X>42.855</X><Y>11.631</Y><Z>-67.145</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+    </Item>
+    </Item>
+  </Item>
+  <Item class="Lighting" referent="RBX1400085"><Properties><string name="Name">Lighting</string><float name="Brightness">2.0</float><float name="ClockTime">0.2</float></Properties></Item>
+  <Item class="ReplicatedStorage" referent="RBX1400086"><Properties><string name="Name">ReplicatedStorage</string></Properties>
+    <Item class="Folder" referent="RBX1400074"><Properties><string name="Name">Shared</string></Properties>
+    <Item class="ModuleScript" referent="RBX1400069"><Properties><string name="Name">GameConfig</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/shared/GameConfig.luau
+-- Cấu hình 4 Tiểu hành tinh cầu 3D, Trạm Không Gian Trung Tâm, Solaria-7 AI & 5 Công trình Terraform
+
+local GameConfig = {
+	MAP_FOLDER_NAME = "TinyPlanetMap",
+	STARTING_ORE = 40,
+	STARTING_CRYSTAL = 10,
+	STARTING_CREDITS = 220,
+
+	PLANET_RADIUS = 16,
+	MAX_BUILD_NODES = 12,
+	HUB_POS = Vector3.new(0, 4, 0),
+	SOLARIA_POS = Vector3.new(0, 14, -76),
+
+	PLANET_CENTERS = {
+		Vector3.new(-68, 12, 0),
+		Vector3.new(68, 12, 0),
+		Vector3.new(0, 12, 74),
+		Vector3.new(54, 18, -56),
+	},
+
+	-- 12 hướng đơn vị đều trên mặt cầu (chuẩn hóa khi dựng node)
+	NODE_DIRECTIONS = {
+		Vector3.new(0, 1, 0),
+		Vector3.new(0, -1, 0),
+		Vector3.new(1, 0.35, 0),
+		Vector3.new(-1, 0.35, 0),
+		Vector3.new(0, 0.35, 1),
+		Vector3.new(0, 0.35, -1),
+		Vector3.new(0.7, 0.65, 0.7),
+		Vector3.new(-0.7, 0.65, 0.7),
+		Vector3.new(0.7, 0.65, -0.7),
+		Vector3.new(-0.7, 0.65, -0.7),
+		Vector3.new(0.7, -0.4, 0.7),
+		Vector3.new(-0.7, -0.4, -0.7),
+	},
+
+	BUILDINGS = {
+		{ id = "solar", nameEn = "Solar Array", nameVi = "Pin Mặt Trời", oreCost = 15, o2 = 0, water = 0, green = 0, energy = 18, color = { 250, 204, 21 } },
+		{ id = "water", nameEn = "Water Pump", nameVi = "Trạm Nước", oreCost = 20, o2 = 6, water = 22, green = 4, energy = 0, color = { 56, 189, 248 } },
+		{ id = "biodome", nameEn = "Bio-Dome", nameVi = "Vòm Sinh Thái", oreCost = 25, o2 = 18, water = 6, green = 24, energy = 0, color = { 34, 197, 94 } },
+		{ id = "miner", nameEn = "Auto-Miner", nameVi = "Drone Đào Quặng", oreCost = 30, o2 = 0, water = 0, green = 0, energy = 6, color = { 249, 115, 22 } },
+		{ id = "beacon", nameEn = "Trade Beacon", nameVi = "Đèn Giao Thương", oreCost = 40, o2 = 8, water = 8, green = 8, energy = 10, color = { 168, 85, 247 } },
+	},
+
+	ORE_SELL_RATE = 8,
+	F2P_UPGRADES = {
+		{ id = "laser_drill", nameEn = "Laser Drill Mk.II", nameVi = "Khoan Laser Mk.II", baseCost = 160, stepCost = 130, maxLevel = 5 },
+		{ id = "drone_speed", nameEn = "Drone Overclock", nameVi = "Tốc Độ Drone", baseCost = 180, stepCost = 150, maxLevel = 5 },
+		{ id = "aurora_ring", nameEn = "Aurora Shield", nameVi = "Vòng Cực Quang", baseCost = 240, stepCost = 180, maxLevel = 5 },
+		{ id = "rocket_boost", nameEn = "Warp Thruster", nameVi = "Động Cơ Tên Lửa", baseCost = 200, stepCost = 150, maxLevel = 5 },
+	},
+
+	GIFTCODES = {
+		PLANET14 = 250,
+		TERRAFORM = 300,
+		DEVORBIT = 400,
+	},
+
+	DAILY_REWARDS = { 100, 160, 220, 300, 420, 560, 850 },
+	DAILY_QUEST_GOAL = 3,
+	DAILY_QUEST_REWARD = 320,
+}
+
+return GameConfig
+]]></ProtectedString></Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX1400070"><Properties><string name="Name">GameTypes</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/shared/GameTypes.luau
+-- Kiểu dữ liệu nghiêm ngặt cho Game 14: Tiny Planet Terraformer
+
+export type LangCode = "en" | "vi"
+export type BuildingId = "solar" | "water" | "biodome" | "miner" | "beacon"
+
+export type PlanetStats = {
+	planetSlot: number,
+	oxygen: number,
+	water: number,
+	greenery: number,
+	energy: number,
+	terraformPct: number,
+	nodeCount: number,
+	buildings: { string },
+}
+
+export type PlayerSnapshot = {
+	ore: number,
+	crystal: number,
+	credits: number,
+	currentLocation: string,
+	planet: PlanetStats,
+	upgrades: { [string]: number },
+	dailyQuestProgress: number,
+	dailyQuestGoal: number,
+	dailyQuestClaimed: boolean,
+}
+
+export type StatePayload = {
+	playerData: PlayerSnapshot,
+	solariaRateOreToCrystal: number,
+	bannerEn: string,
+	bannerVi: string,
+}
+
+return {}
+]]></ProtectedString></Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX1400071"><Properties><string name="Name">Localization</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/shared/Localization.luau
+-- Song ngữ tự động EN/VI cho Game 14: Tiny Planet Terraformer
+
+local Localization = {}
+export type Lang = "en" | "vi"
+
+local STRINGS: { [string]: { en: string, vi: string } } = {
+	btn_mine = { en = "MINE ORE [E]", vi = "ĐÀO QUẶNG [E]" },
+	btn_fly_home = { en = "HOME PLANET", vi = "VỀ HÀNH TINH" },
+	btn_fly_hub = { en = "TRADE HUB", vi = "TRẠM CHỢ" },
+	btn_fly_ai = { en = "SOLARIA-7", vi = "SOLARIA-7" },
+	btn_trade = { en = "SELL 10 ORE", vi = "BÁN 10 QUẶNG" },
+	btn_shop = { en = "SHOP", vi = "CỬA HÀNG" },
+	btn_close = { en = "CLOSE", vi = "ĐÓNG" },
+	btn_redeem = { en = "REDEEM", vi = "NHẬP MÃ" },
+	btn_sfx_on = { en = "SFX", vi = "ÂM" },
+	btn_sfx_off = { en = "MUTE", vi = "TẮT" },
+	help_body = {
+		en = "1. Mine Star Ore [E] and build 5 structures on the 12 spherical nodes around your Tiny Planet.\n2. Watch your planet evolve visually at 25% / 50% / 75% / 100% Terraforming!\n3. Auto-Miners & Trade Beacons generate passive resources. Fly [T] to the Trade Hub or Solaria-7 AI neighbor anytime.",
+		vi = "1. Đào Quặng Sao [E] và xây 5 công trình lên 12 nút bề mặt quanh tiểu hành tinh cầu 3D.\n2. Ngắm hành tinh đổi màu nước, cây xanh và khí quyển ở mốc 25% / 50% / 75% / 100%!\n3. Drone Đào Quặng & Đèn Giao Thương tự sinh tài nguyên. Bay tàu [T] sang Trạm Chợ hoặc Solaria-7 bất cứ lúc nào.",
+	},
+}
+
+function Localization.detectLang(localeId: string?): Lang
+	if type(localeId) == "string" and string.sub(string.lower(localeId), 1, 2) == "vi" then
+		return "vi"
+	end
+	return "en"
+end
+
+function Localization.t(lang: Lang, key: string): string
+	local entry = STRINGS[key]
+	if not entry then
+		return key
+	end
+	return if lang == "vi" then entry.vi else entry.en
+end
+
+return Localization
+]]></ProtectedString></Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX1400072"><Properties><string name="Name">MonetizationConfig</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/shared/MonetizationConfig.luau
+-- GamePass & DevProduct F2P cho Game 14: Tiny Planet Terraformer
+
+local RunService = game:GetService("RunService")
+
+local MonetizationConfig = {
+	DEV_FREE_TEST_IN_STUDIO = true,
+	GAMEPASSES = {
+		vip_architect = { key = "vip_architect", assetId = 0, nameEn = "VIP Planet Architect", priceRobux = 149 },
+		double_ore = { key = "double_ore", assetId = 0, nameEn = "2x Star Ore & Credits", priceRobux = 199 },
+		aurora_sky = { key = "aurora_sky", assetId = 0, nameEn = "Aurora Atmosphere Pack", priceRobux = 99 },
+	},
+	DEV_PRODUCTS = {
+		credits_s = { key = "credits_s", assetId = 0, nameEn = "+600 Credits", credits = 600, priceRobux = 49 },
+		credits_l = { key = "credits_l", assetId = 0, nameEn = "+2,500 Credits", credits = 2500, priceRobux = 149 },
+		ore_bundle = { key = "ore_bundle", assetId = 0, nameEn = "+100 Star Ore", credits = 0, priceRobux = 39 },
+	},
+}
+
+function MonetizationConfig.canUseStudioFreeTest(): boolean
+	return MonetizationConfig.DEV_FREE_TEST_IN_STUDIO and RunService:IsStudio()
+end
+
+return MonetizationConfig
+]]></ProtectedString></Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX1400073"><Properties><string name="Name">RemoteNames</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/shared/RemoteNames.luau
+-- Hợp đồng RemoteEvents cho Game 14: Tiny Planet Terraformer
+
+local RemoteNames = {
+	FOLDER_NAME = "TinyPlanetRemotes",
+	MINE_RESOURCE = "MineResource",
+	BUILD_STRUCTURE = "BuildStructure",
+	TRADE_ACTION = "TradeAction",
+	FLY_TO = "FlyTo",
+	SHOP_ACTION = "ShopAction",
+	MONETIZE_REQUEST = "MonetizeRequest",
+	SET_LANGUAGE = "SetLanguage",
+	STATE_SYNC = "StateSync",
+	TOAST_NOTIFY = "ToastNotify",
+}
+
+return RemoteNames
+]]></ProtectedString></Properties>
+    </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="RBX1400087"><Properties><string name="Name">ServerScriptService</string></Properties>
+    <Item class="Script" referent="RBX1400080"><Properties><string name="Name">Server</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/server/init.server.luau
+-- Khởi chạy Server cho Game 14: Tiny Planet Terraformer
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local RemoteNames = require(Shared:WaitForChild("RemoteNames"))
+
+local DataProfileService = require(script:WaitForChild("DataProfileService"))
+local MapBuilder = require(script:WaitForChild("MapBuilder"))
+local MonetizationService = require(script:WaitForChild("MonetizationService"))
+local PlanetSandboxService = require(script:WaitForChild("PlanetSandboxService"))
+local SecurityGuard = require(script:WaitForChild("SecurityGuard"))
+
+local oldFolder = ReplicatedStorage:FindFirstChild(RemoteNames.FOLDER_NAME)
+if oldFolder then
+	oldFolder:Destroy()
+end
+local rf = Instance.new("Folder")
+rf.Name = RemoteNames.FOLDER_NAME
+rf.Parent = ReplicatedStorage
+
+local function mkR(name: string): RemoteEvent
+	local e = Instance.new("RemoteEvent")
+	e.Name = name
+	e.Parent = rf
+	return e
+end
+
+local mineR = mkR(RemoteNames.MINE_RESOURCE)
+local buildR = mkR(RemoteNames.BUILD_STRUCTURE)
+local tradeR = mkR(RemoteNames.TRADE_ACTION)
+local flyR = mkR(RemoteNames.FLY_TO)
+local shopR = mkR(RemoteNames.SHOP_ACTION)
+local monR = mkR(RemoteNames.MONETIZE_REQUEST)
+local langR = mkR(RemoteNames.SET_LANGUAGE)
+local syncR = mkR(RemoteNames.STATE_SYNC)
+local toastR = mkR(RemoteNames.TOAST_NOTIFY)
+
+local mapFolder = MapBuilder.ensureMapBuilt()
+DataProfileService.init()
+MonetizationService.init({
+	grantResources = function(plr: Player, ore: number, cred: number)
+		DataProfileService.addResources(plr, ore, cred, false)
+	end,
+	notify = function(plr: Player, msg: string)
+		toastR:FireClient(plr, msg)
+	end,
+})
+PlanetSandboxService.init(mapFolder, { stateSync = syncR, toastNotify = toastR })
+
+local function onJoin(plr: Player)
+	DataProfileService.loadPlayer(plr)
+	MonetizationService.preloadPlayerPasses(plr)
+	PlanetSandboxService.onPlayerAdded(plr)
+end
+
+for _, p in ipairs(Players:GetPlayers()) do
+	onJoin(p)
+end
+Players.PlayerAdded:Connect(onJoin)
+Players.PlayerRemoving:Connect(function(plr: Player)
+	PlanetSandboxService.onPlayerRemoving(plr.UserId)
+	MonetizationService.cleanupPlayer(plr.UserId)
+	DataProfileService.cleanupPlayer(plr.UserId)
+	SecurityGuard.cleanupPlayer(plr.UserId)
+end)
+
+mineR.OnServerEvent:Connect(function(plr: Player)
+	if not SecurityGuard.checkRateLimit(plr, "mine", 0.2, 6) then
+		return
+	end
+	PlanetSandboxService.handleMine(plr)
+end)
+
+buildR.OnServerEvent:Connect(function(plr: Player, bRaw: unknown)
+	if not SecurityGuard.checkRateLimit(plr, "build", 0.25, 5) then
+		return
+	end
+	if SecurityGuard.isSafeShortString(bRaw, 20) then
+		PlanetSandboxService.handleBuild(plr, bRaw :: string)
+	end
+end)
+
+tradeR.OnServerEvent:Connect(function(plr: Player)
+	if not SecurityGuard.checkRateLimit(plr, "trade", 0.25, 5) then
+		return
+	end
+	PlanetSandboxService.handleTrade(plr)
+end)
+
+flyR.OnServerEvent:Connect(function(plr: Player, dRaw: unknown)
+	if not SecurityGuard.checkRateLimit(plr, "fly", 0.4, 3) then
+		return
+	end
+	if dRaw == "home" or dRaw == "hub" or dRaw == "solaria" then
+		PlanetSandboxService.handleFlyTo(plr, dRaw :: string)
+	end
+end)
+
+shopR.OnServerEvent:Connect(function(plr: Player, actRaw: unknown, argRaw: unknown)
+	if not SecurityGuard.checkRateLimit(plr, "shop", 0.25, 5) then
+		return
+	end
+	if not SecurityGuard.isSafeShortString(actRaw, 24) then
+		return
+	end
+	local act = actRaw :: string
+	if act == "upgrade" and SecurityGuard.isSafeShortString(argRaw, 32) then
+		local _ok, msg = DataProfileService.buyUpgrade(plr, argRaw :: string)
+		toastR:FireClient(plr, msg)
+	elseif act == "daily" then
+		local ok, rew = DataProfileService.claimDaily(plr)
+		toastR:FireClient(plr, if ok then ("Daily: +" .. tostring(rew) .. " Credits") else "Already claimed.")
+	elseif act == "quest" then
+		local ok, rew = DataProfileService.claimQuest(plr)
+		toastR:FireClient(plr, if ok then ("Quest: +" .. tostring(rew) .. " Credits") else "Quest incomplete.")
+	elseif act == "code" and SecurityGuard.isSafeShortString(argRaw, 24) then
+		local ok, rew = DataProfileService.redeemCode(plr, argRaw :: string)
+		toastR:FireClient(plr, if ok then ("Code: +" .. tostring(rew) .. " Credits") else "Invalid/used code.")
+	end
+end)
+
+monR.OnServerEvent:Connect(function(plr: Player, kindRaw: unknown, keyRaw: unknown)
+	if not SecurityGuard.checkRateLimit(plr, "mon", 0.5, 3) then
+		return
+	end
+	if SecurityGuard.isSafeShortString(kindRaw, 16) and SecurityGuard.isSafeShortString(keyRaw, 32) then
+		MonetizationService.handleRequest(plr, kindRaw :: string, keyRaw :: string)
+	end
+end)
+
+langR.OnServerEvent:Connect(function(plr: Player, langRaw: unknown)
+	if not SecurityGuard.checkRateLimit(plr, "lang", 0.3, 4) then
+		return
+	end
+	if langRaw == "en" or langRaw == "vi" then
+		PlanetSandboxService.setLanguage(plr, langRaw :: "en" | "vi")
+	end
+end)
+
+RunService.Heartbeat:Connect(function(dt: number)
+	PlanetSandboxService.heartbeat(dt)
+end)
+
+game:BindToClose(function()
+	DataProfileService.saveAllActive()
+end)
+]]></ProtectedString></Properties>
+    <Item class="ModuleScript" referent="RBX1400075"><Properties><string name="Name">DataProfileService</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/server/DataProfileService.luau
+-- Lưu trữ DataStoreService:UpdateAsync (fallback RAM trong Studio) cho Tiny Planet Terraformer
+
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local GameConfig = require(Shared:WaitForChild("GameConfig"))
+
+export type StoredProfile = {
+	ore: number,
+	crystal: number,
+	credits: number,
+	terraformPct: number,
+	buildings: { string },
+	streak: number,
+	lastDailyDay: number,
+	dailyQuestDay: number,
+	dailyQuestProgress: number,
+	dailyQuestClaimed: boolean,
+	upgrades: { [string]: number },
+	redeemedCodes: { [string]: boolean },
+}
+
+local DataProfileService = {}
+local DS_NAME = "TinyPlanetTerraformer_LIVE_v1"
+local profiles: { [number]: StoredProfile } = {}
+local dirty: { [number]: boolean } = {}
+local store: DataStore? = nil
+
+local function defaultProf(): StoredProfile
+	return {
+		ore = GameConfig.STARTING_ORE,
+		crystal = GameConfig.STARTING_CRYSTAL,
+		credits = GameConfig.STARTING_CREDITS,
+		terraformPct = 0,
+		buildings = {},
+		streak = 0,
+		lastDailyDay = 0,
+		dailyQuestDay = 0,
+		dailyQuestProgress = 0,
+		dailyQuestClaimed = false,
+		upgrades = { laser_drill = 0, drone_speed = 0, aurora_ring = 0, rocket_boost = 0 },
+		redeemedCodes = {},
+	}
+end
+
+local function utcDay(): number
+	return math.floor(os.time() / 86400)
+end
+
+local function syncStats(plr: Player, p: StoredProfile)
+	local ls = plr:FindFirstChild("leaderstats")
+	if not ls then
+		local f = Instance.new("Folder")
+		f.Name = "leaderstats"
+		f.Parent = plr
+		ls = f
+	end
+	local cObj = ls:FindFirstChild("Credits")
+	if not cObj then
+		local iv = Instance.new("IntValue")
+		iv.Name = "Credits"
+		iv.Parent = ls
+		cObj = iv
+	end
+	local tObj = ls:FindFirstChild("Terraform%")
+	if not tObj then
+		local iv = Instance.new("IntValue")
+		iv.Name = "Terraform%"
+		iv.Parent = ls
+		tObj = iv
+	end
+	local cIv = cObj :: IntValue
+	cIv.Value = math.floor(p.credits)
+	local tIv = tObj :: IntValue
+	tIv.Value = math.floor(p.terraformPct)
+end
+
+function DataProfileService.init()
+	local ok, ds = pcall(function()
+		return DataStoreService:GetDataStore(DS_NAME)
+	end)
+	if ok then
+		store = ds :: DataStore
+	end
+end
+
+function DataProfileService.loadPlayer(plr: Player): StoredProfile
+	local p = defaultProf()
+	if store then
+		local ok, raw = pcall(function()
+			return (store :: DataStore):GetAsync("u_" .. tostring(plr.UserId))
+		end)
+		if ok and type(raw) == "table" then
+			local tbl = raw :: { [string]: unknown }
+			if type(tbl.ore) == "number" then
+				p.ore = math.max(0, math.floor(tbl.ore :: number))
+			end
+			if type(tbl.crystal) == "number" then
+				p.crystal = math.max(0, math.floor(tbl.crystal :: number))
+			end
+			if type(tbl.credits) == "number" then
+				p.credits = math.max(0, math.floor(tbl.credits :: number))
+			end
+			if type(tbl.terraformPct) == "number" then
+				p.terraformPct = math.clamp(math.floor(tbl.terraformPct :: number), 0, 100)
+			end
+			if type(tbl.buildings) == "table" then
+				local restored: { string } = {}
+				for _, bVal in ipairs(tbl.buildings :: { unknown }) do
+					if type(bVal) == "string" and #restored < GameConfig.MAX_BUILD_NODES then
+						table.insert(restored, bVal :: string)
+					end
+				end
+				p.buildings = restored
+			end
+			if type(tbl.upgrades) == "table" then
+				for uKey, uVal in pairs(tbl.upgrades :: { [string]: unknown }) do
+					if type(uVal) == "number" then
+						p.upgrades[uKey] = math.clamp(math.floor(uVal :: number), 0, 5)
+					end
+				end
+			end
+			if type(tbl.streak) == "number" then
+				p.streak = math.max(0, math.floor(tbl.streak :: number))
+			end
+			if type(tbl.lastDailyDay) == "number" then
+				p.lastDailyDay = math.floor(tbl.lastDailyDay :: number)
+			end
+			if type(tbl.dailyQuestDay) == "number" then
+				p.dailyQuestDay = math.floor(tbl.dailyQuestDay :: number)
+			end
+			if type(tbl.dailyQuestProgress) == "number" then
+				p.dailyQuestProgress = math.max(0, math.floor(tbl.dailyQuestProgress :: number))
+			end
+			if type(tbl.dailyQuestClaimed) == "boolean" then
+				p.dailyQuestClaimed = tbl.dailyQuestClaimed :: boolean
+			end
+			if type(tbl.redeemedCodes) == "table" then
+				for cKey, cFlag in pairs(tbl.redeemedCodes :: { [string]: unknown }) do
+					if cFlag == true then
+						p.redeemedCodes[cKey] = true
+					end
+				end
+			end
+		end
+	end
+	local today = utcDay()
+	if p.dailyQuestDay ~= today then
+		p.dailyQuestDay = today
+		p.dailyQuestProgress = 0
+		p.dailyQuestClaimed = false
+	end
+	profiles[plr.UserId] = p
+	dirty[plr.UserId] = false
+	syncStats(plr, p)
+	return p
+end
+
+function DataProfileService.get(plr: Player): StoredProfile
+	return profiles[plr.UserId] or DataProfileService.loadPlayer(plr)
+end
+
+function DataProfileService.addResources(plr: Player, oreDelta: number, creditDelta: number, doublePass: boolean)
+	local p = DataProfileService.get(plr)
+	local addOre = math.floor(oreDelta)
+	local addCred = math.floor(creditDelta)
+	if doublePass and addOre > 0 then
+		addOre *= 2
+	end
+	if doublePass and addCred > 0 then
+		addCred *= 2
+	end
+	p.ore = math.max(0, p.ore + addOre)
+	p.credits = math.max(0, p.credits + addCred)
+	dirty[plr.UserId] = true
+	syncStats(plr, p)
+end
+
+function DataProfileService.setTerraform(plr: Player, pct: number)
+	local p = DataProfileService.get(plr)
+	p.terraformPct = math.clamp(math.floor(pct), 0, 100)
+	dirty[plr.UserId] = true
+	syncStats(plr, p)
+end
+
+function DataProfileService.saveBuildings(plr: Player, list: { string })
+	local p = DataProfileService.get(plr)
+	local copy: { string } = {}
+	for _, bId in ipairs(list) do
+		table.insert(copy, bId)
+	end
+	p.buildings = copy
+	dirty[plr.UserId] = true
+end
+
+function DataProfileService.recordBuild(plr: Player)
+	local p = DataProfileService.get(plr)
+	p.dailyQuestProgress = math.min(GameConfig.DAILY_QUEST_GOAL, p.dailyQuestProgress + 1)
+	dirty[plr.UserId] = true
+end
+
+function DataProfileService.buyUpgrade(plr: Player, upgId: string): (boolean, string)
+	local p = DataProfileService.get(plr)
+	local found: { id: string, baseCost: number, stepCost: number, maxLevel: number }? = nil
+	for _, spec in ipairs(GameConfig.F2P_UPGRADES) do
+		if spec.id == upgId then
+			found = spec
+			break
+		end
+	end
+	if not found then
+		return false, "Invalid upgrade"
+	end
+	local lvl = p.upgrades[upgId] or 0
+	if lvl >= found.maxLevel then
+		return false, "Max level"
+	end
+	local cost = found.baseCost + lvl * found.stepCost
+	if p.credits < cost then
+		return false, "Not enough Credits"
+	end
+	p.credits -= cost
+	p.upgrades[upgId] = lvl + 1
+	dirty[plr.UserId] = true
+	syncStats(plr, p)
+	return true, "Upgraded " .. upgId .. " Lv." .. tostring(lvl + 1)
+end
+
+function DataProfileService.claimDaily(plr: Player): (boolean, number)
+	local p = DataProfileService.get(plr)
+	local today = utcDay()
+	if p.lastDailyDay == today then
+		return false, 0
+	end
+	p.streak = if p.lastDailyDay == today - 1 then ((p.streak % #GameConfig.DAILY_REWARDS) + 1) else 1
+	p.lastDailyDay = today
+	local rew = GameConfig.DAILY_REWARDS[p.streak] or 100
+	DataProfileService.addResources(plr, 0, rew, false)
+	return true, rew
+end
+
+function DataProfileService.claimQuest(plr: Player): (boolean, number)
+	local p = DataProfileService.get(plr)
+	if p.dailyQuestClaimed or p.dailyQuestProgress < GameConfig.DAILY_QUEST_GOAL then
+		return false, 0
+	end
+	p.dailyQuestClaimed = true
+	DataProfileService.addResources(plr, 0, GameConfig.DAILY_QUEST_REWARD, false)
+	return true, GameConfig.DAILY_QUEST_REWARD
+end
+
+function DataProfileService.redeemCode(plr: Player, rawCode: string): (boolean, number)
+	local code = string.upper(string.gsub(rawCode, "%s+", ""))
+	local rew = GameConfig.GIFTCODES[code]
+	if not rew then
+		return false, 0
+	end
+	local p = DataProfileService.get(plr)
+	if p.redeemedCodes[code] then
+		return false, 0
+	end
+	p.redeemedCodes[code] = true
+	DataProfileService.addResources(plr, 0, rew, false)
+	return true, rew
+end
+
+function DataProfileService.savePlayer(userId: number)
+	if not store or not dirty[userId] then
+		return
+	end
+	local snap = profiles[userId]
+	if not snap then
+		return
+	end
+	dirty[userId] = false
+	local ok = pcall(function()
+		(store :: DataStore):UpdateAsync("u_" .. tostring(userId), function(_old: unknown)
+			return snap
+		end)
+	end)
+	if not ok then
+		dirty[userId] = true
+	end
+end
+
+function DataProfileService.cleanupPlayer(userId: number)
+	DataProfileService.savePlayer(userId)
+	profiles[userId] = nil
+	dirty[userId] = nil
+end
+
+function DataProfileService.saveAllActive()
+	for _, plr in ipairs(Players:GetPlayers()) do
+		DataProfileService.savePlayer(plr.UserId)
+	end
+end
+
+return DataProfileService
+]]></ProtectedString></Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX1400076"><Properties><string name="Name">MapBuilder</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/server/MapBuilder.luau
+-- Dựng Quần Đảo Vũ Trụ: Trạm Không Gian Trung Tâm, 4 Tiểu Hành Tinh Cầu 3D (12 nút bề mặt), và Solaria-7 AI
+
+local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local GameConfig = require(Shared:WaitForChild("GameConfig"))
+
+local MapBuilder = {}
+
+local function mk(parent: Instance, name: string, size: Vector3, pos: Vector3, col: Color3, mat: Enum.Material, collide: boolean?, transp: number?, shape: Enum.PartType?): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Position = pos
+	p.Color = col
+	p.Material = mat
+	p.Anchored = true
+	p.CanCollide = if collide == nil then true else collide
+	p.Transparency = transp or 0
+	if shape then
+		p.Shape = shape
+	end
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+function MapBuilder.updatePlanetAtmosphere(mapFolder: Folder, slot: number, terraformPct: number)
+	local core = mapFolder:FindFirstChild("PlanetCore_" .. tostring(slot))
+	local atmo = mapFolder:FindFirstChild("PlanetAtmo_" .. tostring(slot))
+	if core and core:IsA("BasePart") then
+		if terraformPct >= 100 then
+			core.Color = Color3.fromRGB(34, 197, 94)
+		elseif terraformPct >= 75 then
+			core.Color = Color3.fromRGB(52, 211, 153)
+		elseif terraformPct >= 50 then
+			core.Color = Color3.fromRGB(56, 189, 248)
+		elseif terraformPct >= 25 then
+			core.Color = Color3.fromRGB(100, 149, 237)
+		else
+			core.Color = Color3.fromRGB(148, 128, 118)
+		end
+	end
+	if atmo and atmo:IsA("BasePart") then
+		atmo.Transparency = math.clamp(0.88 - (terraformPct / 100) * 0.35, 0.5, 0.9)
+		atmo.Color = if terraformPct >= 75 then Color3.fromRGB(56, 189, 248) else Color3.fromRGB(165, 180, 252)
+	end
+end
+
+function MapBuilder.ensureMapBuilt(): Folder
+	local existing = Workspace:FindFirstChild(GameConfig.MAP_FOLDER_NAME)
+	if existing and existing:IsA("Folder") then
+		return existing
+	end
+
+	local folder = Instance.new("Folder")
+	folder.Name = GameConfig.MAP_FOLDER_NAME
+	folder.Parent = Workspace
+
+	-- Trạm Không Gian Trung Tâm (Trade Hub)
+	mk(folder, "CentralHubDeck", Vector3.new(38, 2, 38), Vector3.new(0, 0, 0), Color3.fromRGB(30, 41, 59), Enum.Material.Metal)
+	mk(folder, "HubRing", Vector3.new(42, 0.5, 42), Vector3.new(0, 1.2, 0), Color3.fromRGB(56, 189, 248), Enum.Material.Neon, false, 0.35)
+	mk(folder, "TradeTerminal", Vector3.new(6, 5, 3), Vector3.new(0, 3.5, -12), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false)
+
+	-- 4 Tiểu hành tinh cầu 3D của người chơi
+	local r = GameConfig.PLANET_RADIUS
+	for slot, center in ipairs(GameConfig.PLANET_CENTERS) do
+		mk(folder, "PlanetCore_" .. tostring(slot), Vector3.new(r * 2, r * 2, r * 2), center, Color3.fromRGB(148, 128, 118), Enum.Material.Slate, true, 0, Enum.PartType.Ball)
+		mk(folder, "PlanetAtmo_" .. tostring(slot), Vector3.new(r * 2.38, r * 2.38, r * 2.38), center, Color3.fromRGB(165, 180, 252), Enum.Material.ForceField, false, 0.85, Enum.PartType.Ball)
+		-- Bệ đứng đón tàu ngay phía trên cực Bắc
+		mk(folder, "PlanetPad_" .. tostring(slot), Vector3.new(10, 1.2, 10), center + Vector3.new(0, r + 0.6, 0), Color3.fromRGB(226, 232, 240), Enum.Material.SmoothPlastic)
+
+		for nIdx, dirRaw in ipairs(GameConfig.NODE_DIRECTIONS) do
+			local dir = dirRaw.Unit
+			local nodePos = center + dir * (r + 1.0)
+			mk(folder, "PlanetNode_" .. tostring(slot) .. "_" .. tostring(nIdx), Vector3.new(3.2, 1.6, 3.2), nodePos, Color3.fromRGB(100, 116, 139), Enum.Material.SmoothPlastic, false, 0.25)
+		end
+	end
+
+	-- Hành tinh láng giềng AI: Solaria-7 (đã Terraform 100% tươi xanh!)
+	local solCenter = GameConfig.SOLARIA_POS
+	mk(folder, "SolariaCore", Vector3.new(30, 30, 30), solCenter, Color3.fromRGB(34, 197, 94), Enum.Material.Grass, true, 0, Enum.PartType.Ball)
+	mk(folder, "SolariaAtmo", Vector3.new(36, 36, 36), solCenter, Color3.fromRGB(56, 189, 248), Enum.Material.ForceField, false, 0.62, Enum.PartType.Ball)
+	mk(folder, "SolariaDock", Vector3.new(12, 1.2, 12), solCenter + Vector3.new(0, 15.6, 0), Color3.fromRGB(250, 204, 21), Enum.Material.Neon, false, 0.2)
+
+	local spawn = Instance.new("SpawnLocation")
+	spawn.Name = "HubSpawn"
+	spawn.Size = Vector3.new(8, 1, 8)
+	spawn.Position = Vector3.new(0, 1.5, 10)
+	spawn.Anchored = true
+	spawn.Neutral = true
+	spawn.Color = Color3.fromRGB(56, 189, 248)
+	spawn.Parent = folder
+
+	Lighting.ClockTime = 0.2
+	Lighting.Brightness = 2.0
+	Lighting.Ambient = Color3.fromRGB(95, 108, 140)
+	Lighting.OutdoorAmbient = Color3.fromRGB(70, 82, 120)
+	return folder
+end
+
+return MapBuilder
+]]></ProtectedString></Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX1400077"><Properties><string name="Name">MonetizationService</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/server/MonetizationService.luau
+-- GamePass/DevProduct F2P với chốt chặn LIVE assetId <= 0
+
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local MonetizationConfig = require(Shared:WaitForChild("MonetizationConfig"))
+
+export type Hooks = {
+	grantResources: (player: Player, ore: number, credits: number) -> (),
+	notify: (player: Player, msg: string) -> (),
+}
+
+local MonetizationService = {}
+local passCache: { [number]: { [string]: boolean } } = {}
+local receipts: { [string]: boolean } = {}
+local hooksRef: Hooks? = nil
+
+function MonetizationService.init(hooks: Hooks)
+	hooksRef = hooks
+	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(plr: Player, passId: number, purchased: boolean)
+		if not purchased then
+			return
+		end
+		local c = passCache[plr.UserId]
+		if not c then
+			c = {}
+			passCache[plr.UserId] = c
+		end
+		for passKey, spec in pairs(MonetizationConfig.GAMEPASSES) do
+			if spec.assetId == passId and passId > 0 then
+				c[passKey] = true
+				if hooksRef then
+					hooksRef.notify(plr, "Unlocked " .. spec.nameEn .. "!")
+				end
+			end
+		end
+	end)
+	MarketplaceService.ProcessReceipt = function(info: { PlayerId: number, ProductId: number, PurchaseId: string }): Enum.ProductPurchaseDecision
+		if receipts[info.PurchaseId] then
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+		local plr = Players:GetPlayerByUserId(info.PlayerId)
+		if not plr or not hooksRef then
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
+		for prodKey, prod in pairs(MonetizationConfig.DEV_PRODUCTS) do
+			if prod.assetId == info.ProductId and prod.assetId > 0 then
+				if prodKey == "ore_bundle" then
+					hooksRef.grantResources(plr, 100, 0)
+				else
+					hooksRef.grantResources(plr, 0, prod.credits)
+				end
+				receipts[info.PurchaseId] = true
+				hooksRef.notify(plr, "Purchased: " .. prod.nameEn)
+				return Enum.ProductPurchaseDecision.PurchaseGranted
+			end
+		end
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+end
+
+function MonetizationService.preloadPlayerPasses(plr: Player)
+	local cache: { [string]: boolean } = {}
+	passCache[plr.UserId] = cache
+	task.spawn(function()
+		for passKey, spec in pairs(MonetizationConfig.GAMEPASSES) do
+			if spec.assetId > 0 then
+				local ok, owns = pcall(function()
+					return MarketplaceService:UserOwnsGamePassAsync(plr.UserId, spec.assetId)
+				end)
+				if ok and owns == true and plr.Parent ~= nil then
+					cache[passKey] = true
+				end
+			end
+		end
+	end)
+end
+
+function MonetizationService.hasGamepass(plr: Player, passKey: string): boolean
+	local cache = passCache[plr.UserId]
+	return cache ~= nil and cache[passKey] == true
+end
+
+function MonetizationService.handleRequest(plr: Player, kind: string, key: string)
+	if not hooksRef then
+		return
+	end
+	if kind == "gamepass" then
+		local spec = MonetizationConfig.GAMEPASSES[key]
+		if not spec then
+			return
+		end
+		if spec.assetId <= 0 then
+			if MonetizationConfig.canUseStudioFreeTest() then
+				local c = passCache[plr.UserId]
+				if not c then
+					c = {}
+					passCache[plr.UserId] = c
+				end
+				c[key] = true
+				hooksRef.notify(plr, "[STUDIO TEST] Unlocked " .. spec.nameEn)
+			else
+				hooksRef.notify(plr, "GamePass not configured (LIVE guard).")
+			end
+			return
+		end
+		MarketplaceService:PromptGamePassPurchase(plr, spec.assetId)
+	elseif kind == "product" then
+		local prod = MonetizationConfig.DEV_PRODUCTS[key]
+		if not prod then
+			return
+		end
+		if prod.assetId <= 0 then
+			if MonetizationConfig.canUseStudioFreeTest() then
+				if key == "ore_bundle" then
+					hooksRef.grantResources(plr, 100, 0)
+				else
+					hooksRef.grantResources(plr, 0, prod.credits)
+				end
+				hooksRef.notify(plr, "[STUDIO TEST] Granted " .. prod.nameEn)
+			else
+				hooksRef.notify(plr, "DevProduct not configured (LIVE guard).")
+			end
+			return
+		end
+		MarketplaceService:PromptProductPurchase(plr, prod.assetId)
+	end
+end
+
+function MonetizationService.cleanupPlayer(userId: number)
+	passCache[userId] = nil
+end
+
+return MonetizationService
+]]></ProtectedString></Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX1400078"><Properties><string name="Name">PlanetSandboxService</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/server/PlanetSandboxService.luau
+-- Cozy Sandbox & Automation: Đào quặng, xây 5 công trình định hướng pháp tuyến cầu, biến đổi màu khí quyển 0->100%, bay tàu
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local GameConfig = require(Shared:WaitForChild("GameConfig"))
+local GameTypes = require(Shared:WaitForChild("GameTypes"))
+
+local DataProfileService = require(script.Parent:WaitForChild("DataProfileService"))
+local MapBuilder = require(script.Parent:WaitForChild("MapBuilder"))
+local MonetizationService = require(script.Parent:WaitForChild("MonetizationService"))
+
+type PlanetStats = GameTypes.PlanetStats
+type StatePayload = GameTypes.StatePayload
+
+export type RemotesBundle = {
+	stateSync: RemoteEvent,
+	toastNotify: RemoteEvent,
+}
+
+local PlanetSandboxService = {}
+
+local mapRef: Folder? = nil
+local remotesRef: RemotesBundle? = nil
+
+local playerPlanet: { [number]: PlanetStats } = {}
+local playerLocation: { [number]: string } = {}
+local playerLang: { [number]: "en" | "vi" } = {}
+local playerVisitBonusAt: { [number]: number } = {}
+local droneAccum = 0.0
+local syncAccum = 0.0
+
+local function assignSlot(userId: number): number
+	local used: { [number]: boolean } = {}
+	for uid, st in pairs(playerPlanet) do
+		if uid ~= userId then
+			used[st.planetSlot] = true
+		end
+	end
+	for slot = 1, #GameConfig.PLANET_CENTERS do
+		if not used[slot] then
+			return slot
+		end
+	end
+	return 1
+end
+
+local function recalcTerraform(plr: Player)
+	local p = playerPlanet[plr.UserId]
+	if not p then
+		return
+	end
+	local o2, wa, gr, en = 0, 0, 0, 0
+	for _, bId in ipairs(p.buildings) do
+		for _, spec in ipairs(GameConfig.BUILDINGS) do
+			if spec.id == bId then
+				o2 += spec.o2
+				wa += spec.water
+				gr += spec.green
+				en += spec.energy
+				break
+			end
+		end
+	end
+	p.oxygen = math.min(100, o2)
+	p.water = math.min(100, wa)
+	p.greenery = math.min(100, gr)
+	p.energy = math.min(100, en)
+	p.terraformPct = math.min(100, math.floor((p.oxygen + p.water + p.greenery + p.energy) / 4))
+	DataProfileService.setTerraform(plr, p.terraformPct)
+	if mapRef then
+		MapBuilder.updatePlanetAtmosphere(mapRef, p.planetSlot, p.terraformPct)
+	end
+end
+
+local function findBuildingSpec(bId: string)
+	for _, spec in ipairs(GameConfig.BUILDINGS) do
+		if spec.id == bId then
+			return spec
+		end
+	end
+	return nil
+end
+
+local function notify(plr: Player, enMsg: string, viMsg: string)
+	if not remotesRef then
+		return
+	end
+	local msg = if (playerLang[plr.UserId] or "en") == "vi" then viMsg else enMsg
+	remotesRef.toastNotify:FireClient(plr, msg)
+end
+
+local function syncPlayer(plr: Player)
+	if not remotesRef then
+		return
+	end
+	local prof = DataProfileService.get(plr)
+	local st = playerPlanet[plr.UserId]
+	if not st then
+		return
+	end
+	local payload: StatePayload = {
+		playerData = {
+			ore = prof.ore,
+			crystal = prof.crystal,
+			credits = prof.credits,
+			currentLocation = playerLocation[plr.UserId] or "HOME",
+			planet = st,
+			upgrades = prof.upgrades,
+			dailyQuestProgress = prof.dailyQuestProgress,
+			dailyQuestGoal = GameConfig.DAILY_QUEST_GOAL,
+			dailyQuestClaimed = prof.dailyQuestClaimed,
+		},
+		solariaRateOreToCrystal = GameConfig.ORE_SELL_RATE,
+		bannerEn = "Terraform " .. tostring(st.terraformPct) .. "% — Build structures on your spherical planet!",
+		bannerVi = "Địa cầu hóa " .. tostring(st.terraformPct) .. "% — Xây công trình lên tiểu hành tinh cầu 3D!",
+	}
+	remotesRef.stateSync:FireClient(plr, payload)
+end
+
+local function teleportPlayer(plr: Player, pos: Vector3)
+	local ch = plr.Character
+	local hrp = if ch then ch:FindFirstChild("HumanoidRootPart") else nil
+	if hrp and hrp:IsA("BasePart") then
+		hrp.CFrame = CFrame.new(pos)
+		hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+	end
+end
+
+local function applyBuildingVisualOnNode(slot: number, nodeIdx: number, buildingId: string)
+	if not mapRef then
+		return
+	end
+	local spec = findBuildingSpec(buildingId)
+	local nodePart = mapRef:FindFirstChild("PlanetNode_" .. tostring(slot) .. "_" .. tostring(nodeIdx))
+	if not (spec and nodePart and nodePart:IsA("BasePart")) then
+		return
+	end
+	local center = GameConfig.PLANET_CENTERS[slot]
+	local dirRaw = GameConfig.NODE_DIRECTIONS[nodeIdx]
+	if center and dirRaw then
+		local dir = dirRaw.Unit
+		local nodePos = center + dir * (GameConfig.PLANET_RADIUS + 1.0)
+		-- Định hướng công trình hướng tâm pháp tuyến mặt cầu
+		nodePart.CFrame = CFrame.lookAt(nodePos, nodePos + dir)
+	end
+	nodePart.Color = Color3.fromRGB(spec.color[1], spec.color[2], spec.color[3])
+	nodePart.Material = Enum.Material.Neon
+	nodePart.Transparency = 0
+	nodePart.Size = Vector3.new(4.2, 4.2, 5.0)
+end
+
+local function resetPlanetNodes(slot: number)
+	if not mapRef then
+		return
+	end
+	local center = GameConfig.PLANET_CENTERS[slot]
+	for nIdx = 1, GameConfig.MAX_BUILD_NODES do
+		local nodePart = mapRef:FindFirstChild("PlanetNode_" .. tostring(slot) .. "_" .. tostring(nIdx))
+		if nodePart and nodePart:IsA("BasePart") then
+			local dirRaw = GameConfig.NODE_DIRECTIONS[nIdx]
+			if center and dirRaw then
+				local nodePos = center + dirRaw.Unit * (GameConfig.PLANET_RADIUS + 1.0)
+				nodePart.CFrame = CFrame.new(nodePos)
+			end
+			nodePart.Color = Color3.fromRGB(100, 116, 139)
+			nodePart.Material = Enum.Material.SmoothPlastic
+			nodePart.Transparency = 0.25
+			nodePart.Size = Vector3.new(3.2, 1.6, 3.2)
+		end
+	end
+	MapBuilder.updatePlanetAtmosphere(mapRef, slot, 0)
+end
+
+function PlanetSandboxService.init(mapFolder: Folder, remotes: RemotesBundle)
+	mapRef = mapFolder
+	remotesRef = remotes
+end
+
+function PlanetSandboxService.onPlayerAdded(plr: Player)
+	local slot = assignSlot(plr.UserId)
+	local prof = DataProfileService.get(plr)
+	local restoredBuildings: { string } = {}
+	for _, bId in ipairs(prof.buildings) do
+		if findBuildingSpec(bId) and #restoredBuildings < GameConfig.MAX_BUILD_NODES then
+			table.insert(restoredBuildings, bId)
+		end
+	end
+	playerPlanet[plr.UserId] = {
+		planetSlot = slot,
+		oxygen = 0,
+		water = 0,
+		greenery = 0,
+		energy = 0,
+		terraformPct = 0,
+		nodeCount = GameConfig.MAX_BUILD_NODES,
+		buildings = restoredBuildings,
+	}
+	playerLocation[plr.UserId] = "HOME"
+	resetPlanetNodes(slot)
+	for bIdx, bId in ipairs(restoredBuildings) do
+		applyBuildingVisualOnNode(slot, bIdx, bId)
+	end
+	recalcTerraform(plr)
+	task.delay(0.6, function()
+		if plr.Parent ~= nil then
+			local center = GameConfig.PLANET_CENTERS[slot]
+			teleportPlayer(plr, center + Vector3.new(0, GameConfig.PLANET_RADIUS + 4, 0))
+		end
+	end)
+	syncPlayer(plr)
+end
+
+function PlanetSandboxService.onPlayerRemoving(userId: number)
+	local st = playerPlanet[userId]
+	if st then
+		resetPlanetNodes(st.planetSlot)
+	end
+	playerPlanet[userId] = nil
+	playerLocation[userId] = nil
+	playerVisitBonusAt[userId] = nil
+	playerLang[userId] = nil
+end
+
+function PlanetSandboxService.setLanguage(plr: Player, lang: "en" | "vi")
+	playerLang[plr.UserId] = lang
+	syncPlayer(plr)
+end
+
+function PlanetSandboxService.handleMine(plr: Player)
+	local drillLvl = DataProfileService.get(plr).upgrades.laser_drill or 0
+	local gained = 6 + drillLvl * 3
+	DataProfileService.addResources(plr, gained, 0, MonetizationService.hasGamepass(plr, "double_ore"))
+	syncPlayer(plr)
+end
+
+function PlanetSandboxService.handleBuild(plr: Player, buildingId: string)
+	local st = playerPlanet[plr.UserId]
+	if not st then
+		return
+	end
+	if #st.buildings >= GameConfig.MAX_BUILD_NODES then
+		notify(plr, "All 12 planet nodes are built!", "Cả 12 vị trí trên hành tinh đã được xây kín!")
+		return
+	end
+	local spec = findBuildingSpec(buildingId)
+	if not spec then
+		return
+	end
+	local prof = DataProfileService.get(plr)
+	if prof.ore < spec.oreCost then
+		notify(plr, "Need " .. tostring(spec.oreCost) .. " Star Ore!", "Cần " .. tostring(spec.oreCost) .. " Quặng Sao!")
+		return
+	end
+	DataProfileService.addResources(plr, -spec.oreCost, 0, false)
+	table.insert(st.buildings, buildingId)
+	DataProfileService.saveBuildings(plr, st.buildings)
+	DataProfileService.recordBuild(plr)
+
+	local nodeIdx = #st.buildings
+	applyBuildingVisualOnNode(st.planetSlot, nodeIdx, buildingId)
+
+	recalcTerraform(plr)
+	notify(plr, "Built " .. spec.nameEn .. "! Terraform: " .. tostring(st.terraformPct) .. "%", "Đã xây " .. spec.nameVi .. "! Địa cầu hóa: " .. tostring(st.terraformPct) .. "%")
+	syncPlayer(plr)
+end
+
+function PlanetSandboxService.handleTrade(plr: Player)
+	local prof = DataProfileService.get(plr)
+	if prof.ore < 10 then
+		notify(plr, "Need at least 10 Ore to sell!", "Cần tối thiểu 10 Quặng Sao để bán!")
+		return
+	end
+	local beacons = 0
+	local st = playerPlanet[plr.UserId]
+	if st then
+		for _, bId in ipairs(st.buildings) do
+			if bId == "beacon" then
+				beacons += 1
+			end
+		end
+	end
+	local auroraMult = 1.0 + (prof.upgrades.aurora_ring or 0) * 0.1
+	local creditsGain = math.floor((10 * GameConfig.ORE_SELL_RATE + beacons * 2) * auroraMult)
+	DataProfileService.addResources(plr, -10, creditsGain, MonetizationService.hasGamepass(plr, "double_ore"))
+	notify(plr, "Sold 10 Ore for +" .. tostring(creditsGain) .. " Credits!", "Đã bán 10 Quặng Sao thu +" .. tostring(creditsGain) .. " Credits!")
+	syncPlayer(plr)
+end
+
+function PlanetSandboxService.handleFlyTo(plr: Player, dest: string)
+	local st = playerPlanet[plr.UserId]
+	if not st then
+		return
+	end
+	if dest == "home" then
+		playerLocation[plr.UserId] = "HOME"
+		local center = GameConfig.PLANET_CENTERS[st.planetSlot]
+		teleportPlayer(plr, center + Vector3.new(0, GameConfig.PLANET_RADIUS + 4, 0))
+		notify(plr, "Landed on your Tiny Planet!", "Đã hạ cánh về Tiểu Hành Tinh của bạn!")
+	elseif dest == "hub" then
+		playerLocation[plr.UserId] = "HUB"
+		teleportPlayer(plr, GameConfig.HUB_POS + Vector3.new(0, 3, 8))
+		notify(plr, "Arrived at Central Trade Hub!", "Đã tới Trạm Chợ Trung Tâm!")
+	elseif dest == "solaria" then
+		playerLocation[plr.UserId] = "SOLARIA-7"
+		teleportPlayer(plr, GameConfig.SOLARIA_POS + Vector3.new(0, 19, 0))
+		local now = os.clock()
+		local lastBonus = playerVisitBonusAt[plr.UserId] or 0
+		if now - lastBonus >= 15.0 then
+			playerVisitBonusAt[plr.UserId] = now
+			local boostLvl = DataProfileService.get(plr).upgrades.rocket_boost or 0
+			local bonusOre = 5 + boostLvl * 2
+			DataProfileService.addResources(plr, bonusOre, 0, false)
+			notify(plr, "Solaria-7 survey bonus: +" .. tostring(bonusOre) .. " Star Ore!", "Thưởng thám hiểm Solaria-7: +" .. tostring(bonusOre) .. " Quặng Sao!")
+		else
+			notify(plr, "Visiting AI neighbor planet Solaria-7!", "Đang thăm hành tinh láng giềng Solaria-7!")
+		end
+	end
+	syncPlayer(plr)
+end
+
+function PlanetSandboxService.heartbeat(dt: number)
+	droneAccum += dt
+	if droneAccum >= 2.0 then
+		droneAccum -= 2.0
+		for _, plr in ipairs(Players:GetPlayers()) do
+			local st = playerPlanet[plr.UserId]
+			if st then
+				local miners = 0
+				local beacons = 0
+				for _, bId in ipairs(st.buildings) do
+					if bId == "miner" then
+						miners += 1
+					elseif bId == "beacon" then
+						beacons += 1
+					end
+				end
+				if miners > 0 or beacons > 0 then
+					local speedMult = 1 + (DataProfileService.get(plr).upgrades.drone_speed or 0) * 0.25
+					DataProfileService.addResources(
+						plr,
+						math.floor(miners * 4 * speedMult),
+						beacons * 12,
+						MonetizationService.hasGamepass(plr, "double_ore")
+					)
+				end
+			end
+		end
+	end
+
+	syncAccum += dt
+	if syncAccum >= 0.6 then
+		syncAccum = 0
+		for _, plr in ipairs(Players:GetPlayers()) do
+			syncPlayer(plr)
+		end
+	end
+end
+
+return PlanetSandboxService
+]]></ProtectedString></Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX1400079"><Properties><string name="Name">SecurityGuard</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/server/SecurityGuard.luau
+-- Chống Exploit & Sliding-Window Rate Limiter cho Game 14
+
+local SecurityGuard = {}
+local lastAt: { [string]: number } = {}
+local logWin: { [string]: { number } } = {}
+
+function SecurityGuard.isSafeShortString(val: unknown, maxLen: number): boolean
+	if type(val) ~= "string" then
+		return false
+	end
+	local s = val :: string
+	return #s > 0 and #s <= maxLen
+end
+
+function SecurityGuard.checkRateLimit(plr: Player, ch: string, minCd: number, maxPerSec: number): boolean
+	local now = os.clock()
+	local key = tostring(plr.UserId) .. ":" .. ch
+	local prev = lastAt[key]
+	if prev and (now - prev) < minCd then
+		return false
+	end
+	local log = logWin[key]
+	if not log then
+		log = {}
+		logWin[key] = log
+	end
+	local wp = 1
+	for rp = 1, #log do
+		if (now - log[rp]) < 1.0 then
+			log[wp] = log[rp]
+			wp += 1
+		end
+	end
+	for cp = #log, wp, -1 do
+		log[cp] = nil
+	end
+	if #log >= maxPerSec then
+		return false
+	end
+	table.insert(log, now)
+	lastAt[key] = now
+	return true
+end
+
+function SecurityGuard.cleanupPlayer(userId: number)
+	local prefix = tostring(userId) .. ":"
+	for k in pairs(lastAt) do
+		if string.sub(k, 1, #prefix) == prefix then
+			lastAt[k] = nil
+		end
+	end
+	for k in pairs(logWin) do
+		if string.sub(k, 1, #prefix) == prefix then
+			logWin[k] = nil
+		end
+	end
+end
+
+return SecurityGuard
+]]></ProtectedString></Properties>
+    </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="RBX1400088"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX1400089"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
+    <Item class="LocalScript" referent="RBX1400083"><Properties><string name="Name">Client</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/client/init.client.luau
+-- Khởi chạy Client cho Game 14: Tiny Planet Terraformer
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local RemoteNames = require(Shared:WaitForChild("RemoteNames"))
+local HudController = require(script:WaitForChild("HudController"))
+
+local rf = ReplicatedStorage:WaitForChild(RemoteNames.FOLDER_NAME)
+local function wr(name: string): RemoteEvent
+	return rf:WaitForChild(name) :: RemoteEvent
+end
+
+HudController.init({
+	mineResource = wr(RemoteNames.MINE_RESOURCE),
+	buildStructure = wr(RemoteNames.BUILD_STRUCTURE),
+	tradeAction = wr(RemoteNames.TRADE_ACTION),
+	flyTo = wr(RemoteNames.FLY_TO),
+	shopAction = wr(RemoteNames.SHOP_ACTION),
+	monetizeRequest = wr(RemoteNames.MONETIZE_REQUEST),
+	setLanguage = wr(RemoteNames.SET_LANGUAGE),
+	stateSync = wr(RemoteNames.STATE_SYNC),
+	toastNotify = wr(RemoteNames.TOAST_NOTIFY),
+})
+]]></ProtectedString></Properties>
+    <Item class="ModuleScript" referent="RBX1400081"><Properties><string name="Name">EffectsAndAudioController</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/client/EffectsAndAudioController.luau
+-- SFX nhẹ nhàng kiểu Cozy Sandbox cho Game 14: Tiny Planet Terraformer
+
+local SoundService = game:GetService("SoundService")
+
+local EffectsAndAudioController = {}
+local sfxEnabled = true
+
+function EffectsAndAudioController.setSfxEnabled(enabled: boolean)
+	sfxEnabled = enabled
+end
+
+function EffectsAndAudioController.isSfxEnabled(): boolean
+	return sfxEnabled
+end
+
+function EffectsAndAudioController.playTone(pitch: number, volume: number)
+	if not sfxEnabled then
+		return
+	end
+	local s = Instance.new("Sound")
+	s.SoundId = "rbxasset://sounds/electronicpingshort.wav"
+	s.PlaybackSpeed = math.clamp(pitch, 0.5, 2.0)
+	s.Volume = math.clamp(volume, 0.05, 0.6)
+	s.Parent = SoundService
+	s:Play()
+	task.delay(0.8, function()
+		s:Destroy()
+	end)
+end
+
+return EffectsAndAudioController
+]]></ProtectedString></Properties>
+    </Item>
+    <Item class="ModuleScript" referent="RBX1400082"><Properties><string name="Name">HudController</string><ProtectedString name="Source"><![CDATA[--!strict
+-- src/client/HudController.luau
+-- Giao diện Cozy Vũ Trụ PC & Mobile (<=392px): Thanh Terraform O2/Water/Green/Energy, Xây 5 công trình, Bay tàu [T], Help & Shop song ngữ
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local GameConfig = require(Shared:WaitForChild("GameConfig"))
+local GameTypes = require(Shared:WaitForChild("GameTypes"))
+local Localization = require(Shared:WaitForChild("Localization"))
+local MonetizationConfig = require(Shared:WaitForChild("MonetizationConfig"))
+
+local EffectsAndAudioController = require(script.Parent:WaitForChild("EffectsAndAudioController"))
+
+type StatePayload = GameTypes.StatePayload
+type Lang = Localization.Lang
+
+export type ClientRemotes = {
+	mineResource: RemoteEvent,
+	buildStructure: RemoteEvent,
+	tradeAction: RemoteEvent,
+	flyTo: RemoteEvent,
+	shopAction: RemoteEvent,
+	monetizeRequest: RemoteEvent,
+	setLanguage: RemoteEvent,
+	stateSync: RemoteEvent,
+	toastNotify: RemoteEvent,
+}
+
+local HudController = {}
+
+local function corner(p: GuiObject, r: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r)
+	c.Parent = p
+end
+
+local function stroke(p: GuiObject, col: Color3, thick: number)
+	local s = Instance.new("UIStroke")
+	s.Color = col
+	s.Thickness = thick
+	s.Parent = p
+end
+
+local function addTextLimit(obj: TextLabel | TextButton, minSz: number, maxSz: number)
+	local tc = Instance.new("UITextSizeConstraint")
+	tc.MinTextSize = minSz
+	tc.MaxTextSize = maxSz
+	tc.Parent = obj
+end
+
+local function mkBtn(parent: Instance, name: string, txt: string, size: UDim2, pos: UDim2, bg: Color3): TextButton
+	local b = Instance.new("TextButton")
+	b.Name = name
+	b.Size = size
+	b.Position = pos
+	b.BackgroundColor3 = bg
+	b.TextColor3 = Color3.fromRGB(248, 250, 252)
+	b.Font = Enum.Font.GothamBold
+	b.TextScaled = true
+	b.Text = txt
+	b.Parent = parent
+	corner(b, 8)
+	addTextLimit(b, 9, 13)
+	return b
+end
+
+function HudController.init(remotes: ClientRemotes)
+	local plr = Players.LocalPlayer
+	local lang: Lang = Localization.detectLang(plr.LocaleId)
+	remotes.setLanguage:FireServer(lang)
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "TinyPlanetHUD"
+	gui.ResetOnSpawn = false
+	gui.Parent = plr:WaitForChild("PlayerGui")
+
+	local top = Instance.new("Frame")
+	top.AnchorPoint = Vector2.new(0.5, 0)
+	top.Position = UDim2.new(0.5, 0, 0, 8)
+	top.Size = UDim2.new(0.96, 0, 0, 44)
+	top.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
+	top.BackgroundTransparency = 0.08
+	top.Parent = gui
+	corner(top, 12)
+	stroke(top, Color3.fromRGB(52, 211, 153), 1.5)
+	local tmax = Instance.new("UISizeConstraint")
+	tmax.MaxSize = Vector2.new(800, 48)
+	tmax.Parent = top
+
+	local lblStatus = Instance.new("TextLabel")
+	lblStatus.Size = UDim2.new(0.32, -6, 1, -8)
+	lblStatus.Position = UDim2.new(0, 8, 0, 4)
+	lblStatus.BackgroundTransparency = 1
+	lblStatus.TextColor3 = Color3.fromRGB(110, 231, 183)
+	lblStatus.Font = Enum.Font.GothamBold
+	lblStatus.TextScaled = true
+	lblStatus.TextXAlignment = Enum.TextXAlignment.Left
+	lblStatus.Text = "TERRAFORM 0%"
+	lblStatus.Parent = top
+	addTextLimit(lblStatus, 9, 14)
+
+	local lblRes = Instance.new("TextLabel")
+	lblRes.Size = UDim2.new(0.30, 0, 1, -8)
+	lblRes.Position = UDim2.new(0.32, 0, 0, 4)
+	lblRes.BackgroundTransparency = 1
+	lblRes.TextColor3 = Color3.fromRGB(250, 204, 21)
+	lblRes.Font = Enum.Font.GothamBold
+	lblRes.TextScaled = true
+	lblRes.Text = "40 Ore | 220 Cr"
+	lblRes.Parent = top
+	addTextLimit(lblRes, 9, 13)
+
+	local btnHelp = mkBtn(top, "HelpBtn", "?", UDim2.new(0.06, -2, 0, 30), UDim2.new(0.63, 0, 0, 7), Color3.fromRGB(51, 65, 85))
+	local btnLang = mkBtn(top, "LangBtn", string.upper(lang), UDim2.new(0.08, -2, 0, 30), UDim2.new(0.69, 2, 0, 7), Color3.fromRGB(51, 65, 85))
+	local btnSfx = mkBtn(top, "SfxBtn", Localization.t(lang, "btn_sfx_on"), UDim2.new(0.09, -2, 0, 30), UDim2.new(0.77, 4, 0, 7), Color3.fromRGB(51, 65, 85))
+	local btnShop = mkBtn(top, "ShopBtn", Localization.t(lang, "btn_shop"), UDim2.new(0.13, -10, 0, 30), UDim2.new(0.86, 6, 0, 7), Color3.fromRGB(14, 165, 233))
+
+	local banner = Instance.new("TextLabel")
+	banner.AnchorPoint = Vector2.new(0.5, 0)
+	banner.Position = UDim2.new(0.5, 0, 0, 58)
+	banner.Size = UDim2.new(0.92, 0, 0, 26)
+	banner.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
+	banner.BackgroundTransparency = 0.2
+	banner.TextColor3 = Color3.fromRGB(226, 232, 240)
+	banner.Font = Enum.Font.GothamMedium
+	banner.TextScaled = true
+	banner.Text = ""
+	banner.Parent = gui
+	corner(banner, 8)
+	addTextLimit(banner, 9, 13)
+	local bmax = Instance.new("UISizeConstraint")
+	bmax.MaxSize = Vector2.new(640, 30)
+	bmax.Parent = banner
+
+	local toast = Instance.new("TextLabel")
+	toast.AnchorPoint = Vector2.new(0.5, 0)
+	toast.Position = UDim2.new(0.5, 0, 0, 88)
+	toast.Size = UDim2.new(0.88, 0, 0, 28)
+	toast.BackgroundColor3 = Color3.fromRGB(14, 116, 144)
+	toast.TextColor3 = Color3.fromRGB(255, 255, 255)
+	toast.Font = Enum.Font.GothamBold
+	toast.TextScaled = true
+	toast.Visible = false
+	toast.Parent = gui
+	corner(toast, 8)
+	addTextLimit(toast, 9, 14)
+	local toastMax = Instance.new("UISizeConstraint")
+	toastMax.MaxSize = Vector2.new(480, 32)
+	toastMax.Parent = toast
+
+	local toastSeq = 0
+	local function showToast(msg: string)
+		toastSeq += 1
+		local mySeq = toastSeq
+		toast.Text = msg
+		toast.Visible = true
+		task.delay(2.8, function()
+			if toastSeq == mySeq then
+				toast.Visible = false
+			end
+		end)
+	end
+
+	-- Deck Xây Dựng + Bay Tàu
+	local deck = Instance.new("Frame")
+	deck.AnchorPoint = Vector2.new(0.5, 1)
+	deck.Position = UDim2.new(0.5, 0, 1, -10)
+	deck.Size = UDim2.new(0.96, 0, 0, 116)
+	deck.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
+	deck.BackgroundTransparency = 0.08
+	deck.Parent = gui
+	corner(deck, 14)
+	stroke(deck, Color3.fromRGB(56, 189, 248), 1.5)
+	local dmax = Instance.new("UISizeConstraint")
+	dmax.MaxSize = Vector2.new(780, 124)
+	dmax.Parent = deck
+
+	-- Hàng 1: Đào quặng, Bán quặng, Bay tàu
+	local row1 = Instance.new("Frame")
+	row1.Size = UDim2.new(1, -16, 0, 38)
+	row1.Position = UDim2.new(0, 8, 0, 8)
+	row1.BackgroundTransparency = 1
+	row1.Parent = deck
+
+	local btnMine = mkBtn(row1, "MineBtn", Localization.t(lang, "btn_mine"), UDim2.new(0.24, -4, 1, 0), UDim2.new(0, 0, 0, 0), Color3.fromRGB(217, 119, 6))
+	local btnTrade = mkBtn(row1, "TradeBtn", Localization.t(lang, "btn_trade"), UDim2.new(0.22, -4, 1, 0), UDim2.new(0.24, 2, 0, 0), Color3.fromRGB(22, 163, 74))
+	local btnHome = mkBtn(row1, "HomeBtn", Localization.t(lang, "btn_fly_home"), UDim2.new(0.18, -4, 1, 0), UDim2.new(0.46, 4, 0, 0), Color3.fromRGB(51, 65, 85))
+	local btnHub = mkBtn(row1, "HubBtn", Localization.t(lang, "btn_fly_hub"), UDim2.new(0.17, -4, 1, 0), UDim2.new(0.64, 6, 0, 0), Color3.fromRGB(51, 65, 85))
+	local btnAi = mkBtn(row1, "AiBtn", Localization.t(lang, "btn_fly_ai"), UDim2.new(0.17, -4, 1, 0), UDim2.new(0.82, 6, 0, 0), Color3.fromRGB(147, 51, 234))
+
+	btnMine.MouseButton1Click:Connect(function()
+		remotes.mineResource:FireServer()
+		EffectsAndAudioController.playTone(1.2, 0.22)
+	end)
+	btnTrade.MouseButton1Click:Connect(function()
+		remotes.tradeAction:FireServer()
+		EffectsAndAudioController.playTone(1.5, 0.25)
+	end)
+	btnHome.MouseButton1Click:Connect(function()
+		remotes.flyTo:FireServer("home")
+	end)
+	btnHub.MouseButton1Click:Connect(function()
+		remotes.flyTo:FireServer("hub")
+	end)
+	btnAi.MouseButton1Click:Connect(function()
+		remotes.flyTo:FireServer("solaria")
+	end)
+
+	-- Hàng 2: 5 công trình xây trên hành tinh cầu 3D
+	local row2 = Instance.new("Frame")
+	row2.Size = UDim2.new(1, -16, 0, 52)
+	row2.Position = UDim2.new(0, 8, 0, 54)
+	row2.BackgroundTransparency = 1
+	row2.Parent = deck
+	local bButtons: { { btn: TextButton, en: string, vi: string, cost: number } } = {}
+	for bIdx, spec in ipairs(GameConfig.BUILDINGS) do
+		local xPos = (bIdx - 1) * 0.20
+		local col = Color3.fromRGB(math.floor(spec.color[1] * 0.6), math.floor(spec.color[2] * 0.6), math.floor(spec.color[3] * 0.6))
+		local lbl = (if lang == "vi" then spec.nameVi else spec.nameEn) .. "\n(" .. tostring(spec.oreCost) .. " Ore)"
+		local bb = mkBtn(row2, "Build_" .. spec.id, lbl, UDim2.new(0.19, 0, 1, 0), UDim2.new(xPos + 0.005, 0, 0, 0), col)
+		local idCopy = spec.id
+		bb.MouseButton1Click:Connect(function()
+			remotes.buildStructure:FireServer(idCopy)
+			EffectsAndAudioController.playTone(1.65, 0.28)
+		end)
+		table.insert(bButtons, { btn = bb, en = spec.nameEn, vi = spec.nameVi, cost = spec.oreCost })
+	end
+
+	UserInputService.InputBegan:Connect(function(inp: InputObject, gp: boolean)
+		if gp then
+			return
+		end
+		if inp.KeyCode == Enum.KeyCode.E then
+			remotes.mineResource:FireServer()
+			EffectsAndAudioController.playTone(1.2, 0.22)
+		elseif inp.KeyCode == Enum.KeyCode.T then
+			remotes.flyTo:FireServer("solaria")
+		end
+	end)
+
+	-- Shop modal (song ngữ + cấp độ/giá Cr + GamePasses & DevProducts + tiến độ quest)
+	local shop = Instance.new("Frame")
+	shop.AnchorPoint = Vector2.new(0.5, 0.5)
+	shop.Position = UDim2.new(0.5, 0, 0.5, 0)
+	shop.Size = UDim2.new(0.92, 0, 0, 330)
+	shop.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
+	shop.Visible = false
+	shop.Parent = gui
+	corner(shop, 14)
+	stroke(shop, Color3.fromRGB(52, 211, 153), 2)
+	local smax = Instance.new("UISizeConstraint")
+	smax.MaxSize = Vector2.new(440, 348)
+	smax.Parent = shop
+
+	local shopHeader = Instance.new("TextLabel")
+	shopHeader.Size = UDim2.new(0.7, 0, 0, 30)
+	shopHeader.Position = UDim2.new(0, 14, 0, 8)
+	shopHeader.BackgroundTransparency = 1
+	shopHeader.TextColor3 = Color3.fromRGB(52, 211, 153)
+	shopHeader.Font = Enum.Font.GothamBold
+	shopHeader.TextScaled = true
+	shopHeader.TextXAlignment = Enum.TextXAlignment.Left
+	shopHeader.Text = Localization.t(lang, "btn_shop")
+	shopHeader.Parent = shop
+	addTextLimit(shopHeader, 11, 16)
+
+	local closeShop = mkBtn(shop, "CloseShop", Localization.t(lang, "btn_close"), UDim2.new(0, 74, 0, 28), UDim2.new(1, -84, 0, 10), Color3.fromRGB(220, 38, 38))
+	closeShop.MouseButton1Click:Connect(function()
+		shop.Visible = false
+	end)
+
+	local listScroll = Instance.new("ScrollingFrame")
+	listScroll.Size = UDim2.new(1, -24, 0, 182)
+	listScroll.Position = UDim2.new(0, 12, 0, 46)
+	listScroll.BackgroundTransparency = 1
+	listScroll.CanvasSize = UDim2.new(0, 0, 0, 420)
+	listScroll.ScrollBarThickness = 4
+	listScroll.Parent = shop
+	local ll = Instance.new("UIListLayout")
+	ll.Padding = UDim.new(0, 6)
+	ll.Parent = listScroll
+
+	local upgButtons: { [string]: { btn: TextButton, nameEn: string, nameVi: string, baseCost: number, stepCost: number, maxLevel: number } } = {}
+	for _, upg in ipairs(GameConfig.F2P_UPGRADES) do
+		local ub = mkBtn(listScroll, "Upg_" .. upg.id, upg.nameEn, UDim2.new(1, -8, 0, 34), UDim2.new(0, 0, 0, 0), Color3.fromRGB(30, 41, 59))
+		local uIdCopy = upg.id
+		ub.MouseButton1Click:Connect(function()
+			remotes.shopAction:FireServer("upgrade", uIdCopy)
+		end)
+		upgButtons[upg.id] = { btn = ub, nameEn = upg.nameEn, nameVi = upg.nameVi, baseCost = upg.baseCost, stepCost = upg.stepCost, maxLevel = upg.maxLevel }
+	end
+	for passKey, spec in pairs(MonetizationConfig.GAMEPASSES) do
+		local pb = mkBtn(listScroll, "Pass_" .. passKey, "PASS: " .. spec.nameEn .. " (" .. tostring(spec.priceRobux) .. " R$)", UDim2.new(1, -8, 0, 34), UDim2.new(0, 0, 0, 0), Color3.fromRGB(180, 83, 9))
+		pb.MouseButton1Click:Connect(function()
+			remotes.monetizeRequest:FireServer("gamepass", passKey)
+		end)
+	end
+	for prodKey, prodSpec in pairs(MonetizationConfig.DEV_PRODUCTS) do
+		local db = mkBtn(listScroll, "Prod_" .. prodKey, prodSpec.nameEn .. " (" .. tostring(prodSpec.priceRobux) .. " R$)", UDim2.new(1, -8, 0, 34), UDim2.new(0, 0, 0, 0), Color3.fromRGB(14, 116, 144))
+		db.MouseButton1Click:Connect(function()
+			remotes.monetizeRequest:FireServer("product", prodKey)
+		end)
+	end
+
+	local codeBox = Instance.new("TextBox")
+	codeBox.Size = UDim2.new(0.62, 0, 0, 32)
+	codeBox.Position = UDim2.new(0, 12, 1, -82)
+	codeBox.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
+	codeBox.TextColor3 = Color3.fromRGB(248, 250, 252)
+	codeBox.PlaceholderText = "PLANET14 / DEVORBIT"
+	codeBox.Text = ""
+	codeBox.Font = Enum.Font.Gotham
+	codeBox.TextSize = 13
+	codeBox.Parent = shop
+	corner(codeBox, 8)
+	local btnRedeem = mkBtn(shop, "RedeemBtn", Localization.t(lang, "btn_redeem"), UDim2.new(0.32, 0, 0, 32), UDim2.new(0.65, 0, 1, -82), Color3.fromRGB(22, 163, 74))
+	btnRedeem.MouseButton1Click:Connect(function()
+		if #codeBox.Text > 0 then
+			remotes.shopAction:FireServer("code", codeBox.Text)
+			codeBox.Text = ""
+		end
+	end)
+	local btnDaily = mkBtn(shop, "DailyBtn", if lang == "vi" then "ĐIỂM DANH" else "DAILY LOGIN", UDim2.new(0.46, 0, 0, 32), UDim2.new(0, 12, 1, -42), Color3.fromRGB(37, 99, 235))
+	btnDaily.MouseButton1Click:Connect(function()
+		remotes.shopAction:FireServer("daily", "")
+	end)
+	local btnQuest = mkBtn(shop, "QuestBtn", if lang == "vi" then "NHIỆM VỤ (0/3)" else "DAILY QUEST (0/3)", UDim2.new(0.46, 0, 0, 32), UDim2.new(0.51, 0, 1, -42), Color3.fromRGB(147, 51, 234))
+	btnQuest.MouseButton1Click:Connect(function()
+		remotes.shopAction:FireServer("quest", "")
+	end)
+
+	-- Help Modal song ngữ EN/VI
+	local helpModal = Instance.new("Frame")
+	helpModal.Name = "helpModal"
+	helpModal.AnchorPoint = Vector2.new(0.5, 0.5)
+	helpModal.Position = UDim2.new(0.5, 0, 0.5, 0)
+	helpModal.Size = UDim2.new(0.9, 0, 0, 210)
+	helpModal.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
+	helpModal.Visible = false
+	helpModal.Parent = gui
+	corner(helpModal, 14)
+	stroke(helpModal, Color3.fromRGB(52, 211, 153), 2)
+	local hmax = Instance.new("UISizeConstraint")
+	hmax.MaxSize = Vector2.new(430, 230)
+	hmax.Parent = helpModal
+
+	local helpText = Instance.new("TextLabel")
+	helpText.Size = UDim2.new(1, -24, 1, -54)
+	helpText.Position = UDim2.new(0, 12, 0, 12)
+	helpText.BackgroundTransparency = 1
+	helpText.TextColor3 = Color3.fromRGB(226, 232, 240)
+	helpText.Font = Enum.Font.Gotham
+	helpText.TextWrapped = true
+	helpText.TextSize = 13
+	helpText.TextYAlignment = Enum.TextYAlignment.Top
+	helpText.Text = Localization.t(lang, "help_body")
+	helpText.Parent = helpModal
+
+	local btnCloseHelp = mkBtn(helpModal, "CloseHelp", Localization.t(lang, "btn_close"), UDim2.new(0, 96, 0, 32), UDim2.new(0.5, -48, 1, -42), Color3.fromRGB(51, 65, 85))
+	btnCloseHelp.MouseButton1Click:Connect(function()
+		helpModal.Visible = false
+	end)
+
+	local lastState: StatePayload? = nil
+	local function refreshShop(st: StatePayload)
+		shopHeader.Text = Localization.t(lang, "btn_shop")
+		closeShop.Text = Localization.t(lang, "btn_close")
+		btnRedeem.Text = Localization.t(lang, "btn_redeem")
+		btnDaily.Text = if lang == "vi" then "ĐIỂM DANH" else "DAILY LOGIN"
+		if st.playerData.dailyQuestClaimed then
+			btnQuest.Text = if lang == "vi" then "NHIỆM VỤ (ĐÃ NHẬN)" else "QUEST (CLAIMED)"
+		else
+			btnQuest.Text = (if lang == "vi" then "NHIỆM VỤ (" else "DAILY QUEST (") .. tostring(st.playerData.dailyQuestProgress) .. "/" .. tostring(st.playerData.dailyQuestGoal) .. ")"
+		end
+		for uId, info in pairs(upgButtons) do
+			local lvl = st.playerData.upgrades[uId] or 0
+			local label = if lang == "vi" then info.nameVi else info.nameEn
+			if lvl >= info.maxLevel then
+				info.btn.Text = label .. " [MAX]"
+			else
+				info.btn.Text = label .. " Lv." .. tostring(lvl) .. "/" .. tostring(info.maxLevel) .. " · " .. tostring(info.baseCost + lvl * info.stepCost) .. " Cr"
+			end
+		end
+	end
+
+	btnHelp.MouseButton1Click:Connect(function()
+		shop.Visible = false
+		helpModal.Visible = not helpModal.Visible
+	end)
+	btnShop.MouseButton1Click:Connect(function()
+		helpModal.Visible = false
+		shop.Visible = not shop.Visible
+		if shop.Visible and lastState then
+			refreshShop(lastState)
+		end
+	end)
+	btnSfx.MouseButton1Click:Connect(function()
+		local nxt = not EffectsAndAudioController.isSfxEnabled()
+		EffectsAndAudioController.setSfxEnabled(nxt)
+		btnSfx.Text = if nxt then Localization.t(lang, "btn_sfx_on") else Localization.t(lang, "btn_sfx_off")
+	end)
+	btnLang.MouseButton1Click:Connect(function()
+		lang = if lang == "en" then "vi" else "en"
+		btnLang.Text = string.upper(lang)
+		btnSfx.Text = if EffectsAndAudioController.isSfxEnabled() then Localization.t(lang, "btn_sfx_on") else Localization.t(lang, "btn_sfx_off")
+		btnMine.Text = Localization.t(lang, "btn_mine")
+		btnTrade.Text = Localization.t(lang, "btn_trade")
+		btnHome.Text = Localization.t(lang, "btn_fly_home")
+		btnHub.Text = Localization.t(lang, "btn_fly_hub")
+		btnAi.Text = Localization.t(lang, "btn_fly_ai")
+		btnShop.Text = Localization.t(lang, "btn_shop")
+		helpText.Text = Localization.t(lang, "help_body")
+		btnCloseHelp.Text = Localization.t(lang, "btn_close")
+		shopHeader.Text = Localization.t(lang, "btn_shop")
+		closeShop.Text = Localization.t(lang, "btn_close")
+		btnRedeem.Text = Localization.t(lang, "btn_redeem")
+		btnDaily.Text = if lang == "vi" then "ĐIỂM DANH" else "DAILY LOGIN"
+		for _, item in ipairs(bButtons) do
+			item.btn.Text = (if lang == "vi" then item.vi else item.en) .. "\n(" .. tostring(item.cost) .. " Ore)"
+		end
+		if lastState then
+			refreshShop(lastState)
+			banner.Text = if lang == "vi" then lastState.bannerVi else lastState.bannerEn
+		end
+		remotes.setLanguage:FireServer(lang)
+	end)
+
+	remotes.stateSync.OnClientEvent:Connect(function(payload: unknown)
+		local st = payload :: StatePayload
+		lastState = st
+		local pl = st.playerData.planet
+		lblStatus.Text = "TERRAFORM " .. tostring(pl.terraformPct) .. "% (" .. tostring(#pl.buildings) .. "/12)"
+		lblRes.Text = tostring(st.playerData.ore) .. " Ore | " .. tostring(st.playerData.credits) .. " Cr"
+		banner.Text = if lang == "vi" then st.bannerVi else st.bannerEn
+		if shop.Visible then
+			refreshShop(st)
+		end
+	end)
+
+	remotes.toastNotify.OnClientEvent:Connect(function(msg: unknown)
+		if type(msg) == "string" then
+			showToast(msg :: string)
+		end
+	end)
+end
+
+return HudController
+]]></ProtectedString></Properties>
+    </Item>
+    </Item>
+    </Item></Item>
+</roblox>
