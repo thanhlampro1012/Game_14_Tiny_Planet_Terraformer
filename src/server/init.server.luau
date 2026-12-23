@@ -53,6 +53,7 @@ MonetizationService.init({
 	hasPurchase = DataProfileService.hasPurchase,
 	recordPurchase = DataProfileService.recordPurchase,
 	isLoaded = DataProfileService.isLoaded,
+	refresh = PlanetSandboxService.refresh,
 	onPassUnlocked = PlanetSandboxService.onPassUnlocked,
 	langOf = PlanetSandboxService.langOf,
 })

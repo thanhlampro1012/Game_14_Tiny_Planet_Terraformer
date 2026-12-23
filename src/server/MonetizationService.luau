@@ -14,8 +14,9 @@ export type Hooks = {
 	grantProduct: (player: Player, credits: number, ore: number) -> (),
 	notify: (player: Player, key: string, args: { string | number }) -> (),
 	hasPurchase: (player: Player, purchaseId: string) -> boolean,
-	recordPurchase: (player: Player, purchaseId: string) -> boolean,
+	recordPurchase: (player: Player, purchaseId: string, credits: number, ore: number) -> (boolean, boolean),
 	isLoaded: (player: Player) -> boolean,
+	refresh: (player: Player) -> (),
 	onPassUnlocked: (player: Player, passKey: string) -> (),
 	langOf: (player: Player) -> "en" | "vi",
 }
@@ -68,12 +69,15 @@ function MonetizationService.init(hooks: Hooks)
 		end
 		for _, prod in pairs(MonetizationConfig.DEV_PRODUCTS) do
 			if prod.assetId > 0 and prod.assetId == info.ProductId then
-				hooks.grantProduct(plr, prod.credits, prod.ore)
-				-- chỉ báo "đã giao" khi đã ghi được PurchaseId; lưu lỗi thì Roblox gọi lại và hasPurchase chặn cộng đôi
-				if not hooks.recordPurchase(plr, info.PurchaseId) then
+				-- Ghi biên nhận (+ Credits/Ore) bền vững vào DataStore TRƯỚC khi trả PurchaseGranted
+				local savedOk, already = hooks.recordPurchase(plr, info.PurchaseId, prod.credits, prod.ore)
+				if not savedOk then
 					return Enum.ProductPurchaseDecision.NotProcessedYet
 				end
-				hooks.notify(plr, "msg_purchased", { label(hooks, plr, prod.nameEn, prod.nameVi) })
+				if not already then
+					hooks.refresh(plr)
+					hooks.notify(plr, "msg_purchased", { label(hooks, plr, prod.nameEn, prod.nameVi) })
+				end
 				return Enum.ProductPurchaseDecision.PurchaseGranted
 			end
 		end
@@ -83,16 +87,19 @@ end
 
 function MonetizationService.preloadPlayerPasses(plr: Player)
 	local cache = cacheFor(plr.UserId)
-	for passKey, spec in pairs(MonetizationConfig.GAMEPASSES) do
-		if spec.assetId > 0 then
-			local ok, owns = pcall(function()
-				return MarketplaceService:UserOwnsGamePassAsync(plr.UserId, spec.assetId)
-			end)
-			if ok and owns == true then
-				cache[passKey] = true
+	task.spawn(function()
+		for passKey, spec in pairs(MonetizationConfig.GAMEPASSES) do
+			if spec.assetId > 0 then
+				local ok, owns = pcall(function()
+					return MarketplaceService:UserOwnsGamePassAsync(plr.UserId, spec.assetId)
+				end)
+				if ok and owns == true and plr.Parent ~= nil then
+					cache[passKey] = true
+					unlockPass(plr, passKey)
+				end
 			end
 		end
-	end
+	end)
 end
 
 function MonetizationService.hasGamepass(plr: Player, passKey: string): boolean

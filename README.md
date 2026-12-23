@@ -62,4 +62,4 @@ Thiếu `luau`/`luau-lsp` thì lớp 9–10 in `[SKIP]` (không tính là PASS).
 ## Giới hạn hiện tại
 - Chưa chạy trong Roblox Studio thật ở phiên này (máy không cài Studio). Đã kiểm bằng type check strict, unit/fuzz test, kiểm tra hình học map và Rojo build. **Trọng lực hướng tâm và camera cần playtest** để tinh chỉnh độ mượt.
 - Hoạt ảnh đi bộ trên hành tinh dùng animation mặc định của Roblox (R15 `507777826`, R6 `180426354`).
-- Chưa có khoá phiên DataStore giữa 2 server (người chơi vào 2 server cùng lúc có thể ghi đè nhau).
+- DataStore đã có khoá phiên (`sessionLock`) theo `JobId` và biên nhận giao dịch atomic (`UpdateAsync` thành công mới cộng vào RAM).

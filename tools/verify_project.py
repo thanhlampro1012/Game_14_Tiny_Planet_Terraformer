@@ -202,13 +202,19 @@ def main() -> None:
 
     env = _env()
     luau = _tool(env, "LUAU_BIN", "luau")
+    lune = _tool(env, "LUNE_BIN", "lune")
     if luau:
         r = subprocess.run([luau, "run.luau"], cwd=ROOT / "tests", env=env, capture_output=True, text=True, encoding="utf-8")
         ok_line = next((ln for ln in (r.stdout or "").splitlines() if ln.startswith("Luau tests:")), "")
         assert r.returncode == 0 and " 0 failed" in ok_line, f"Luau tests failed:\n{r.stdout}\n{r.stderr}"
         print(f"[PASS] 9/13 Luau unit/fuzz tests: {ok_line}")
+    elif lune:
+        r = subprocess.run([lune, "run", "run.luau"], cwd=ROOT / "tests", env=env, capture_output=True, text=True, encoding="utf-8")
+        ok_line = next((ln for ln in (r.stdout or "").splitlines() if ln.startswith("Luau tests:")), "")
+        assert r.returncode == 0 and " 0 failed" in ok_line, f"Luau tests (lune) failed:\n{r.stdout}\n{r.stderr}"
+        print(f"[PASS] 9/13 Luau unit/fuzz tests (lune): {ok_line}")
     else:
-        print("[SKIP] 9/13 Luau unit tests — chưa có luau (đặt LUAU_BIN)")
+        print("[SKIP] 9/13 Luau unit tests — chưa có luau/lune (đặt LUAU_BIN hoặc LUNE_BIN)")
 
     lsp = _tool(env, "LUAU_LSP_BIN", "luau-lsp")
     defs = env.get("LUAU_DEFS")

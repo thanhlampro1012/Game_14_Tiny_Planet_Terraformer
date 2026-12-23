@@ -326,7 +326,8 @@ local function step(dt: number)
 		if cam.CameraType ~= Enum.CameraType.Scriptable then
 			cam.CameraType = Enum.CameraType.Scriptable
 		end
-		camUp = camUp:Lerp(up, math.clamp(dt * 6, 0, 1)).Unit
+		local blendedUp = camUp:Lerp(up, math.clamp(dt * 6, 0, 1))
+		camUp = if blendedUp.Magnitude > 1e-4 then blendedUp.Unit else up
 		local look = (camFwd * math.cos(camPitch) - camUp * math.sin(camPitch)).Unit
 		local target = pos + up * 2
 		local dist = camDist
