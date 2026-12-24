@@ -9,6 +9,7 @@ Thiếu công cụ thì lớp đó in [SKIP] rõ ràng — KHÔNG tính là PASS
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -27,7 +28,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 PROJECT_NAME = "Game_14_Tiny_Planet_Terraformer"
 REQUIRED_FILES = [
     ".luaurc", "rokit.toml", "selene.toml", "default.project.json", ".vscode/tasks.json", ".gitignore",
-    "README.md", "AGENTS.md", "GDD_CHI_TIET.md", "MASTER_PROMPTS_5_PHA_ANTI_IDE.md", "AUDIT_5_VONG.md",
+    "README.md", "AGENTS.md", "GDD_CHI_TIET.md", "MASTER_PROMPTS_5_PHA_ANTI_IDE.md", "AUDIT_5_VONG.md", "QA_RELEASE_CHECKLIST.md",
     "STUDIO_COMMAND_BAR_BUILD_MAP.luau",
     f"{PROJECT_NAME}_MVP.rbxlx", f"{PROJECT_NAME}_Package.rbxmx", "sourcemap.json",
     "src/shared/GameTypes.luau", "src/shared/RemoteNames.luau", "src/shared/Localization.luau",
@@ -82,6 +83,9 @@ def _read(rel: str) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--release", action="store_true", help="Enforce LIVE release gate (6 real assetIds > 0 and DEV_FREE_TEST_IN_STUDIO = false)")
+    args = parser.parse_args()
     missing = [f for f in REQUIRED_FILES if not (ROOT / f).exists()]
     assert not missing, f"Missing: {missing}"
     prompts = _read("MASTER_PROMPTS_5_PHA_ANTI_IDE.md")
@@ -214,6 +218,7 @@ def main() -> None:
         assert r.returncode == 0 and " 0 failed" in ok_line, f"Luau tests (lune) failed:\n{r.stdout}\n{r.stderr}"
         print(f"[PASS] 9/13 Luau unit/fuzz tests (lune): {ok_line}")
     else:
+        assert not args.release, "RELEASE GATE BLOCKED: luau/lune not found (set LUAU_BIN or LUNE_BIN)"
         print("[SKIP] 9/13 Luau unit tests — chưa có luau/lune (đặt LUAU_BIN hoặc LUNE_BIN)")
 
     lsp = _tool(env, "LUAU_LSP_BIN", "luau-lsp")
@@ -227,6 +232,7 @@ def main() -> None:
         assert not errs, "Type errors:\n" + "\n".join(errs[:40])
         print("[PASS] 10/13 luau-lsp strict type check (0 lỗi, 0 API deprecated)")
     else:
+        assert not args.release, "RELEASE GATE BLOCKED: luau-lsp/LUAU_DEFS not found"
         print("[SKIP] 10/13 Type check — chưa có luau-lsp + LUAU_DEFS")
 
     r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "map_checks.py")], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
@@ -246,7 +252,18 @@ def main() -> None:
         r = subprocess.run([rojo, "build", "default.project.json", "-o", str(out)], cwd=ROOT, env=env, capture_output=True, text=True)
         assert r.returncode == 0 and out.exists(), f"Rojo failed:\n{r.stdout}\n{r.stderr}"
     print("[PASS] 13/13 Rojo build verified")
-    print(f"=== VERIFY DONE: {PROJECT_NAME} ===")
+
+    mon_code = _code((ROOT / "src/shared/MonetizationConfig.luau").read_text(encoding="utf-8"))
+    zero_assets = len(re.findall(r"assetId\s*=\s*0\b", mon_code))
+    studio_free = "DEV_FREE_TEST_IN_STUDIO = true" in mon_code
+    if args.release:
+        assert zero_assets == 0, f"RELEASE GATE BLOCKED: {zero_assets} assetId entries are still 0 in MonetizationConfig.luau"
+        assert not studio_free, "RELEASE GATE BLOCKED: DEV_FREE_TEST_IN_STUDIO must be false for LIVE publish"
+        print("[PASS] 14/14 LIVE Release Gate verified")
+        print(f"=== ALL 14/14 RELEASE CHECKS PASSED: {PROJECT_NAME} ===")
+    else:
+        print(f"[INFO] Release readiness: {zero_assets} unconfigured assetIds, DEV_FREE_TEST_IN_STUDIO={studio_free} (run --release before LIVE publish)")
+        print(f"=== VERIFY DONE: {PROJECT_NAME} ===")
 
 
 if __name__ == "__main__":
