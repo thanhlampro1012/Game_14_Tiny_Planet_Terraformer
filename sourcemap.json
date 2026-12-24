@@ -190,6 +190,13 @@
                   ]
                 },
                 {
+                  "name": "WaypointController",
+                  "className": "ModuleScript",
+                  "filePaths": [
+                    "src/client/WaypointController.luau"
+                  ]
+                },
+                {
                   "name": "WorldFxController",
                   "className": "ModuleScript",
                   "filePaths": [

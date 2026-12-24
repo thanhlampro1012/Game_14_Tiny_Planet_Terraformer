@@ -37,6 +37,7 @@ local WALK_ANIM_R15 = "rbxassetid://507777826"
 local WALK_ANIM_R6 = "rbxassetid://180426354"
 
 local active = false
+local cameraOverride = false
 local heading = -Vector3.zAxis
 local camFwd = -Vector3.zAxis
 local camUp = Vector3.yAxis
@@ -222,7 +223,7 @@ local function disable(hum: Humanoid?, hrp: BasePart?)
 		hrp.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + flat.Unit)
 	end
 	local cam = Workspace.CurrentCamera
-	if cam then
+	if cam and not cameraOverride then
 		cam.CameraType = Enum.CameraType.Custom
 		if hum then
 			cam.CameraSubject = hum
@@ -322,7 +323,7 @@ local function step(dt: number)
 
 	-- camera sau lưng, trục lên = pháp tuyến (làm mượt để không giật khi đổi hành tinh)
 	local cam = Workspace.CurrentCamera
-	if cam then
+	if cam and not cameraOverride then
 		if cam.CameraType ~= Enum.CameraType.Scriptable then
 			cam.CameraType = Enum.CameraType.Scriptable
 		end
@@ -342,6 +343,20 @@ end
 
 function SphereWalkController.isActive(): boolean
 	return active
+end
+
+function SphereWalkController.setCameraOverride(enabled: boolean)
+	cameraOverride = enabled
+	if not enabled and not active then
+		local cam = Workspace.CurrentCamera
+		if cam then
+			cam.CameraType = Enum.CameraType.Custom
+			local _, hum, _ = parts()
+			if hum then
+				cam.CameraSubject = hum
+			end
+		end
+	end
 end
 
 function SphereWalkController.start()

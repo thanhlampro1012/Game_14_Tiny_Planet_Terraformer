@@ -10,15 +10,19 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(Shared:WaitForChild("GameConfig"))
 local GameTypes = require(Shared:WaitForChild("GameTypes"))
 local Localization = require(Shared:WaitForChild("Localization"))
 local MonetizationConfig = require(Shared:WaitForChild("MonetizationConfig"))
+local WorldData = require(Shared:WaitForChild("WorldData"))
 
 local Effects = require(script.Parent:WaitForChild("EffectsAndAudioController"))
 local HudLayout = require(script.Parent:WaitForChild("HudLayout"))
+local SphereWalkController = require(script.Parent:WaitForChild("SphereWalkController"))
+local WaypointController = require(script.Parent:WaitForChild("WaypointController"))
 local WorldFx = require(script.Parent:WaitForChild("WorldFxController"))
 
 type StatePayload = GameTypes.StatePayload
@@ -199,9 +203,32 @@ function HudController.init(remotes: ClientRemotes)
 	lblRes.TextXAlignment = Enum.TextXAlignment.Right
 	local btnLang = mkBtn(top, "LangBtn", COL.slate, 14)
 	local btnSfx = mkBtn(top, "SfxBtn", COL.slate, 14)
+	local btnPhoto = mkBtn(top, "PhotoBtn", COL.slate, 13)
 	local btnHelp = mkBtn(top, "HelpBtn", COL.gray, 16)
 	local btnShop = mkBtn(top, "ShopBtn", COL.green, 15)
-	local topBtns = { btnLang, btnSfx, btnHelp, btnShop }
+	local topBtns = { btnLang, btnSfx, btnPhoto, btnHelp, btnShop }
+
+	local shopDot = Instance.new("Frame")
+	shopDot.Name = "RedDot"
+	shopDot.AnchorPoint = Vector2.new(1, 0)
+	shopDot.Position = UDim2.new(1, -3, 0, 3)
+	shopDot.Size = UDim2.fromOffset(10, 10)
+	shopDot.BackgroundColor3 = Color3.fromRGB(239, 68, 68)
+	shopDot.BorderSizePixel = 0
+	shopDot.Visible = false
+	shopDot.ZIndex = 12
+	shopDot.Parent = btnShop
+	corner(shopDot, 99)
+	stroke(shopDot, COL.white, 1.2)
+
+	local btnExitPhoto = mkBtn(gui, "ExitPhotoBtn", COL.panel, 13)
+	btnExitPhoto.AnchorPoint = Vector2.new(1, 0)
+	btnExitPhoto.Position = UDim2.new(1, -12, 0, 14)
+	btnExitPhoto.Size = UDim2.fromOffset(92, 44)
+	btnExitPhoto.BackgroundTransparency = 0.35
+	btnExitPhoto.Visible = false
+	btnExitPhoto.ZIndex = 30
+	stroke(btnExitPhoto, COL.sky, 1.5)
 
 	-- ===== Thanh Terraform =====
 	local terraBg = Instance.new("Frame")
@@ -245,9 +272,19 @@ function HudController.init(remotes: ClientRemotes)
 	local toastQueue: { ToastItem } = {}
 	local toastBusy = false
 	local compactNow = false
+	local inTitle = true
+	local photoMode = false
+	local profileLoaded = false
+	local titleAngle = 0.3
+	local titleOpenedAt = os.clock()
 	local bannerText = ""
 	-- Màn rất thấp (compact) không có chỗ cho banner: khi rảnh, khe toast hiện gợi ý thay banner
 	local function idleToast()
+		if inTitle or photoMode then
+			toastVisible = false
+			toast.Visible = false
+			return
+		end
 		if compactNow and bannerText ~= "" then
 			toast.Text = bannerText
 			toast.BackgroundColor3 = COL.panel
@@ -300,17 +337,31 @@ function HudController.init(remotes: ClientRemotes)
 	end
 
 	-- ===== 2 hàng nút hành động =====
-	type ActionBtn = { btn: TextButton, cd: TextLabel, key: string, color: Color3 }
+	type ActionBtn = { btn: TextButton, cdFill: Frame, cd: TextLabel, key: string, color: Color3 }
 	local function mkAction(name: string, key: string, color: Color3): ActionBtn
 		local b = mkBtn(gui, name, color, 16)
+		b.ClipsDescendants = true
 		stroke(b, COL.sky, 1.5)
+		local cdFill = Instance.new("Frame")
+		cdFill.Name = "CdFill"
+		cdFill.AnchorPoint = Vector2.new(0, 1)
+		cdFill.Position = UDim2.new(0, 0, 1, 0)
+		cdFill.Size = UDim2.new(1, 0, 0, 0)
+		cdFill.BackgroundColor3 = COL.ink
+		cdFill.BackgroundTransparency = 0.52
+		cdFill.BorderSizePixel = 0
+		cdFill.Visible = false
+		cdFill.ZIndex = 1
+		cdFill.Parent = b
+		corner(cdFill, 10)
 		local cd = mkLabel(b, "Cooldown", COL.white, Enum.Font.GothamBold, 18)
 		cd.Size = UDim2.fromScale(1, 1)
 		cd.BackgroundColor3 = COL.ink
-		cd.BackgroundTransparency = 0.4
+		cd.BackgroundTransparency = 0.55
+		cd.ZIndex = 2
 		cd.Visible = false
 		corner(cd, 10)
-		return { btn = b, cd = cd, key = key, color = color }
+		return { btn = b, cdFill = cdFill, cd = cd, key = key, color = color }
 	end
 	local rowA: { ActionBtn } = {
 		mkAction("MineBtn", "btn_mine", COL.amber),
@@ -571,6 +622,8 @@ function HudController.init(remotes: ClientRemotes)
 	local function refreshStatic()
 		btnLang.Text = string.upper(lang)
 		btnSfx.Text = if Effects.isSfxEnabled() then T("btn_sfx_on") else T("btn_sfx_off")
+		btnPhoto.Text = T("btn_photo")
+		btnExitPhoto.Text = T("btn_photo_exit")
 		btnHelp.Text = "?"
 		btnShop.Text = T("btn_shop")
 		for _, a in ipairs(rowA) do
@@ -739,7 +792,95 @@ function HudController.init(remotes: ClientRemotes)
 		end
 	end
 
+	-- ===== Title / Loading Overlay (Deep Space Glass) =====
+	SphereWalkController.setCameraOverride(true)
+
+	local titleOverlay = Instance.new("Frame")
+	titleOverlay.Name = "TitleOverlay"
+	titleOverlay.Size = UDim2.fromScale(1, 1)
+	titleOverlay.BackgroundColor3 = Color3.fromRGB(6, 12, 28)
+	titleOverlay.BackgroundTransparency = 0.30
+	titleOverlay.BorderSizePixel = 0
+	titleOverlay.ZIndex = 60
+	titleOverlay.Parent = gui
+
+	local titleCard = Instance.new("Frame")
+	titleCard.Name = "TitleCard"
+	titleCard.AnchorPoint = Vector2.new(0.5, 0.5)
+	titleCard.Position = UDim2.fromScale(0.5, 0.5)
+	titleCard.Size = UDim2.new(0.9, 0, 0, 260)
+	titleCard.BackgroundColor3 = COL.panel
+	titleCard.BackgroundTransparency = 0.1
+	titleCard.ZIndex = 61
+	titleCard.Parent = titleOverlay
+	corner(titleCard, 16)
+	stroke(titleCard, COL.sky, 2)
+	local tcMax = Instance.new("UISizeConstraint")
+	tcMax.MaxSize = Vector2.new(430, 272)
+	tcMax.Parent = titleCard
+
+	local lblTitleName = mkLabel(titleCard, "TitleName", COL.sky, Enum.Font.FredokaOne, 26)
+	lblTitleName.Position = UDim2.new(0, 14, 0, 20)
+	lblTitleName.Size = UDim2.new(1, -28, 0, 44)
+	lblTitleName.ZIndex = 62
+
+	local lblTitleSub = mkLabel(titleCard, "TitleSub", COL.muted, Enum.Font.GothamMedium, 15)
+	lblTitleSub.Position = UDim2.new(0, 18, 0, 72)
+	lblTitleSub.Size = UDim2.new(1, -36, 0, 46)
+	lblTitleSub.TextWrapped = true
+	lblTitleSub.ZIndex = 62
+
+	local lblTitleStatus = mkLabel(titleCard, "TitleStatus", COL.lime, Enum.Font.GothamBold, 14)
+	lblTitleStatus.Position = UDim2.new(0, 18, 0, 124)
+	lblTitleStatus.Size = UDim2.new(1, -36, 0, 24)
+	lblTitleStatus.ZIndex = 62
+
+	local btnPlay = mkBtn(titleCard, "PlayBtn", COL.green, 18)
+	btnPlay.Position = UDim2.new(0.19, 0, 0, 156)
+	btnPlay.Size = UDim2.new(0.62, 0, 0, 46)
+	btnPlay.ZIndex = 62
+
+	local btnTitleLang = mkBtn(titleCard, "TitleLangBtn", COL.slate, 14)
+	btnTitleLang.Position = UDim2.new(0.28, 0, 0, 210)
+	btnTitleLang.Size = UDim2.new(0.44, 0, 0, 38)
+	btnTitleLang.ZIndex = 62
+
+	local function refreshTitleTexts()
+		local ready = profileLoaded or (os.clock() - titleOpenedAt >= 5)
+		lblTitleName.Text = T("hud_title_name")
+		lblTitleSub.Text = T("hud_title_sub")
+		lblTitleStatus.Text = T(if ready then "hud_ready" else "hud_loading")
+		lblTitleStatus.TextColor3 = if ready then COL.lime else COL.sky
+		btnPlay.Text = T("btn_play")
+		btnPlay.BackgroundColor3 = if ready then COL.green else COL.gray
+		btnPlay.BackgroundTransparency = if ready then 0 else 0.4
+		btnTitleLang.Text = "EN / VI · " .. string.upper(lang)
+	end
+	refreshTitleTexts()
+
 	-- ===== Bố cục theo kích thước màn hình =====
+	local function applyHudVisibility()
+		local showHud = not inTitle and not photoMode
+		top.Visible = showHud
+		terraBg.Visible = showHud
+		banner.Visible = showHud and not compactNow
+		for _, a in ipairs(rowA) do
+			a.btn.Visible = showHud
+		end
+		for _, a in ipairs(rowB) do
+			a.btn.Visible = showHud
+		end
+		modal.Visible = showHud and modalOpen
+		btnExitPhoto.Visible = not inTitle and photoMode
+		if not showHud then
+			toast.Visible = false
+		elseif toastBusy then
+			toast.Visible = toastVisible
+		else
+			idleToast()
+		end
+	end
+
 	local function relayout()
 		local size = gui.AbsoluteSize
 		if size.X < 10 or size.Y < 10 then
@@ -761,11 +902,6 @@ function HudController.init(remotes: ClientRemotes)
 		place(terraBg, L.terraRect)
 		place(banner, L.banner)
 		place(toast, L.toast)
-		if toastBusy then
-			toast.Visible = toastVisible
-		else
-			idleToast()
-		end
 		for i, a in ipairs(rowA) do
 			place(a.btn, L.rowA[i])
 		end
@@ -773,7 +909,7 @@ function HudController.init(remotes: ClientRemotes)
 			place(a.btn, L.rowB[i])
 		end
 		place(modal, L.modal)
-		modal.Visible = modalOpen
+		applyHudVisibility()
 		if changed then
 			refreshStatic()
 			local st = lastState
@@ -801,6 +937,29 @@ function HudController.init(remotes: ClientRemotes)
 		refreshModal()
 	end
 
+	local function setPhotoMode(on: boolean)
+		if inTitle then
+			return
+		end
+		photoMode = on
+		if on then
+			openMode("none")
+		end
+		applyHudVisibility()
+		local st = lastState
+		if st then
+			WaypointController.update(st, lang, inTitle or photoMode)
+		end
+	end
+
+	btnPhoto.Activated:Connect(function()
+		Effects.playClick()
+		setPhotoMode(true)
+	end)
+	btnExitPhoto.Activated:Connect(function()
+		Effects.playClick()
+		setPhotoMode(false)
+	end)
 	btnShop.Activated:Connect(function()
 		Effects.playClick()
 		openMode("shop")
@@ -870,9 +1029,27 @@ function HudController.init(remotes: ClientRemotes)
 
 	-- ===== Cập nhật theo StateSync =====
 	local solariaReadyAt = 0
+	local solMaxCd = GameConfig.SOLARIA_COOLDOWN
+	local wpAccum = 0
 
 	refreshState = function(st: StatePayload)
 		local pd = st.playerData
+		if pd.loaded then
+			profileLoaded = true
+		end
+		local hasNotif = pd.dailyReady
+		if not hasNotif then
+			for _, q in ipairs(pd.quests) do
+				if q.progress >= q.goal and not q.claimed then
+					hasNotif = true
+					break
+				end
+			end
+		end
+		shopDot.Visible = hasNotif
+		if inTitle then
+			refreshTitleTexts()
+		end
 		local p = pd.planet
 		local locTxt = T("hud_loc_" .. pd.location)
 		if pd.location == "HOME" and p.slot > 0 then
@@ -902,31 +1079,81 @@ function HudController.init(remotes: ClientRemotes)
 		setEnabled(rowA[3].btn, (pd.location == "HUB" or hasBeacon) and pd.ore >= GameConfig.TRADE_BATCH, COL.purple)
 		setEnabled(rowB[1].btn, p.slot > 0, COL.teal)
 		solariaReadyAt = os.clock() + pd.solariaReadyIn
+		if pd.solariaReadyIn > 0.5 then
+			solMaxCd = math.max(solMaxCd, pd.solariaReadyIn)
+		else
+			solMaxCd = GameConfig.SOLARIA_COOLDOWN
+		end
+		WaypointController.update(st, lang, inTitle or photoMode)
 		refreshModal()
 	end
 
-	btnLang.Activated:Connect(function()
+	btnPlay.Activated:Connect(function()
+		local ready = profileLoaded or (os.clock() - titleOpenedAt >= 5)
+		if not ready or not inTitle then
+			return
+		end
+		Effects.playClick()
+		inTitle = false
+		titleOverlay.Visible = false
+		SphereWalkController.setCameraOverride(false)
+		relayout()
+		local st = lastState
+		if st then
+			WaypointController.update(st, lang, photoMode)
+		end
+	end)
+
+	local function toggleLang()
 		lang = if lang == "en" then "vi" else "en"
 		Effects.playClick()
 		refreshStatic()
+		refreshTitleTexts()
 		local st = lastState
 		if st then
 			refreshState(st)
 		end
 		remotes.setLanguage:FireServer(lang)
-	end)
+	end
+	btnLang.Activated:Connect(toggleLang)
+	btnTitleLang.Activated:Connect(toggleLang)
 
-	RunService.Heartbeat:Connect(function()
+	RunService.Heartbeat:Connect(function(dt: number)
+		if inTitle then
+			refreshTitleTexts()
+			local cam = Workspace.CurrentCamera
+			if cam then
+				local slot = if lastState then lastState.playerData.planet.slot else 0
+				local c = if slot > 0 and WorldData.PLANET_CENTERS[slot] then WorldData.PLANET_CENTERS[slot] else WorldData.HUB_CENTER
+				local center = Vector3.new(c.x, c.y, c.z)
+				titleAngle += dt * 0.20
+				local camPos = center + Vector3.new(math.cos(titleAngle) * 44, 16, math.sin(titleAngle) * 44)
+				cam.CameraType = Enum.CameraType.Scriptable
+				cam.CFrame = CFrame.lookAt(camPos, center)
+			end
+		end
 		local now = os.clock()
-		if mineHeld then
+		if mineHeld and not inTitle then
 			fireMine()
 		end
 		local mcd = math.max(0, GameConfig.MINE_COOLDOWN - (now - lastMineFire))
 		rowA[1].cd.Visible = mcd > 0.05
+		rowA[1].cdFill.Visible = mcd > 0.05
+		rowA[1].cdFill.Size = UDim2.new(1, 0, math.clamp(mcd / math.max(0.05, GameConfig.MINE_COOLDOWN), 0, 1), 0)
 		rowA[1].cd.Text = ""
 		local sol = math.max(0, solariaReadyAt - now)
 		rowB[3].cd.Visible = sol > 0.5
+		rowB[3].cdFill.Visible = sol > 0.5
+		rowB[3].cdFill.Size = UDim2.new(1, 0, math.clamp(sol / math.max(1, solMaxCd), 0, 1), 0)
 		rowB[3].cd.Text = tostring(math.ceil(sol)) .. "s"
+		wpAccum += dt
+		if wpAccum >= 0.25 then
+			wpAccum = 0
+			local st = lastState
+			if st then
+				WaypointController.update(st, lang, inTitle or photoMode)
+			end
+		end
 	end)
 
 	remotes.stateSync.OnClientEvent:Connect(function(payload: unknown)
@@ -1013,6 +1240,16 @@ function HudController.init(remotes: ClientRemotes)
 			return
 		end
 		local k = inp.KeyCode
+		if k == Enum.KeyCode.H and not inTitle then
+			setPhotoMode(not photoMode)
+			return
+		elseif k == Enum.KeyCode.Escape and photoMode then
+			setPhotoMode(false)
+			return
+		end
+		if inTitle or photoMode then
+			return
+		end
 		if k == Enum.KeyCode.E or k == Enum.KeyCode.ButtonX then
 			mineHeld = true
 			fireMine()

@@ -70,11 +70,12 @@ function HudLayout.compute(vw: number, vh: number, touch: boolean, insetTop: num
 	local barH = rowH * rows + (if narrow then 6 else 0)
 	local topBar = rect(barX, top, barW, barH)
 
-	-- 4 nút trên thanh: ngôn ngữ, âm, trợ giúp, cửa hàng (mỗi nút ≥ 44px)
+	-- 5 nút trên thanh: ngôn ngữ, âm, ảnh (photo mode), trợ giúp, cửa hàng (mỗi nút ≥ 44px)
 	local btnH = math.max(HudLayout.MIN_TAP, rowH - 4)
-	local shopW = math.max(84, math.min(120, barW * 0.2))
-	local smallW = HudLayout.MIN_TAP + 4
-	local buttonsW = smallW * 3 + shopW + 3 * GAP
+	local btnGap = if narrow then 4 else GAP
+	local smallW = if narrow then HudLayout.MIN_TAP else HudLayout.MIN_TAP + 4
+	local shopW = if narrow then math.max(76, math.min(110, barW * 0.25)) else math.max(84, math.min(120, barW * 0.2))
+	local buttonsW = smallW * 4 + shopW + 4 * btnGap
 	local topButtons: { Rect } = {}
 	local statusRect: Rect
 	local resRect: Rect
@@ -83,19 +84,19 @@ function HudLayout.compute(vw: number, vh: number, touch: boolean, insetTop: num
 		resRect = rect(barW * 0.42, 2, barW * 0.58 - 8, rowH - 4)
 		local bx = barW - 8 - buttonsW
 		local by = rowH + 2
-		for i = 1, 3 do
-			table.insert(topButtons, rect(bx + (i - 1) * (smallW + GAP), by, smallW, btnH))
+		for i = 1, 4 do
+			table.insert(topButtons, rect(bx + (i - 1) * (smallW + btnGap), by, smallW, btnH))
 		end
-		table.insert(topButtons, rect(bx + 3 * (smallW + GAP), by, shopW, btnH))
+		table.insert(topButtons, rect(bx + 4 * (smallW + btnGap), by, shopW, btnH))
 	else
 		local textW = barW - buttonsW - 24
 		statusRect = rect(10, 2, textW * 0.4, rowH - 4)
 		resRect = rect(10 + textW * 0.4, 2, textW * 0.6, rowH - 4)
 		local bx = barW - 8 - buttonsW
-		for i = 1, 3 do
-			table.insert(topButtons, rect(bx + (i - 1) * (smallW + GAP), 2, smallW, btnH))
+		for i = 1, 4 do
+			table.insert(topButtons, rect(bx + (i - 1) * (smallW + btnGap), 2, smallW, btnH))
 		end
-		table.insert(topButtons, rect(bx + 3 * (smallW + GAP), 2, shopW, btnH))
+		table.insert(topButtons, rect(bx + 4 * (smallW + btnGap), 2, shopW, btnH))
 	end
 
 	local y = top + barH + GAP
