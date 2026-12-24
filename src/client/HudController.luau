@@ -13,6 +13,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local BuildingModels = require(Shared:WaitForChild("BuildingModels"))
 local GameConfig = require(Shared:WaitForChild("GameConfig"))
 local GameTypes = require(Shared:WaitForChild("GameTypes"))
 local Localization = require(Shared:WaitForChild("Localization"))
@@ -108,6 +109,33 @@ local function mkLabel(parent: Instance, name: string, color: Color3, font: Enum
 	return l
 end
 
+local MAT_MAP: { [string]: Enum.Material } = {
+	Slate = Enum.Material.Slate,
+	Ice = Enum.Material.Ice,
+	Glass = Enum.Material.Glass,
+	Foil = Enum.Material.Foil,
+	DiamondPlate = Enum.Material.DiamondPlate,
+	Metal = Enum.Material.Metal,
+	Neon = Enum.Material.Neon,
+	Concrete = Enum.Material.Concrete,
+	Wood = Enum.Material.Wood,
+	Grass = Enum.Material.Grass,
+	SmoothPlastic = Enum.Material.SmoothPlastic,
+}
+
+local SHAPE_MAP: { [string]: Enum.PartType } = {
+	Block = Enum.PartType.Block,
+	Ball = Enum.PartType.Ball,
+	Cylinder = Enum.PartType.Cylinder,
+}
+
+local function addGradient(obj: GuiObject, topCol: Color3, botCol: Color3)
+	local g = Instance.new("UIGradient")
+	g.Rotation = 90
+	g.Color = ColorSequence.new(topCol, botCol)
+	g.Parent = obj
+end
+
 local function mkBtn(parent: Instance, name: string, bg: Color3, maxSz: number): TextButton
 	local b = Instance.new("TextButton")
 	b.Name = name
@@ -115,12 +143,170 @@ local function mkBtn(parent: Instance, name: string, bg: Color3, maxSz: number):
 	b.TextColor3 = COL.white
 	b.Font = Enum.Font.GothamBold
 	b.TextScaled = true
-	b.AutoButtonColor = true
+	b.AutoButtonColor = false
 	b.Text = ""
 	b.Parent = parent
 	corner(b, 10)
 	textLimit(b, 10, maxSz)
+
+	local bStroke = Instance.new("UIStroke")
+	bStroke.Color = Color3.fromRGB(255, 255, 255)
+	bStroke.Transparency = 0.8
+	bStroke.Thickness = 1.2
+	bStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	bStroke.Parent = b
+
+	local uScale = Instance.new("UIScale")
+	uScale.Name = "BtnScale"
+	uScale.Scale = 1
+	uScale.Parent = b
+
+	local function tweenScale(target: number, dur: number)
+		if Effects.isReduceMotion() then
+			uScale.Scale = 1
+			return
+		end
+		TweenService:Create(uScale, TweenInfo.new(dur, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = target }):Play()
+	end
+	b.MouseEnter:Connect(function()
+		bStroke.Transparency = 0.45
+	end)
+	b.MouseLeave:Connect(function()
+		bStroke.Transparency = 0.8
+		tweenScale(1, 0.12)
+	end)
+	b.MouseButton1Down:Connect(function()
+		tweenScale(0.94, 0.07)
+	end)
+	b.MouseButton1Up:Connect(function()
+		tweenScale(1, 0.12)
+	end)
 	return b
+end
+
+local function mkPlanetSkinViewport(parent: Instance, skin: GameConfig.SkinSpec): (ViewportFrame, Model)
+	local baseCol = Color3.fromRGB(skin.color[1], skin.color[2], skin.color[3])
+	local vp = Instance.new("ViewportFrame")
+	vp.Name = "Preview3D"
+	vp.Size = UDim2.fromOffset(48, 42)
+	vp.BackgroundColor3 = Color3.fromRGB(6, 12, 28)
+	vp.Ambient = Color3.fromRGB(205, 215, 240)
+	vp.LightColor = Color3.fromRGB(255, 250, 235)
+	vp.LightDirection = Vector3.new(-1, -1, -1)
+	vp.BorderSizePixel = 0
+	vp.Parent = parent
+	corner(vp, 8)
+	stroke(vp, baseCol, 1.4)
+
+	local wm = Instance.new("WorldModel")
+	wm.Parent = vp
+	local model = Instance.new("Model")
+	model.Name = "PlanetPreview"
+
+	local core = Instance.new("Part")
+	core.Name = "Core"
+	core.Shape = Enum.PartType.Ball
+	core.Size = Vector3.new(2.6, 2.6, 2.6)
+	core.Color = baseCol
+	core.Material = MAT_MAP[skin.material] or Enum.Material.Slate
+	core.Anchored = true
+	core.CanCollide = false
+	core.CFrame = CFrame.new(0, 0, 0)
+	core.Parent = model
+
+	local atmo = Instance.new("Part")
+	atmo.Name = "Atmo"
+	atmo.Shape = Enum.PartType.Ball
+	atmo.Size = Vector3.new(3.1, 3.1, 3.1)
+	atmo.Color = if skin.id == "galaxy" then Color3.fromRGB(168, 85, 247) else COL.sky
+	atmo.Material = Enum.Material.Glass
+	atmo.Transparency = 0.72
+	atmo.Anchored = true
+	atmo.CanCollide = false
+	atmo.CFrame = CFrame.new(0, 0, 0)
+	atmo.Parent = model
+
+	if skin.id == "galaxy" then
+		local ring = Instance.new("Part")
+		ring.Name = "AuroraRing"
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Size = Vector3.new(0.14, 4.1, 4.1)
+		ring.Color = Color3.fromRGB(56, 189, 248)
+		ring.Material = Enum.Material.Neon
+		ring.Transparency = 0.25
+		ring.Anchored = true
+		ring.CanCollide = false
+		ring.CFrame = CFrame.Angles(math.rad(18), 0, math.rad(72))
+		ring.Parent = model
+	end
+	model.PrimaryPart = core
+	model.Parent = wm
+
+	local cam = Instance.new("Camera")
+	cam.FieldOfView = 42
+	cam.CFrame = CFrame.lookAt(Vector3.new(0, 1.3, 4.8), Vector3.zero)
+	cam.Parent = vp
+	vp.CurrentCamera = cam
+	return vp, model
+end
+
+local function mkBuildingViewport(parent: Instance, buildingId: string): (ViewportFrame, Model)
+	local defs: { BuildingModels.PartDef } = BuildingModels[buildingId] or {}
+	local accent = COL.sky
+	for _, d in ipairs(defs) do
+		if d.n == "PanelGrid" or d.n == "WaterCap" or d.n == "Leaves" or d.n == "Body" or d.n == "Orb" then
+			accent = Color3.fromRGB(d.col[1], d.col[2], d.col[3])
+			break
+		end
+	end
+	local vp = Instance.new("ViewportFrame")
+	vp.Name = "Preview3D"
+	vp.Size = UDim2.fromOffset(48, 48)
+	vp.BackgroundColor3 = Color3.fromRGB(6, 12, 28)
+	vp.Ambient = Color3.fromRGB(210, 220, 240)
+	vp.LightColor = Color3.fromRGB(255, 250, 235)
+	vp.LightDirection = Vector3.new(-1, -1, -1)
+	vp.BorderSizePixel = 0
+	vp.Parent = parent
+	corner(vp, 8)
+	stroke(vp, accent, 1.4)
+
+	local wm = Instance.new("WorldModel")
+	wm.Parent = vp
+	local model = Instance.new("Model")
+	model.Name = "BuildingPreview"
+
+	local pivot = Instance.new("Part")
+	pivot.Name = "Pivot"
+	pivot.Size = Vector3.new(0.2, 0.2, 0.2)
+	pivot.Transparency = 1
+	pivot.Anchored = true
+	pivot.CanCollide = false
+	pivot.CFrame = CFrame.new(0, 2, 0)
+	pivot.Parent = model
+
+	for _, d in ipairs(defs) do
+		local p = Instance.new("Part")
+		p.Name = d.n
+		p.Shape = SHAPE_MAP[d.sh] or Enum.PartType.Block
+		p.Size = Vector3.new(d.s[1], d.s[2], d.s[3])
+		p.Color = Color3.fromRGB(d.col[1], d.col[2], d.col[3])
+		p.Material = MAT_MAP[d.m] or Enum.Material.SmoothPlastic
+		p.Transparency = d.t
+		p.Anchored = true
+		p.CanCollide = false
+		p.CFrame = CFrame.new(d.o[1], d.o[2], d.o[3]) * CFrame.Angles(math.rad(d.r[1]), math.rad(d.r[2]), math.rad(d.r[3]))
+		p.Parent = model
+	end
+	model.PrimaryPart = pivot
+	model.Parent = wm
+
+	local cam = Instance.new("Camera")
+	cam.FieldOfView = 42
+	cam.CFrame = CFrame.lookAt(Vector3.new(5.8, 4.6, 6.2), Vector3.new(0, 2.0, 0))
+	cam.Parent = vp
+	vp.CurrentCamera = cam
+	return vp, model
 end
 
 local function rowFrame(parent: Instance, order: number, height: number): Frame
@@ -192,21 +378,22 @@ function HudController.init(remotes: ClientRemotes)
 	local top = Instance.new("Frame")
 	top.Name = "TopBar"
 	top.BackgroundColor3 = COL.panel
-	top.BackgroundTransparency = 0.08
+	top.BackgroundTransparency = 0.12
 	top.Parent = gui
 	corner(top, 12)
 	stroke(top, COL.sky, 2)
+	addGradient(top, Color3.fromRGB(22, 34, 60), Color3.fromRGB(9, 15, 30))
 
 	local lblStatus = mkLabel(top, "Status", COL.sky, Enum.Font.GothamBold, 15)
 	lblStatus.TextXAlignment = Enum.TextXAlignment.Left
 	local lblRes = mkLabel(top, "Resources", COL.gold, Enum.Font.GothamBold, 15)
 	lblRes.TextXAlignment = Enum.TextXAlignment.Right
 	local btnLang = mkBtn(top, "LangBtn", COL.slate, 14)
-	local btnSfx = mkBtn(top, "SfxBtn", COL.slate, 14)
+	local btnSettings = mkBtn(top, "SettingsBtn", COL.slate, 16)
 	local btnPhoto = mkBtn(top, "PhotoBtn", COL.slate, 13)
 	local btnHelp = mkBtn(top, "HelpBtn", COL.gray, 16)
 	local btnShop = mkBtn(top, "ShopBtn", COL.green, 15)
-	local topBtns = { btnLang, btnSfx, btnPhoto, btnHelp, btnShop }
+	local topBtns = { btnLang, btnSettings, btnPhoto, btnHelp, btnShop }
 
 	local shopDot = Instance.new("Frame")
 	shopDot.Name = "RedDot"
@@ -379,10 +566,12 @@ function HudController.init(remotes: ClientRemotes)
 	local modal = Instance.new("Frame")
 	modal.Name = "Modal"
 	modal.BackgroundColor3 = COL.panel
+	modal.BackgroundTransparency = 0.1
 	modal.ZIndex = 10
 	modal.Parent = gui
 	corner(modal, 14)
-	stroke(modal, COL.gold, 2)
+	stroke(modal, COL.sky, 2)
+	addGradient(modal, Color3.fromRGB(22, 34, 60), Color3.fromRGB(9, 15, 30))
 	local modalOpen = false
 
 	local modalTitle = mkLabel(modal, "Title", COL.gold, Enum.Font.GothamBold, 18)
@@ -394,11 +583,46 @@ function HudController.init(remotes: ClientRemotes)
 	btnClose.Position = UDim2.new(1, -8, 0, 6)
 	btnClose.Size = UDim2.fromOffset(92, 44)
 
-	local function mkScroll(name: string): ScrollingFrame
+	local tabBar = Instance.new("Frame")
+	tabBar.Name = "ShopTabBar"
+	tabBar.Position = UDim2.fromOffset(10, 54)
+	tabBar.Size = UDim2.new(1, -20, 0, 40)
+	tabBar.BackgroundTransparency = 1
+	tabBar.Visible = false
+	tabBar.Parent = modal
+
+	local btnTabGifts = mkBtn(tabBar, "TabGifts", COL.purple, 12)
+	btnTabGifts.Position = UDim2.new(0, 0, 0, 0)
+	btnTabGifts.Size = UDim2.new(0.24, 0, 1, 0)
+	local btnTabUpg = mkBtn(tabBar, "TabUpg", COL.slate, 12)
+	btnTabUpg.Position = UDim2.new(0.253, 0, 0, 0)
+	btnTabUpg.Size = UDim2.new(0.24, 0, 1, 0)
+	local btnTabSkins = mkBtn(tabBar, "TabSkins", COL.slate, 12)
+	btnTabSkins.Position = UDim2.new(0.506, 0, 0, 0)
+	btnTabSkins.Size = UDim2.new(0.24, 0, 1, 0)
+	local btnTabStore = mkBtn(tabBar, "TabStore", COL.slate, 12)
+	btnTabStore.Position = UDim2.new(0.759, 0, 0, 0)
+	btnTabStore.Size = UDim2.new(0.24, 0, 1, 0)
+
+	local giftsDot = Instance.new("Frame")
+	giftsDot.Name = "RedDot"
+	giftsDot.AnchorPoint = Vector2.new(1, 0)
+	giftsDot.Position = UDim2.new(1, -3, 0, 3)
+	giftsDot.Size = UDim2.fromOffset(9, 9)
+	giftsDot.BackgroundColor3 = Color3.fromRGB(239, 68, 68)
+	giftsDot.BorderSizePixel = 0
+	giftsDot.Visible = false
+	giftsDot.ZIndex = 12
+	giftsDot.Parent = btnTabGifts
+	corner(giftsDot, 99)
+	stroke(giftsDot, COL.white, 1.2)
+
+	local function mkScroll(name: string, topY: number?): ScrollingFrame
+		local y = topY or 56
 		local s = Instance.new("ScrollingFrame")
 		s.Name = name
-		s.Position = UDim2.fromOffset(10, 56)
-		s.Size = UDim2.new(1, -20, 1, -64)
+		s.Position = UDim2.fromOffset(10, y)
+		s.Size = UDim2.new(1, -20, 1, -(y + 8))
 		s.BackgroundTransparency = 1
 		s.BorderSizePixel = 0
 		s.CanvasSize = UDim2.new()
@@ -414,10 +638,14 @@ function HudController.init(remotes: ClientRemotes)
 		return s
 	end
 
-	local buildList = mkScroll("BuildList")
-	local friendsList = mkScroll("FriendsList")
-	local shopList = mkScroll("ShopList")
-	local helpList = mkScroll("HelpList")
+	local buildList = mkScroll("BuildList", 56)
+	local friendsList = mkScroll("FriendsList", 56)
+	local giftsList = mkScroll("GiftsList", 100)
+	local upgList = mkScroll("UpgradesList", 100)
+	local skinsList = mkScroll("SkinsList", 100)
+	local storeList = mkScroll("StoreList", 100)
+	local settingsList = mkScroll("SettingsList", 56)
+	local helpList = mkScroll("HelpList", 56)
 
 	local helpText = mkLabel(helpList, "Body", COL.muted, Enum.Font.Gotham, 15)
 	helpText.TextScaled = false
@@ -428,6 +656,12 @@ function HudController.init(remotes: ClientRemotes)
 	helpText.AutomaticSize = Enum.AutomaticSize.Y
 	helpText.Size = UDim2.new(1, -8, 0, 0)
 
+	local setLangRow = mkRow(settingsList, 1, COL.slate)
+	local setBgmRow = mkRow(settingsList, 2, COL.blue)
+	local setSfxRow = mkRow(settingsList, 3, COL.teal)
+	local setMotionRow = mkRow(settingsList, 4, COL.purple)
+	local setHelpRow = mkRow(settingsList, 5, COL.amber)
+
 	local order = 0
 	local function nextOrder(): number
 		order += 1
@@ -437,18 +671,15 @@ function HudController.init(remotes: ClientRemotes)
 	-- --- Bảng Xây ---
 	local hdrBuild = mkHeader(buildList, nextOrder())
 	local buildRows: { [string]: Row } = {}
+	local buildPreviewModels: { Model } = {}
 	for _, b in ipairs(GameConfig.BUILDINGS) do
 		local r = mkRow(buildList, nextOrder(), COL.green, 62)
-		local sw = Instance.new("Frame")
-		sw.Name = "Swatch"
-		sw.AnchorPoint = Vector2.new(0, 0.5)
-		sw.Position = UDim2.new(0, 8, 0.5, 0)
-		sw.Size = UDim2.fromOffset(16, 16)
-		sw.BackgroundColor3 = Color3.fromRGB(b.color[1], b.color[2], b.color[3])
-		sw.Parent = r.frame
-		corner(sw, 8)
-		r.label.Position = UDim2.new(0, 30, 0, 4)
-		r.label.Size = UDim2.new(0.62, -32, 1, -8)
+		local vp, previewModel = mkBuildingViewport(r.frame, b.id)
+		vp.AnchorPoint = Vector2.new(0, 0.5)
+		vp.Position = UDim2.new(0, 6, 0.5, 0)
+		table.insert(buildPreviewModels, previewModel)
+		r.label.Position = UDim2.new(0, 60, 0, 4)
+		r.label.Size = UDim2.new(0.62, -62, 1, -8)
 		local bid = b.id
 		r.button.Activated:Connect(function()
 			Effects.playClick()
@@ -500,18 +731,18 @@ function HudController.init(remotes: ClientRemotes)
 		table.insert(friendRows, fr)
 	end
 
-	-- --- Cửa hàng ---
-	local hdrDaily = mkHeader(shopList, nextOrder())
-	local dailyRow = mkRow(shopList, nextOrder(), COL.blue)
+	-- --- Cửa hàng 4 Tab ---
+	local hdrDaily = mkHeader(giftsList, nextOrder())
+	local dailyRow = mkRow(giftsList, nextOrder(), COL.blue)
 	dailyRow.button.Activated:Connect(function()
 		Effects.playClick()
 		remotes.shopAction:FireServer("daily", "")
 	end)
 
-	local hdrQuests = mkHeader(shopList, nextOrder())
+	local hdrQuests = mkHeader(giftsList, nextOrder())
 	local questRows: { [string]: Row } = {}
 	for _, q in ipairs(GameConfig.DAILY_QUESTS) do
-		local r = mkRow(shopList, nextOrder(), COL.purple)
+		local r = mkRow(giftsList, nextOrder(), COL.purple)
 		local qid = q.id
 		r.button.Activated:Connect(function()
 			Effects.playClick()
@@ -520,10 +751,10 @@ function HudController.init(remotes: ClientRemotes)
 		questRows[q.id] = r
 	end
 
-	local hdrUpg = mkHeader(shopList, nextOrder())
+	local hdrUpg = mkHeader(upgList, nextOrder())
 	local upgRows: { [string]: Row } = {}
 	for _, u in ipairs(GameConfig.F2P_UPGRADES) do
-		local r = mkRow(shopList, nextOrder(), COL.amber)
+		local r = mkRow(upgList, nextOrder(), COL.amber)
 		local uid = u.id
 		r.button.Activated:Connect(function()
 			Effects.playClick()
@@ -532,32 +763,29 @@ function HudController.init(remotes: ClientRemotes)
 		upgRows[u.id] = r
 	end
 
-	local hdrSkins = mkHeader(shopList, nextOrder())
+	local hdrSkins = mkHeader(skinsList, nextOrder())
 	local skinRows: { [string]: Row } = {}
+	local skinPreviewModels: { Model } = {}
 	for _, s in ipairs(GameConfig.SKINS) do
-		local r = mkRow(shopList, nextOrder(), COL.teal)
+		local r = mkRow(skinsList, nextOrder(), COL.teal, 54)
 		local sid = s.id
 		r.button.Activated:Connect(function()
 			Effects.playClick()
 			remotes.shopAction:FireServer("skin", sid)
 		end)
-		local sw = Instance.new("Frame")
-		sw.Name = "Swatch"
-		sw.AnchorPoint = Vector2.new(0, 0.5)
-		sw.Position = UDim2.new(0, 8, 0.5, 0)
-		sw.Size = UDim2.fromOffset(18, 18)
-		sw.BackgroundColor3 = Color3.fromRGB(s.color[1], s.color[2], s.color[3])
-		sw.Parent = r.frame
-		corner(sw, 9)
-		r.label.Position = UDim2.new(0, 32, 0, 4)
-		r.label.Size = UDim2.new(0.62, -34, 1, -8)
+		local vp, previewModel = mkPlanetSkinViewport(r.frame, s)
+		vp.AnchorPoint = Vector2.new(0, 0.5)
+		vp.Position = UDim2.new(0, 6, 0.5, 0)
+		table.insert(skinPreviewModels, previewModel)
+		r.label.Position = UDim2.new(0, 60, 0, 4)
+		r.label.Size = UDim2.new(0.62, -62, 1, -8)
 		skinRows[s.id] = r
 	end
 
-	local hdrStore = mkHeader(shopList, nextOrder())
+	local hdrStore = mkHeader(storeList, nextOrder())
 	local passRows: { [string]: Row } = {}
 	for _, key in ipairs(MonetizationConfig.PASS_ORDER) do
-		local r = mkRow(shopList, nextOrder(), COL.amber, 60)
+		local r = mkRow(storeList, nextOrder(), COL.amber, 60)
 		r.button.Activated:Connect(function()
 			Effects.playClick()
 			remotes.monetizeRequest:FireServer("gamepass", key)
@@ -566,7 +794,7 @@ function HudController.init(remotes: ClientRemotes)
 	end
 	local prodRows: { [string]: Row } = {}
 	for _, key in ipairs(MonetizationConfig.PRODUCT_ORDER) do
-		local r = mkRow(shopList, nextOrder(), COL.blue)
+		local r = mkRow(storeList, nextOrder(), COL.blue)
 		r.button.Activated:Connect(function()
 			Effects.playClick()
 			remotes.monetizeRequest:FireServer("product", key)
@@ -574,10 +802,10 @@ function HudController.init(remotes: ClientRemotes)
 		prodRows[key] = r
 	end
 
-	local hdrBadges = mkHeader(shopList, nextOrder())
+	local hdrBadges = mkHeader(skinsList, nextOrder())
 	local achLabels: { [string]: TextLabel } = {}
 	for _, a in ipairs(GameConfig.ACHIEVEMENTS) do
-		local f = rowFrame(shopList, nextOrder(), 34)
+		local f = rowFrame(skinsList, nextOrder(), 34)
 		local l = mkLabel(f, "Label", COL.muted, Enum.Font.GothamMedium, 14)
 		l.TextXAlignment = Enum.TextXAlignment.Left
 		l.Position = UDim2.fromOffset(10, 3)
@@ -585,7 +813,7 @@ function HudController.init(remotes: ClientRemotes)
 		achLabels[a.id] = l
 	end
 
-	local codeFrame = rowFrame(shopList, nextOrder(), 52)
+	local codeFrame = rowFrame(giftsList, nextOrder(), 52)
 	codeFrame.BackgroundTransparency = 1
 	local codeBox = Instance.new("TextBox")
 	codeBox.Name = "CodeBox"
@@ -612,20 +840,71 @@ function HudController.init(remotes: ClientRemotes)
 		end
 	end)
 
-	type Mode = "none" | "build" | "friends" | "shop" | "help"
+	type ShopTab = "gifts" | "upgrades" | "skins" | "store"
+	type Mode = "none" | "build" | "friends" | "shop" | "settings" | "help"
 	local mode: Mode = "none"
+	local shopTab: ShopTab = "gifts"
 	local lastState: StatePayload? = nil
 	local narrowNow = false
 	local touchNow = false
 	local refreshState: (StatePayload) -> () = function(_st: StatePayload) end
 
+	local function applyShopTab(tab: ShopTab)
+		shopTab = tab
+		giftsList.Visible = mode == "shop" and tab == "gifts"
+		upgList.Visible = mode == "shop" and tab == "upgrades"
+		skinsList.Visible = mode == "shop" and tab == "skins"
+		storeList.Visible = mode == "shop" and tab == "store"
+		btnTabGifts.BackgroundColor3 = if tab == "gifts" then COL.purple else COL.slate
+		btnTabUpg.BackgroundColor3 = if tab == "upgrades" then COL.amber else COL.slate
+		btnTabSkins.BackgroundColor3 = if tab == "skins" then COL.teal else COL.slate
+		btnTabStore.BackgroundColor3 = if tab == "store" then COL.blue else COL.slate
+	end
+	btnTabGifts.Activated:Connect(function()
+		Effects.playClick()
+		applyShopTab("gifts")
+	end)
+	btnTabUpg.Activated:Connect(function()
+		Effects.playClick()
+		applyShopTab("upgrades")
+	end)
+	btnTabSkins.Activated:Connect(function()
+		Effects.playClick()
+		applyShopTab("skins")
+	end)
+	btnTabStore.Activated:Connect(function()
+		Effects.playClick()
+		applyShopTab("store")
+	end)
+
+	local function refreshSettingsTexts()
+		setLangRow.label.Text = T("hud_set_lang")
+		setLangRow.button.Text = string.upper(lang)
+		setBgmRow.label.Text = T("hud_set_bgm")
+		setBgmRow.button.Text = tostring(math.floor(Effects.getBgmVolume() * 100 + 0.5)) .. "%"
+		setSfxRow.label.Text = T("hud_set_sfx")
+		if Effects.isSfxEnabled() then
+			setSfxRow.button.Text = T("btn_sfx_on") .. " " .. tostring(math.floor(Effects.getSfxVolume() * 100 + 0.5)) .. "%"
+		else
+			setSfxRow.button.Text = T("btn_sfx_off")
+		end
+		setMotionRow.label.Text = T("hud_set_motion")
+		setMotionRow.button.Text = T(if Effects.isReduceMotion() then "tag_on" else "tag_off")
+		setHelpRow.label.Text = T("help_title")
+		setHelpRow.button.Text = "?"
+	end
+
 	local function refreshStatic()
 		btnLang.Text = string.upper(lang)
-		btnSfx.Text = if Effects.isSfxEnabled() then T("btn_sfx_on") else T("btn_sfx_off")
+		btnSettings.Text = T("btn_settings")
 		btnPhoto.Text = T("btn_photo")
 		btnExitPhoto.Text = T("btn_photo_exit")
 		btnHelp.Text = "?"
 		btnShop.Text = T("btn_shop")
+		btnTabGifts.Text = T("btn_tab_gifts")
+		btnTabUpg.Text = T("btn_tab_upgrades")
+		btnTabSkins.Text = T("btn_tab_skins")
+		btnTabStore.Text = T("btn_tab_store")
 		for _, a in ipairs(rowA) do
 			a.btn.Text = if touchNow then stripKey(T(a.key)) else T(a.key)
 		end
@@ -635,6 +914,7 @@ function HudController.init(remotes: ClientRemotes)
 		btnClose.Text = T("btn_close")
 		modalTitle.Text = if mode == "help"
 			then T("help_title")
+			elseif mode == "settings" then T("sec_settings")
 			elseif mode == "build" then T("sec_build")
 			elseif mode == "friends" then T("sec_friends")
 			else T("btn_shop")
@@ -652,6 +932,7 @@ function HudController.init(remotes: ClientRemotes)
 		hdrBadges.Text = T("sec_badges")
 		codeBox.PlaceholderText = T("code_placeholder")
 		btnRedeem.Text = T("btn_redeem")
+		refreshSettingsTexts()
 		for key, r in pairs(prodRows) do
 			local spec = MonetizationConfig.DEV_PRODUCTS[key]
 			r.label.Text = nameOf(lang, spec.nameEn, spec.nameVi)
@@ -815,6 +1096,7 @@ function HudController.init(remotes: ClientRemotes)
 	titleCard.Parent = titleOverlay
 	corner(titleCard, 16)
 	stroke(titleCard, COL.sky, 2)
+	addGradient(titleCard, Color3.fromRGB(22, 34, 60), Color3.fromRGB(9, 15, 30))
 	local tcMax = Instance.new("UISizeConstraint")
 	tcMax.MaxSize = Vector2.new(430, 272)
 	tcMax.Parent = titleCard
@@ -931,8 +1213,10 @@ function HudController.init(remotes: ClientRemotes)
 		modal.Visible = modalOpen
 		buildList.Visible = mode == "build"
 		friendsList.Visible = mode == "friends"
-		shopList.Visible = mode == "shop"
+		tabBar.Visible = mode == "shop"
+		settingsList.Visible = mode == "settings"
 		helpList.Visible = mode == "help"
+		applyShopTab(shopTab)
 		refreshStatic()
 		refreshModal()
 	end
@@ -964,6 +1248,10 @@ function HudController.init(remotes: ClientRemotes)
 		Effects.playClick()
 		openMode("shop")
 	end)
+	btnSettings.Activated:Connect(function()
+		Effects.playClick()
+		openMode("settings")
+	end)
 	btnHelp.Activated:Connect(function()
 		Effects.playClick()
 		openMode("help")
@@ -971,10 +1259,38 @@ function HudController.init(remotes: ClientRemotes)
 	btnClose.Activated:Connect(function()
 		openMode("none")
 	end)
-	btnSfx.Activated:Connect(function()
-		Effects.setSfxEnabled(not Effects.isSfxEnabled())
+	setBgmRow.button.Activated:Connect(function()
+		local cur = Effects.getBgmVolume()
+		local nxt = if cur >= 0.7 then 0 elseif cur < 0.05 then 0.25 elseif cur < 0.45 then 0.5 else 0.75
+		Effects.setBgmVolume(nxt)
 		Effects.playClick()
-		refreshStatic()
+		refreshSettingsTexts()
+	end)
+	setSfxRow.button.Activated:Connect(function()
+		if not Effects.isSfxEnabled() then
+			Effects.setSfxEnabled(true)
+			Effects.setSfxVolume(0.35)
+		else
+			local cur = Effects.getSfxVolume()
+			if cur >= 0.85 then
+				Effects.setSfxEnabled(false)
+			elseif cur < 0.5 then
+				Effects.setSfxVolume(0.6)
+			else
+				Effects.setSfxVolume(0.9)
+			end
+		end
+		Effects.playClick()
+		refreshSettingsTexts()
+	end)
+	setMotionRow.button.Activated:Connect(function()
+		Effects.setReduceMotion(not Effects.isReduceMotion())
+		Effects.playClick()
+		refreshSettingsTexts()
+	end)
+	setHelpRow.button.Activated:Connect(function()
+		Effects.playClick()
+		openMode("help")
 	end)
 
 	-- ===== Hành động =====
@@ -1047,6 +1363,7 @@ function HudController.init(remotes: ClientRemotes)
 			end
 		end
 		shopDot.Visible = hasNotif
+		giftsDot.Visible = hasNotif
 		if inTitle then
 			refreshTitleTexts()
 		end
@@ -1117,8 +1434,29 @@ function HudController.init(remotes: ClientRemotes)
 	end
 	btnLang.Activated:Connect(toggleLang)
 	btnTitleLang.Activated:Connect(toggleLang)
+	setLangRow.button.Activated:Connect(toggleLang)
 
+	local previewSpinAngle = 0
 	RunService.Heartbeat:Connect(function(dt: number)
+		if modalOpen and not Effects.isReduceMotion() then
+			if mode == "build" then
+				previewSpinAngle += dt * 0.75
+				local rot = CFrame.new(0, 2, 0) * CFrame.Angles(0, previewSpinAngle, 0)
+				for _, m in ipairs(buildPreviewModels) do
+					if m.Parent ~= nil then
+						m:PivotTo(rot)
+					end
+				end
+			elseif mode == "shop" and shopTab == "skins" then
+				previewSpinAngle += dt * 0.75
+				local rot = CFrame.Angles(0, previewSpinAngle, 0)
+				for _, m in ipairs(skinPreviewModels) do
+					if m.Parent ~= nil then
+						m:PivotTo(rot)
+					end
+				end
+			end
+		end
 		if inTitle then
 			refreshTitleTexts()
 			local cam = Workspace.CurrentCamera
