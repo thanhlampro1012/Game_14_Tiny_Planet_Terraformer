@@ -1082,6 +1082,7 @@ function HudController.init(remotes: ClientRemotes)
 	titleOverlay.BackgroundColor3 = Color3.fromRGB(6, 12, 28)
 	titleOverlay.BackgroundTransparency = 0.30
 	titleOverlay.BorderSizePixel = 0
+	titleOverlay.Active = true
 	titleOverlay.ZIndex = 60
 	titleOverlay.Parent = gui
 
@@ -1089,7 +1090,7 @@ function HudController.init(remotes: ClientRemotes)
 	titleCard.Name = "TitleCard"
 	titleCard.AnchorPoint = Vector2.new(0.5, 0.5)
 	titleCard.Position = UDim2.fromScale(0.5, 0.5)
-	titleCard.Size = UDim2.new(0.9, 0, 0, 260)
+	titleCard.Size = UDim2.new(0.9, 0, 0, 268)
 	titleCard.BackgroundColor3 = COL.panel
 	titleCard.BackgroundTransparency = 0.1
 	titleCard.ZIndex = 61
@@ -1098,7 +1099,7 @@ function HudController.init(remotes: ClientRemotes)
 	stroke(titleCard, COL.sky, 2)
 	addGradient(titleCard, Color3.fromRGB(22, 34, 60), Color3.fromRGB(9, 15, 30))
 	local tcMax = Instance.new("UISizeConstraint")
-	tcMax.MaxSize = Vector2.new(430, 272)
+	tcMax.MaxSize = Vector2.new(430, 280)
 	tcMax.Parent = titleCard
 
 	local lblTitleName = mkLabel(titleCard, "TitleName", COL.sky, Enum.Font.FredokaOne, 26)
@@ -1124,11 +1125,13 @@ function HudController.init(remotes: ClientRemotes)
 
 	local btnTitleLang = mkBtn(titleCard, "TitleLangBtn", COL.slate, 14)
 	btnTitleLang.Position = UDim2.new(0.28, 0, 0, 210)
-	btnTitleLang.Size = UDim2.new(0.44, 0, 0, 38)
+	btnTitleLang.Size = UDim2.new(0.44, 0, 0, 44)
 	btnTitleLang.ZIndex = 62
 
+	local titleReadyRendered = false
 	local function refreshTitleTexts()
 		local ready = profileLoaded or (os.clock() - titleOpenedAt >= 5)
+		titleReadyRendered = ready
 		lblTitleName.Text = T("hud_title_name")
 		lblTitleSub.Text = T("hud_title_sub")
 		lblTitleStatus.Text = T(if ready then "hud_ready" else "hud_loading")
@@ -1438,7 +1441,7 @@ function HudController.init(remotes: ClientRemotes)
 
 	local previewSpinAngle = 0
 	RunService.Heartbeat:Connect(function(dt: number)
-		if modalOpen and not Effects.isReduceMotion() then
+		if modal.Visible and not Effects.isReduceMotion() then
 			if mode == "build" then
 				previewSpinAngle += dt * 0.75
 				local rot = CFrame.new(0, 2, 0) * CFrame.Angles(0, previewSpinAngle, 0)
@@ -1458,7 +1461,9 @@ function HudController.init(remotes: ClientRemotes)
 			end
 		end
 		if inTitle then
-			refreshTitleTexts()
+			if not titleReadyRendered and (profileLoaded or (os.clock() - titleOpenedAt >= 5)) then
+				refreshTitleTexts()
+			end
 			local cam = Workspace.CurrentCamera
 			if cam then
 				local slot = if lastState then lastState.playerData.planet.slot else 0

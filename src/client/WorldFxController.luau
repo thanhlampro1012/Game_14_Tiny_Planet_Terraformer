@@ -16,6 +16,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(Shared:WaitForChild("GameConfig"))
 local SphereMath = require(Shared:WaitForChild("SphereMath"))
 local WorldData = require(Shared:WaitForChild("WorldData"))
+local Effects = require(script.Parent:WaitForChild("EffectsAndAudioController"))
 
 local WorldFxController = {}
 
@@ -134,6 +135,9 @@ end
 
 -- Mưa sao băng: `count` thiên thạch rơi từ xa vào các điểm ngẫu nhiên trên mặt cầu
 function WorldFxController.meteorShower(center: Vector3, radius: number, count: number)
+	if Effects.isReduceMotion() then
+		return
+	end
 	local cam = Workspace.CurrentCamera
 	if cam and (cam.CFrame.Position - center).Magnitude > 700 then
 		return -- ở quá xa: không tốn khung hình
@@ -215,6 +219,9 @@ function WorldFxController.init(map: Instance)
 	map.ChildAdded:Connect(findShuttle)
 
 	RunService.RenderStepped:Connect(function()
+		if Effects.isReduceMotion() then
+			return
+		end
 		local cam = Workspace.CurrentCamera
 		local camPos = if cam then cam.CFrame.Position else Vector3.zero
 		local now = os.clock()

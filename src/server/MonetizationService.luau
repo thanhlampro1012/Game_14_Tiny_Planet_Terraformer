@@ -126,7 +126,12 @@ function MonetizationService.handleRequest(plr: Player, kind: string, key: strin
 			end
 			return
 		end
-		MarketplaceService:PromptGamePassPurchase(plr, spec.assetId)
+		local okPrompt, promptErr = pcall(function()
+			MarketplaceService:PromptGamePassPurchase(plr, spec.assetId)
+		end)
+		if not okPrompt then
+			warn("[MonetizationService] PromptGamePassPurchase failed:", promptErr)
+		end
 	elseif kind == "product" then
 		local prod = MonetizationConfig.DEV_PRODUCTS[key]
 		if prod == nil then
@@ -141,7 +146,12 @@ function MonetizationService.handleRequest(plr: Player, kind: string, key: strin
 			end
 			return
 		end
-		MarketplaceService:PromptProductPurchase(plr, prod.assetId)
+		local okPrompt, promptErr = pcall(function()
+			MarketplaceService:PromptProductPurchase(plr, prod.assetId)
+		end)
+		if not okPrompt then
+			warn("[MonetizationService] PromptProductPurchase failed:", promptErr)
+		end
 	end
 end
 
