@@ -248,7 +248,9 @@ local function step(dt: number)
 		return
 	end
 	local center = toVec(BODIES[idx].center)
-	local up = (pos - center).Unit
+	local radialVec = pos - center
+	-- Chống NaN physics khi nhân vật rơi trùng tâm hành tinh (Vector3.zero.Unit -> NaN)
+	local up = if radialVec.Magnitude > 1e-3 then radialVec.Unit else Vector3.yAxis
 	if not active then
 		enable(hum, hrp, up)
 	end

@@ -91,6 +91,8 @@ for _, b in ipairs(GameConfig.BUILDINGS) do
 end
 
 local pstate: { [number]: PState } = {}
+local recycledCreditDebt: { [number]: number } = {}
+local lastTerraform100FxAt: { [number]: number } = {}
 local slots: { SlotState } = {}
 local remotesRef: Remotes? = nil
 local mapRef: Folder? = nil
@@ -709,10 +711,15 @@ local function afterPlanetChange(plr: Player, st: PState, oldPct: number)
 		refreshPlanet(slot)
 		local s = slots[slot]
 		if tf.pct >= 100 and oldPct < 100 then
-			notifyAll("msg_terraform_100", { plr.DisplayName })
-			sendFx(nil, "meteor", GameConfig.METEOR_BURST, "", "", s.center, R)
-			sendFx(plr, "terraform", 1, "", "", s.center, R)
-			s.meteorAcc = 0
+			local now = os.clock()
+			local lastFx = lastTerraform100FxAt[plr.UserId]
+			if not lastFx or (now - lastFx) >= 120 then
+				lastTerraform100FxAt[plr.UserId] = now
+				notifyAll("msg_terraform_100", { plr.DisplayName })
+				sendFx(nil, "meteor", GameConfig.METEOR_BURST, "", "", s.center, R)
+				sendFx(plr, "terraform", 1, "", "", s.center, R)
+				s.meteorAcc = 0
+			end
 		elseif oldPct < GameConfig.AURORA_PASS_MIN_PCT and tf.pct >= GameConfig.AURORA_PASS_MIN_PCT and MonetizationService.hasGamepass(plr, "aurora_sky") then
 			notifyAll("msg_aurora", { plr.DisplayName })
 		end
@@ -743,6 +750,8 @@ function PlanetSandboxService.handleBuild(plr: Player, id: string)
 			PlanetSandboxService.notify(plr, "msg_recycle_none", {})
 			return
 		end
+		-- Ghi nợ công trình đã tái chế để chặn vòng lặp Build -> Recycle farm nhiệm vụ & thành tựu vô hạn
+		recycledCreditDebt[plr.UserId] = (recycledCreditDebt[plr.UserId] or 0) + 1
 		local spec = buildingSpec(last or "")
 		DataProfileService.markDirty(plr)
 		PlanetSandboxService.notifyResult(plr, "msg_recycled", { ore, crystal }, if spec then spec.nameEn else last, if spec then spec.nameVi else last)
@@ -768,7 +777,12 @@ function PlanetSandboxService.handleBuild(plr: Player, id: string)
 	local slot = st.slot :: number
 	local cf = MapBuilder.nodeCFrame(slots[slot].center, #p.buildings, R)
 	sendFx(plr, "build", 1, spec.nameEn, spec.nameVi, cf.Position, nil)
-	announceAchievements(plr, DataProfileService.bumpStat(plr, "builds", 1))
+	local debt = recycledCreditDebt[plr.UserId] or 0
+	if debt > 0 then
+		recycledCreditDebt[plr.UserId] = debt - 1
+	else
+		announceAchievements(plr, DataProfileService.bumpStat(plr, "builds", 1))
+	end
 	afterPlanetChange(plr, st, oldPct)
 end
 
@@ -925,6 +939,8 @@ end
 function PlanetSandboxService.onPlayerRemoving(userId: number)
 	local st = pstate[userId]
 	pstate[userId] = nil
+	recycledCreditDebt[userId] = nil
+	lastTerraform100FxAt[userId] = nil
 	if st and st.slot then
 		local slot = st.slot :: number
 		slots[slot].owner = nil

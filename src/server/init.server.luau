@@ -73,6 +73,14 @@ end
 
 local function onJoin(plr: Player)
 	clearConns(plr.UserId)
+	DataProfileService.loadPlayer(plr)
+	if plr.Parent == nil then
+		DataProfileService.cleanupPlayer(plr.UserId)
+		return
+	end
+	MonetizationService.preloadPlayerPasses(plr)
+	PlanetSandboxService.onPlayerAdded(plr)
+	-- Gắn CharacterAdded SAU khi loadPlayer & onPlayerAdded hoàn tất để tránh race pstate == nil
 	local conns: { RBXScriptConnection } = {}
 	playerConns[plr.UserId] = conns
 	table.insert(
@@ -84,13 +92,6 @@ local function onJoin(plr: Player)
 			end
 		end)
 	)
-	DataProfileService.loadPlayer(plr)
-	if plr.Parent == nil then
-		DataProfileService.cleanupPlayer(plr.UserId)
-		return
-	end
-	MonetizationService.preloadPlayerPasses(plr)
-	PlanetSandboxService.onPlayerAdded(plr)
 end
 
 for _, p in ipairs(Players:GetPlayers()) do
